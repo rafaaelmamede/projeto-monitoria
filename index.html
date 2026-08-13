@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Quadro de Monitorias — Nutrição UFPI</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
@@ -49,6 +50,42 @@
 
   .grid{ display:grid; grid-template-columns: 320px 1fr; gap: 22px; align-items:start; }
   @media (max-width: 820px){ .grid{ grid-template-columns: 1fr; } }
+
+  @media (max-width: 600px){
+    .wrap{ padding: 16px 12px 40px; }
+    header.top{ flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; }
+    h1{ font-size: 23px; }
+    .sub{ max-width: none; font-size: 13px; }
+    .badge-count{ text-align: left; }
+    .badge-count b{ display:inline; font-size: 18px; margin-right: 6px; }
+    .grid{ gap: 14px; }
+    .card{ padding: 14px; border-radius: 8px; }
+    .card h2{ font-size: 15px; }
+    select, input{ font-size: 16px; padding: 11px 10px; } /* 16px avoids iOS auto-zoom */
+    label{ margin: 10px 0 4px; }
+    button.primary{ padding: 13px 14px; font-size: 14px; }
+    .board-head{ flex-direction: column; align-items: stretch; gap: 10px; }
+    .sort-toggle{ justify-content: flex-start; flex-wrap: wrap; }
+    .sort-toggle button{ padding: 8px 10px; font-size: 11px; flex: 1 1 auto; }
+    .ledger-row{
+      grid-template-columns: 22px 1fr 52px 52px 24px;
+      gap: 5px; padding: 10px 2px; font-size: 12px;
+    }
+    .ledger-row.head{ font-size: 9px; }
+    .name{ font-size: 12.5px; line-height: 1.3; }
+    .name .mat{ font-size: 9.5px; }
+    .num{ font-size: 12px; }
+    .pos{ font-size: 12.5px; }
+    .rm{ font-size: 0; padding: 0; }
+    .rm::after{ content: '✕'; font-size: 13px; }
+    .empty{ padding: 28px 8px; }
+    footer.note{ font-size: 10.5px; padding: 0 4px; }
+  }
+
+  @media (max-width: 360px){
+    .row2{ grid-template-columns: 1fr; }
+    .ledger-row{ grid-template-columns: 18px 1fr 46px 46px 20px; }
+  }
 
   .card{
     background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
@@ -191,7 +228,25 @@
   <footer class="note">Dados ficam visíveis para qualquer pessoa com acesso a este quadro. Não compartilhe informações além de nome, matrícula, média e IRA.</footer>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, collection, doc, setDoc, onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB7nQAxMd8MUlbGHeKkLmsgxByRQwBzZqQ",
+  authDomain: "projeto-monitorias.firebaseapp.com",
+  projectId: "projeto-monitorias",
+  storageBucket: "projeto-monitorias.firebasestorage.app",
+  messagingSenderId: "8116750821",
+  appId: "1:8116750821:web:ca157193f75a2735a2070c",
+  measurementId: "G-QQCG9RHJRW"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const COLLECTION = 'monitoria_entries';
+
 const CURRICULO = [
   // Período 1
   {p:1, code:'DBF0058', name:'BIOQUÍMICA - NUTRIÇÃO'},
@@ -287,30 +342,50 @@ toggleCustom.addEventListener('click', ()=>{
   toggleCustom.textContent = showing ? '+ minha disciplina não está na lista (período 6 / outra)' : '✕ usar lista de disciplinas';
 });
 
-function keyFor(code){ return 'entries:' + code; }
+// local cache, kept in sync with Firestore in real time: { code: [entries] }
+const cache = {};
+let cacheReady = false;
 
-async function getEntries(code){
-  try{
-    const res = await window.storage.get(keyFor(code), true);
-    return res ? JSON.parse(res.value) : [];
-  }catch(e){ return []; }
-}
+function docRef(code){ return doc(db, COLLECTION, code); }
+
 async function saveEntries(code, arr){
-  await window.storage.set(keyFor(code), JSON.stringify(arr), true);
+  await setDoc(docRef(code), { entries: arr, updatedAt: Date.now() });
+}
+
+// Single realtime listener over the whole collection keeps every connected
+// browser in sync, and both the board and the total counter stay live.
+onSnapshot(collection(db, COLLECTION), (snap) => {
+  snap.docChanges().forEach(change => {
+    const code = change.doc.id;
+    if(change.type === 'removed'){ delete cache[code]; }
+    else{ cache[code] = (change.doc.data().entries) || []; }
+  });
+  cacheReady = true;
+  renderBoard();
+  updateTotal();
+}, (err) => {
+  console.error('Firestore error:', err);
+  document.getElementById('ledgerWrap').innerHTML =
+    `<div class="empty"><div class="big">Não foi possível conectar ao banco de dados</div>Verifique a configuração do Firebase ou tente novamente em instantes.</div>`;
+});
+
+function getEntries(code){
+  return cache[code] ? [...cache[code]] : [];
 }
 
 let currentSort = 'media';
 
-async function renderBoard(){
+function renderBoard(){
   const code = boardDiscSelect.value;
   const meta = document.getElementById('discMeta');
   const wrap = document.getElementById('ledgerWrap');
   if(!code){ meta.textContent=''; wrap.innerHTML=''; return; }
+  if(!cacheReady){ wrap.innerHTML = `<div class="empty">Carregando dados...</div>`; return; }
 
   const disc = CURRICULO.find(d=>d.code===code);
   meta.textContent = disc ? `${disc.code} · ${disc.p}º período` : code;
 
-  let entries = await getEntries(code);
+  let entries = getEntries(code);
   entries.sort((a,b)=> (b[currentSort] ?? -1) - (a[currentSort] ?? -1));
 
   if(entries.length === 0){
@@ -340,21 +415,17 @@ async function renderBoard(){
       const target = entries[idx];
       const who = prompt(`Para remover, digite o nome exatamente como cadastrado ("${target.nome}"):`);
       if(who === target.nome){
-        entries.splice(idx,1);
-        await saveEntries(code, entries);
-        renderBoard();
-        updateTotal();
+        const updated = getEntries(code).filter(e => e.nome !== target.nome);
+        await saveEntries(code, updated);
+        // renderBoard()/updateTotal() run again automatically via onSnapshot
       }
     });
   });
 }
 
-async function updateTotal(){
+function updateTotal(){
   let total = 0;
-  for(const d of CURRICULO){
-    const e = await getEntries(d.code);
-    total += e.length;
-  }
+  Object.values(cache).forEach(arr => { total += arr.length; });
   document.getElementById('totalCount').textContent = total;
 }
 
@@ -397,35 +468,41 @@ document.getElementById('submitBtn').addEventListener('click', async ()=>{
   const btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.textContent = 'Registrando...';
 
-  const entries = await getEntries(code);
-  const already = entries.find(e => e.nome.toLowerCase() === nome.toLowerCase());
-  if(already){
-    already.media = media; already.ira = ira; already.mat = mat;
-  } else {
-    entries.push({nome, mat, media, ira, ts: Date.now()});
+  try{
+    const entries = getEntries(code);
+    const already = entries.find(e => e.nome.toLowerCase() === nome.toLowerCase());
+    if(already){
+      already.media = media; already.ira = ira; already.mat = mat;
+    } else {
+      entries.push({nome, mat, media, ira, ts: Date.now()});
+    }
+    await saveEntries(code, entries);
+
+    // if custom code isn't in the known list, still let the board show it
+    if(usingCustom && !CURRICULO.find(d=>d.code===code) &&
+       ![...boardDiscSelect.options].some(o=>o.value===code)){
+      const opt = document.createElement('option');
+      opt.value = code; opt.textContent = code + ' (adicionada manualmente)';
+      boardDiscSelect.appendChild(opt);
+    }
+
+    boardDiscSelect.value = code;
+    renderBoard();
+
+    msg.textContent = already ? 'Seu registro foi atualizado.' : 'Interesse registrado com sucesso!';
+    msg.classList.add('ok'); msg.style.display='block';
+  }catch(err){
+    console.error(err);
+    msg.textContent = 'Não foi possível salvar. Verifique sua conexão e tente novamente.';
+    msg.classList.add('err'); msg.style.display='block';
+  }finally{
+    btn.disabled = false; btn.textContent = 'Registrar interesse';
   }
-  await saveEntries(code, entries);
-
-  // if custom code isn't in the known list, still let the board show it
-  if(usingCustom && !CURRICULO.find(d=>d.code===code)){
-    const opt = document.createElement('option');
-    opt.value = code; opt.textContent = code + ' (adicionada manualmente)';
-    boardDiscSelect.appendChild(opt);
-  }
-
-  boardDiscSelect.value = code;
-  await renderBoard();
-  await updateTotal();
-
-  msg.textContent = already ? 'Seu registro foi atualizado.' : 'Interesse registrado com sucesso!';
-  msg.classList.add('ok'); msg.style.display='block';
-  btn.disabled = false; btn.textContent = 'Registrar interesse';
 });
 
 // init
 boardDiscSelect.value = CURRICULO[0].code;
 renderBoard();
-updateTotal();
 </script>
 </body>
 </html>
