@@ -191,6 +191,10 @@
       <label for="mat">Matrícula <span style="font-weight:400;">(opcional)</span></label>
       <input type="text" id="mat" placeholder="Ex: 2023xxxxxxx">
 
+      <label for="senha">Crie uma senha <span style="font-weight:400;">(para poder remover depois)</span></label>
+      <input type="password" id="senha" placeholder="Mín. 4 caracteres" autocomplete="new-password">
+      <p class="hint">Use um PIN simples só para isto, não uma senha que você usa em outros lugares.</p>
+
       <div class="row2">
         <div>
           <label for="media">Sua média na disciplina</label>
@@ -246,6 +250,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const COLLECTION = 'monitoria_entries';
+
+// Senha mestra do administrador (você). Troque o valor abaixo por uma senha
+// sua — com ela você pode remover QUALQUER registro, além da senha do próprio aluno.
+const ADMIN_PASSWORD = '031122';
 
 const CURRICULO = [
   // Período 1
@@ -413,11 +421,14 @@ function renderBoard(){
     btn.addEventListener('click', async ()=>{
       const idx = +btn.dataset.idx;
       const target = entries[idx];
-      const who = prompt(`Para remover, digite o nome exatamente como cadastrado ("${target.nome}"):`);
-      if(who === target.nome){
+      const input = prompt(`Digite a senha cadastrada por "${target.nome}" (ou a senha de administrador) para remover:`);
+      if(input === null) return;
+      if(input === target.senha || input === ADMIN_PASSWORD){
         const updated = getEntries(code).filter(e => e.nome !== target.nome);
         await saveEntries(code, updated);
         // renderBoard()/updateTotal() run again automatically via onSnapshot
+      } else {
+        alert('Senha incorreta. O registro não foi removido.');
       }
     });
   });
@@ -451,11 +462,12 @@ document.getElementById('submitBtn').addEventListener('click', async ()=>{
   const code = usingCustom ? customDisc.value.trim() : discSelect.value;
   const nome = document.getElementById('nome').value.trim();
   const mat = document.getElementById('mat').value.trim();
+  const senha = document.getElementById('senha').value;
   const media = parseFloat(document.getElementById('media').value.replace(',','.'));
   const ira = parseFloat(document.getElementById('ira').value.replace(',','.'));
 
-  if(!code || !nome || isNaN(media) || isNaN(ira)){
-    msg.textContent = 'Preencha disciplina, nome, média e IRA para registrar.';
+  if(!code || !nome || isNaN(media) || isNaN(ira) || senha.length < 4){
+    msg.textContent = 'Preencha disciplina, nome, média, IRA e uma senha com pelo menos 4 caracteres.';
     msg.classList.add('err'); msg.style.display='block';
     return;
   }
@@ -472,9 +484,16 @@ document.getElementById('submitBtn').addEventListener('click', async ()=>{
     const entries = getEntries(code);
     const already = entries.find(e => e.nome.toLowerCase() === nome.toLowerCase());
     if(already){
+      if(already.senha !== senha && senha !== ADMIN_PASSWORD){
+        msg.textContent = 'Já existe um registro com esse nome nesta disciplina. Se for você, use a mesma senha que cadastrou antes.';
+        msg.classList.add('err'); msg.style.display='block';
+        btn.disabled = false; btn.textContent = 'Registrar interesse';
+        return;
+      }
       already.media = media; already.ira = ira; already.mat = mat;
+      if(senha !== ADMIN_PASSWORD) already.senha = senha;
     } else {
-      entries.push({nome, mat, media, ira, ts: Date.now()});
+      entries.push({nome, mat, media, ira, senha, ts: Date.now()});
     }
     await saveEntries(code, entries);
 
