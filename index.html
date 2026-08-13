@@ -68,7 +68,7 @@
     .sort-toggle{ justify-content: flex-start; flex-wrap: wrap; }
     .sort-toggle button{ padding: 8px 10px; font-size: 11px; flex: 1 1 auto; }
     .ledger-row{
-      grid-template-columns: 22px 1fr 52px 52px 24px;
+      grid-template-columns: 22px 1fr 46px 62px 24px;
       gap: 5px; padding: 10px 2px; font-size: 12px;
     }
     .ledger-row.head{ font-size: 9px; }
@@ -84,7 +84,7 @@
 
   @media (max-width: 360px){
     .row2{ grid-template-columns: 1fr; }
-    .ledger-row{ grid-template-columns: 18px 1fr 46px 46px 20px; }
+    .ledger-row{ grid-template-columns: 18px 1fr 40px 56px 20px; }
   }
 
   .card{
@@ -202,7 +202,7 @@
         </div>
         <div>
           <label for="ira">Seu IRA</label>
-          <input type="number" id="ira" min="0" max="10" step="0.01" placeholder="0,00 – 10,00">
+          <input type="number" id="ira" min="0" max="10" step="0.0001" placeholder="0,0000 – 10,0000">
         </div>
       </div>
       <p class="hint">Média e IRA como aparecem no seu histórico / SIGAA.</p>
@@ -253,7 +253,7 @@ const COLLECTION = 'monitoria_entries';
 
 // Senha mestra do administrador (você). Troque o valor abaixo por uma senha
 // sua — com ela você pode remover QUALQUER registro, além da senha do próprio aluno.
-const ADMIN_PASSWORD = '031122';
+const ADMIN_PASSWORD = 'TROQUE-ESTA-SENHA';
 
 const CURRICULO = [
   // Período 1
@@ -410,7 +410,7 @@ function renderBoard(){
       <span class="pos">${i+1}</span>
       <span class="name">${escapeHtml(e.nome)}${e.mat ? `<span class="mat">mat. ${escapeHtml(e.mat)}</span>` : ''}</span>
       <span class="num ${currentSort==='media'?'key':''}">${e.media != null ? e.media.toFixed(1) : '—'}</span>
-      <span class="num ${currentSort==='ira'?'key':''}">${e.ira != null ? e.ira.toFixed(2) : '—'}</span>
+      <span class="num ${currentSort==='ira'?'key':''}">${e.ira != null ? e.ira.toFixed(4) : '—'}</span>
       <button class="rm" data-idx="${i}" title="Remover meu registro">remover</button>
     </div>`;
   });
