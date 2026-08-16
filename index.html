@@ -158,10 +158,190 @@
   .empty .big{ font-family:'Lora', serif; font-size: 16px; color: var(--green-dark); margin-bottom: 4px; }
 
   footer.note{ margin-top: 22px; font-size: 11.5px; color: var(--ink-soft); text-align:center; }
+
+  .auth-overlay{
+    position: fixed; inset: 0; background: var(--bg);
+    display:flex; align-items:center; justify-content:center; z-index: 100; padding: 20px;
+  }
+  .auth-card{
+    position: relative;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 28px 26px; width: 100%; max-width: 340px;
+    box-shadow: 0 4px 18px rgba(23,40,31,0.08);
+  }
+  .pixel-bear{
+    position: absolute; top: -58px; right: -6px; left: auto; transform: none;
+    width: 66px; height: 82px; z-index: 2; pointer-events: none;
+  }
+  .pixel-bear svg{ width: 100%; height: 100%; shape-rendering: crispEdges; }
+  .pixel-bear-shadow{
+    position: absolute; top: 13px; right: 12px; left: auto; transform: none;
+    width: 42px; height: 7px; border-radius: 50%;
+    background: rgba(23,40,31,0.12); z-index: 1;
+  }
+  .auth-card h1{ font-size: 22px; margin-top: 4px; }
+  .auth-toggle-link{
+    display:block; text-align:center; margin-top: 14px; font-size: 12.5px;
+    color: var(--green); cursor:pointer; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .logout-btn{
+    background:none; border: 1px solid var(--line); color: var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace; font-size: 11px; padding: 5px 10px;
+    border-radius: 5px; cursor:pointer; margin-top: 6px;
+  }
+  .logout-btn:hover{ border-color: var(--danger); color: var(--danger); }
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <div class="pixel-bear-shadow"></div>
+    <div class="pixel-bear" aria-hidden="true">
+      <svg viewBox="0 0 102 126" xmlns="http://www.w3.org/2000/svg">
+        <!-- ears (left taller/bigger, right smaller — matches reference asymmetry) -->
+        <rect x="18" y="0"  width="18" height="6" fill="#7A4A28"/>
+        <rect x="18" y="6"  width="18" height="6" fill="#7A4A28"/>
+        <rect x="72" y="6"  width="12" height="6" fill="#7A4A28"/>
+
+        <!-- head top -->
+        <rect x="12" y="12" width="6"  height="6" fill="#241812"/>
+        <rect x="18" y="12" width="66" height="6" fill="#7A4A28"/>
+        <rect x="84" y="12" width="6"  height="6" fill="#241812"/>
+
+        <rect x="6"  y="18" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="18" width="78" height="6" fill="#7A4A28"/>
+        <rect x="90" y="18" width="6"  height="6" fill="#241812"/>
+
+        <!-- single visible eye (left side, like reference) -->
+        <rect x="6"  y="24" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="24" width="18" height="6" fill="#7A4A28"/>
+        <rect x="30" y="24" width="6"  height="6" fill="#1A1310"/>
+        <rect x="36" y="24" width="54" height="6" fill="#7A4A28"/>
+        <rect x="90" y="24" width="6"  height="6" fill="#241812"/>
+
+        <rect x="6"  y="30" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="30" width="78" height="6" fill="#7A4A28"/>
+        <rect x="90" y="30" width="6"  height="6" fill="#241812"/>
+
+        <!-- muzzle top, big and slightly off-center -->
+        <rect x="6"  y="36" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="36" width="12" height="6" fill="#7A4A28"/>
+        <rect x="24" y="36" width="48" height="6" fill="#E0B583"/>
+        <rect x="72" y="36" width="12" height="6" fill="#7A4A28"/>
+        <rect x="90" y="36" width="6"  height="6" fill="#241812"/>
+
+        <!-- nose, shifted right within the muzzle -->
+        <rect x="6"  y="42" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="42" width="12" height="6" fill="#7A4A28"/>
+        <rect x="24" y="42" width="18" height="6" fill="#E0B583"/>
+        <rect x="42" y="42" width="12" height="6" fill="#1A1310"/>
+        <rect x="54" y="42" width="18" height="6" fill="#E0B583"/>
+        <rect x="72" y="42" width="12" height="6" fill="#7A4A28"/>
+        <rect x="90" y="42" width="6"  height="6" fill="#241812"/>
+
+        <!-- muzzle bottom, widens over chin -->
+        <rect x="6"  y="48" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="48" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="18" y="48" width="66" height="6" fill="#E0B583"/>
+        <rect x="84" y="48" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="90" y="48" width="6"  height="6" fill="#241812"/>
+
+        <!-- chin -->
+        <rect x="12" y="54" width="6"  height="6" fill="#241812"/>
+        <rect x="18" y="54" width="66" height="6" fill="#7A4A28"/>
+        <rect x="84" y="54" width="6"  height="6" fill="#241812"/>
+
+        <!-- neck -->
+        <rect x="6"  y="60" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="60" width="78" height="6" fill="#7A4A28"/>
+        <rect x="90" y="60" width="6"  height="6" fill="#241812"/>
+
+        <!-- shoulders / collar -->
+        <rect x="0"  y="66" width="6"  height="6" fill="#241812"/>
+        <rect x="6"  y="66" width="90" height="6" fill="#7A4A28"/>
+        <rect x="96" y="66" width="6"  height="6" fill="#241812"/>
+
+        <!-- sweater stripe: pink -->
+        <rect x="0"  y="72" width="6"  height="6" fill="#241812"/>
+        <rect x="6"  y="72" width="12" height="6" fill="#7A4A28"/>
+        <rect x="18" y="72" width="66" height="6" fill="#F2A6A0"/>
+        <rect x="84" y="72" width="12" height="6" fill="#7A4A28"/>
+        <rect x="96" y="72" width="6"  height="6" fill="#241812"/>
+
+        <!-- sweater stripe: white -->
+        <rect x="0"  y="78" width="6"  height="6" fill="#241812"/>
+        <rect x="6"  y="78" width="12" height="6" fill="#7A4A28"/>
+        <rect x="18" y="78" width="66" height="6" fill="#FBF4EC"/>
+        <rect x="84" y="78" width="12" height="6" fill="#7A4A28"/>
+        <rect x="96" y="78" width="6"  height="6" fill="#241812"/>
+
+        <!-- sweater stripe: pink -->
+        <rect x="0"  y="84" width="6"  height="6" fill="#241812"/>
+        <rect x="6"  y="84" width="12" height="6" fill="#7A4A28"/>
+        <rect x="18" y="84" width="66" height="6" fill="#F2A6A0"/>
+        <rect x="84" y="84" width="12" height="6" fill="#7A4A28"/>
+        <rect x="96" y="84" width="6"  height="6" fill="#241812"/>
+
+        <!-- sweater stripe: white, left paw begins dangling out -->
+        <rect x="0"  y="90" width="6"  height="6" fill="#241812"/>
+        <rect x="6"  y="90" width="12" height="6" fill="#7A4A28"/>
+        <rect x="18" y="90" width="66" height="6" fill="#FBF4EC"/>
+        <rect x="84" y="90" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="90" y="90" width="6"  height="6" fill="#241812"/>
+
+        <!-- sweater stripe: pink, left paw prominent, right side tucks in -->
+        <rect x="0"  y="96" width="6"  height="6" fill="#241812"/>
+        <rect x="6"  y="96" width="12" height="6" fill="#7A4A28"/>
+        <rect x="18" y="96" width="60" height="6" fill="#F2A6A0"/>
+        <rect x="78" y="96" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="84" y="96" width="6"  height="6" fill="#241812"/>
+
+        <!-- torso bottom, left paw still hanging lower than the body -->
+        <rect x="0"  y="102" width="6"  height="6" fill="#241812"/>
+        <rect x="6"  y="102" width="12" height="6" fill="#7A4A28"/>
+        <rect x="18" y="102" width="54" height="6" fill="#FBF4EC"/>
+        <rect x="72" y="102" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="78" y="102" width="6"  height="6" fill="#241812"/>
+
+        <!-- left paw tip finishes below the body; feet start -->
+        <rect x="6"  y="108" width="6"  height="6" fill="#241812"/>
+        <rect x="12" y="108" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="18" y="108" width="6"  height="6" fill="#241812"/>
+        <rect x="24" y="108" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="30" y="108" width="6"  height="6" fill="#241812"/>
+        <rect x="54" y="108" width="6"  height="6" fill="#241812"/>
+        <rect x="60" y="108" width="18" height="6" fill="#7A4A28"/>
+        <rect x="78" y="108" width="6"  height="6" fill="#241812"/>
+
+        <rect x="12" y="114" width="6"  height="6" fill="#241812"/>
+        <rect x="18" y="114" width="6"  height="6" fill="#7A4A28"/>
+        <rect x="24" y="114" width="6"  height="6" fill="#241812"/>
+        <rect x="54" y="114" width="6"  height="6" fill="#241812"/>
+        <rect x="60" y="114" width="18" height="6" fill="#7A4A28"/>
+        <rect x="78" y="114" width="6"  height="6" fill="#241812"/>
+
+        <rect x="12" y="120" width="12" height="6" fill="#241812"/>
+        <rect x="60" y="120" width="18" height="6" fill="#241812"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Nutrição · UFPI</p>
+    <h1>Quadro de Monitorias</h1>
+    <p class="sub" style="margin-bottom: 6px;">Entre com seu usuário e senha para acessar.</p>
+
+    <label for="authUser">Usuário</label>
+    <input type="text" id="authUser" placeholder="ex: rafael.silva" autocomplete="username">
+
+    <label for="authPass">Senha</label>
+    <input type="password" id="authPass" placeholder="Mín. 6 caracteres" autocomplete="current-password">
+
+    <button class="primary" id="authSubmitBtn">Entrar</button>
+    <span class="auth-toggle-link" id="authToggle">Não tenho conta — criar agora</span>
+    <div class="msg" id="authMsg"></div>
+  </div>
+</div>
+
+<div class="wrap" id="appWrap" style="display:none;">
 
   <header class="top">
     <div>
@@ -172,6 +352,7 @@
     <div class="badge-count">
       <b id="totalCount">0</b>
       manifestações registradas
+      <br><button class="logout-btn" id="logoutBtn">Sair</button>
     </div>
   </header>
 
@@ -190,10 +371,6 @@
 
       <label for="mat">Matrícula <span style="font-weight:400;">(opcional)</span></label>
       <input type="text" id="mat" placeholder="Ex: 2023xxxxxxx">
-
-      <label for="senha">Crie uma senha <span style="font-weight:400;">(para poder remover depois)</span></label>
-      <input type="password" id="senha" placeholder="Mín. 4 caracteres" autocomplete="new-password">
-      <p class="hint">Use um PIN simples só para isto, não uma senha que você usa em outros lugares.</p>
 
       <div class="row2">
         <div>
@@ -237,6 +414,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getFirestore, collection, doc, setDoc, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB7nQAxMd8MUlbGHeKkLmsgxByRQwBzZqQ",
@@ -249,7 +430,17 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence);
 const COLLECTION = 'monitoria_entries';
+
+// "Usuário" digitado pelo aluno vira um e-mail interno fake, já que o
+// Firebase Authentication trabalha com e-mail/senha. Isso é invisível na tela.
+const FAKE_EMAIL_DOMAIN = 'monitorias-nutricao-ufpi.app';
+function usernameToEmail(username){
+  const clean = username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  return clean + '@' + FAKE_EMAIL_DOMAIN;
+}
 
 // Senha mestra do administrador (você). Troque o valor abaixo por uma senha
 // sua — com ela você pode remover QUALQUER registro, além da senha do próprio aluno.
@@ -362,26 +553,38 @@ async function saveEntries(code, arr){
 
 // Single realtime listener over the whole collection keeps every connected
 // browser in sync, and both the board and the total counter stay live.
-onSnapshot(collection(db, COLLECTION), (snap) => {
-  snap.docChanges().forEach(change => {
-    const code = change.doc.id;
-    if(change.type === 'removed'){ delete cache[code]; }
-    else{ cache[code] = (change.doc.data().entries) || []; }
+// It only starts after login (see onAuthStateChanged below).
+let unsubscribeSnapshot = null;
+function startListening(){
+  if(unsubscribeSnapshot) return; // already listening
+  unsubscribeSnapshot = onSnapshot(collection(db, COLLECTION), (snap) => {
+    snap.docChanges().forEach(change => {
+      const code = change.doc.id;
+      if(change.type === 'removed'){ delete cache[code]; }
+      else{ cache[code] = (change.doc.data().entries) || []; }
+    });
+    cacheReady = true;
+    renderBoard();
+    updateTotal();
+  }, (err) => {
+    console.error('Firestore error:', err);
+    document.getElementById('ledgerWrap').innerHTML =
+      `<div class="empty"><div class="big">Não foi possível conectar ao banco de dados</div>Verifique a configuração do Firebase ou tente novamente em instantes.</div>`;
   });
-  cacheReady = true;
-  renderBoard();
-  updateTotal();
-}, (err) => {
-  console.error('Firestore error:', err);
-  document.getElementById('ledgerWrap').innerHTML =
-    `<div class="empty"><div class="big">Não foi possível conectar ao banco de dados</div>Verifique a configuração do Firebase ou tente novamente em instantes.</div>`;
-});
+}
+
+function stopListening(){
+  if(unsubscribeSnapshot){ unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+  cacheReady = false;
+  Object.keys(cache).forEach(k => delete cache[k]);
+}
 
 function getEntries(code){
   return cache[code] ? [...cache[code]] : [];
 }
 
 let currentSort = 'media';
+let currentUid = null; // uid do usuário logado, usado para saber quais registros são "meus"
 
 function renderBoard(){
   const code = boardDiscSelect.value;
@@ -396,8 +599,37 @@ function renderBoard(){
   let entries = getEntries(code);
   entries.sort((a,b)=> (b[currentSort] ?? -1) - (a[currentSort] ?? -1));
 
-  if(entries.length === 0){
-    wrap.innerHTML = `<div class="empty"><div class="big">Ainda ninguém manifestou interesse</div>Seja o primeiro a registrar interesse nesta disciplina.</div>`;
+  const hasRegistered = entries.some(e => e.ownerId === currentUid);
+
+  if(!hasRegistered){
+    const count = entries.length;
+    const countLine = count === 0
+      ? 'Ainda ninguém manifestou interesse nesta disciplina.'
+      : `${count} ${count === 1 ? 'pessoa já manifestou' : 'pessoas já manifestaram'} interesse nesta disciplina.`;
+    wrap.innerHTML = `
+      <div class="empty locked">
+        <div class="big">🔒 Registre seu interesse para ver a concorrência</div>
+        ${countLine}<br>
+        Isso garante que todo mundo contribua com a mesma transparência que está pedindo dos colegas.
+        <br><button class="primary" id="goRegisterBtn" style="margin-top:14px; width:auto; padding:9px 20px;">Registrar nesta disciplina</button>
+      </div>`;
+    const goBtn = document.getElementById('goRegisterBtn');
+    if(goBtn){
+      goBtn.addEventListener('click', ()=>{
+        if(CURRICULO.find(d=>d.code===code)){
+          customDisc.style.display = 'none';
+          discSelect.disabled = false;
+          discSelect.value = code;
+        } else {
+          customDisc.style.display = 'block';
+          discSelect.disabled = true;
+          customDisc.value = code;
+          toggleCustom.textContent = '✕ usar lista de disciplinas';
+        }
+        document.getElementById('nome').scrollIntoView({behavior:'smooth', block:'center'});
+        document.getElementById('nome').focus();
+      });
+    }
     return;
   }
 
@@ -411,7 +643,7 @@ function renderBoard(){
       <span class="name">${escapeHtml(e.nome)}${e.mat ? `<span class="mat">mat. ${escapeHtml(e.mat)}</span>` : ''}</span>
       <span class="num ${currentSort==='media'?'key':''}">${e.media != null ? e.media.toFixed(1) : '—'}</span>
       <span class="num ${currentSort==='ira'?'key':''}">${e.ira != null ? e.ira.toFixed(4) : '—'}</span>
-      <button class="rm" data-idx="${i}" title="Remover meu registro">remover</button>
+      <button class="rm" data-idx="${i}" title="${e.ownerId && e.ownerId === currentUid ? 'Remover meu registro' : 'Remover (apenas administrador)'}">${e.ownerId && e.ownerId === currentUid ? 'remover' : '🔒'}</button>
     </div>`;
   });
   rows += `</div>`;
@@ -421,12 +653,21 @@ function renderBoard(){
     btn.addEventListener('click', async ()=>{
       const idx = +btn.dataset.idx;
       const target = entries[idx];
-      const input = prompt(`Digite a senha cadastrada por "${target.nome}" (ou a senha de administrador) para remover:`);
-      if(input === null) return;
-      if(input === target.senha || input === ADMIN_PASSWORD){
-        const updated = getEntries(code).filter(e => e.nome !== target.nome);
+
+      // Dono logado remove o próprio registro direto, sem senha.
+      if(target.ownerId && target.ownerId === currentUid){
+        if(!confirm(`Remover seu registro ("${target.nome}") desta disciplina?`)) return;
+        const updated = getEntries(code).filter(e => e !== target);
         await saveEntries(code, updated);
-        // renderBoard()/updateTotal() run again automatically via onSnapshot
+        return;
+      }
+
+      // Qualquer outro registro só sai com a senha de administrador.
+      const input = prompt('Este registro não é seu. Digite a senha de administrador para remover:');
+      if(input === null) return;
+      if(input === ADMIN_PASSWORD){
+        const updated = getEntries(code).filter(e => e !== target);
+        await saveEntries(code, updated);
       } else {
         alert('Senha incorreta. O registro não foi removido.');
       }
@@ -462,12 +703,11 @@ document.getElementById('submitBtn').addEventListener('click', async ()=>{
   const code = usingCustom ? customDisc.value.trim() : discSelect.value;
   const nome = document.getElementById('nome').value.trim();
   const mat = document.getElementById('mat').value.trim();
-  const senha = document.getElementById('senha').value;
   const media = parseFloat(document.getElementById('media').value.replace(',','.'));
   const ira = parseFloat(document.getElementById('ira').value.replace(',','.'));
 
-  if(!code || !nome || isNaN(media) || isNaN(ira) || senha.length < 4){
-    msg.textContent = 'Preencha disciplina, nome, média, IRA e uma senha com pelo menos 4 caracteres.';
+  if(!code || !nome || isNaN(media) || isNaN(ira)){
+    msg.textContent = 'Preencha disciplina, nome, média e IRA para registrar.';
     msg.classList.add('err'); msg.style.display='block';
     return;
   }
@@ -484,16 +724,16 @@ document.getElementById('submitBtn').addEventListener('click', async ()=>{
     const entries = getEntries(code);
     const already = entries.find(e => e.nome.toLowerCase() === nome.toLowerCase());
     if(already){
-      if(already.senha !== senha && senha !== ADMIN_PASSWORD){
-        msg.textContent = 'Já existe um registro com esse nome nesta disciplina. Se for você, use a mesma senha que cadastrou antes.';
+      if(already.ownerId && already.ownerId !== currentUid){
+        msg.textContent = 'Esse nome já está cadastrado por outro usuário nesta disciplina. Tente usar o nome completo com sobrenome.';
         msg.classList.add('err'); msg.style.display='block';
         btn.disabled = false; btn.textContent = 'Registrar interesse';
         return;
       }
       already.media = media; already.ira = ira; already.mat = mat;
-      if(senha !== ADMIN_PASSWORD) already.senha = senha;
+      already.ownerId = currentUid;
     } else {
-      entries.push({nome, mat, media, ira, senha, ts: Date.now()});
+      entries.push({nome, mat, media, ira, ownerId: currentUid, ts: Date.now()});
     }
     await saveEntries(code, entries);
 
@@ -521,7 +761,78 @@ document.getElementById('submitBtn').addEventListener('click', async ()=>{
 
 // init
 boardDiscSelect.value = CURRICULO[0].code;
-renderBoard();
+
+// ---- Autenticação (usuário/senha) ----
+const authOverlay = document.getElementById('authOverlay');
+const appWrap = document.getElementById('appWrap');
+const authUser = document.getElementById('authUser');
+const authPass = document.getElementById('authPass');
+const authSubmitBtn = document.getElementById('authSubmitBtn');
+const authToggle = document.getElementById('authToggle');
+const authMsg = document.getElementById('authMsg');
+
+let isSignupMode = false;
+authToggle.addEventListener('click', ()=>{
+  isSignupMode = !isSignupMode;
+  authSubmitBtn.textContent = isSignupMode ? 'Criar conta' : 'Entrar';
+  authToggle.textContent = isSignupMode ? 'Já tenho conta — entrar' : 'Não tenho conta — criar agora';
+  authMsg.style.display = 'none';
+});
+
+function authErrorMessage(err){
+  switch(err.code){
+    case 'auth/email-already-in-use': return 'Esse usuário já existe. Clique em "Já tenho conta — entrar".';
+    case 'auth/weak-password': return 'Senha muito fraca (mínimo 6 caracteres).';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential': return 'Usuário ou senha incorretos.';
+    case 'auth/invalid-email': return 'Usuário inválido — use apenas letras, números, ponto ou hífen.';
+    default: return 'Não foi possível continuar. Tente novamente.';
+  }
+}
+
+authSubmitBtn.addEventListener('click', async ()=>{
+  authMsg.className = 'msg'; authMsg.style.display = 'none';
+  const user = authUser.value.trim();
+  const pass = authPass.value;
+  if(user.length < 3 || pass.length < 6){
+    authMsg.textContent = 'Usuário com ao menos 3 caracteres e senha com ao menos 6.';
+    authMsg.classList.add('err'); authMsg.style.display = 'block';
+    return;
+  }
+  const email = usernameToEmail(user);
+  authSubmitBtn.disabled = true;
+  try{
+    if(isSignupMode){
+      await createUserWithEmailAndPassword(auth, email, pass);
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  }catch(err){
+    authMsg.textContent = authErrorMessage(err);
+    authMsg.classList.add('err'); authMsg.style.display = 'block';
+  }finally{
+    authSubmitBtn.disabled = false;
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', ()=> signOut(auth));
+
+onAuthStateChanged(auth, (user)=>{
+  if(user){
+    currentUid = user.uid;
+    authOverlay.style.display = 'none';
+    appWrap.style.display = 'block';
+    authUser.value = ''; authPass.value = '';
+    startListening();
+    renderBoard();
+  } else {
+    currentUid = null;
+    authOverlay.style.display = 'flex';
+    appWrap.style.display = 'none';
+    stopListening();
+  }
+});
 </script>
 </body>
 </html>
