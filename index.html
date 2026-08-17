@@ -176,7 +176,14 @@
 
   .auth-overlay{
     position: fixed; inset: 0; background: var(--bg);
-    display:flex; align-items:center; justify-content:center; z-index: 100; padding: 20px;
+    display:flex; flex-direction: column; align-items:center; justify-content:center;
+    gap: 18px; z-index: 100; padding: 20px;
+  }
+  .ai-badge{
+    display: inline-block;
+    background: var(--green); color: #fff; font-family:'IBM Plex Sans', sans-serif;
+    font-size: 12.5px; font-weight: 500; padding: 8px 18px; border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(23,40,31,0.15); text-align: center;
   }
   .auth-card{
     position: relative;
@@ -221,6 +228,58 @@
     font-size: 15px; color: var(--ink-soft); cursor: pointer; padding: 4px; line-height: 1;
   }
   .modal-close:hover{ color: var(--ink); }
+
+  .community-fab{
+    position: fixed; bottom: 20px; left: 20px; z-index: 60;
+    display: flex; align-items: center; height: 44px; padding: 10px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(23,40,31,0.14); cursor: pointer;
+    transition: box-shadow .2s ease; overflow: hidden;
+  }
+  .community-fab:hover{ box-shadow: 0 4px 16px rgba(23,40,31,0.2); }
+  .community-fab-icon{
+    width: 22px; height: 22px; flex-shrink: 0; display:block;
+  }
+  .community-fab-label{
+    max-width: 0; opacity: 0; white-space: nowrap; overflow: hidden;
+    font-family:'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--green-dark); transition: max-width .28s ease, opacity .22s ease, margin-left .28s ease;
+    margin-left: 0;
+  }
+  .community-fab:hover .community-fab-label{ max-width: 140px; opacity: 1; margin-left: 8px; }
+
+  .community-card{ max-width: 480px; text-align: left; }
+  .community-card h2{
+    font-family:'Lora', serif; font-size: 18px; color: var(--green-dark); margin: 4px 0 4px;
+  }
+  .community-comments{
+    max-height: 240px; overflow-y: auto; margin: 14px 0; border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  .comment-item{
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .comment-item:last-child{ border-bottom: none; }
+  .comment-author{
+    font-size: 12px; font-weight: 600; color: var(--green-dark);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .comment-text{ font-size: 13px; color: var(--ink); margin-top: 3px; line-height: 1.45; }
+  .comment-remove{
+    background:none; border:none; color:#B0BDB4; cursor:pointer; font-size: 11px; flex-shrink:0;
+  }
+  .comment-remove:hover{ color: var(--danger); }
+  .community-card textarea{
+    width:100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
+    font-family:'IBM Plex Sans', sans-serif; font-size: 13.5px; background: #FCFDFC; color: var(--ink);
+    resize: vertical; min-height: 64px;
+  }
+  .community-card textarea:focus{ outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+  .anon-check{
+    display:flex; align-items:center; gap: 7px; font-size: 12.5px; color: var(--ink-soft);
+    margin: 10px 0 2px; cursor: pointer;
+  }
+  .anon-check input{ width:auto; accent-color: var(--green); }
 </style>
 </head>
 <body>
@@ -269,7 +328,44 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="communityBackdrop">
+  <div class="modal-card community-card">
+    <button class="modal-close" id="communityCloseBtn" aria-label="Fechar">✕</button>
+    <p class="eyebrow">Nutrição · UFPI</p>
+    <h2>Comunidade — experiências de monitoria</h2>
+    <p class="sub" style="margin-bottom: 6px;">Escolha uma disciplina, veja o que outros alunos disseram sobre a monitoria e, se quiser, deixe sua própria experiência.</p>
+
+    <label for="communityDiscSelect">Disciplina</label>
+    <select id="communityDiscSelect"></select>
+
+    <div class="community-comments" id="communityComments"></div>
+
+    <label for="communityText">Deixe sua experiência</label>
+    <textarea id="communityText" rows="3" placeholder="Como foi cursar a disciplina como monitor(a)? Dicas para quem está pensando em se candidatar..."></textarea>
+
+    <label class="anon-check" for="communityAnon">
+      <input type="checkbox" id="communityAnon"> Publicar de forma anônima
+    </label>
+
+    <label for="communityName" id="communityNameLabel">Seu nome</label>
+    <input type="text" id="communityName" placeholder="Nome que aparecerá junto ao comentário">
+
+    <button class="primary" id="communitySubmitBtn">Publicar comentário</button>
+    <div class="msg" id="communityMsg"></div>
+  </div>
+</div>
+
 <div class="wrap" id="appWrap" style="display:none;">
+
+  <button class="community-fab" id="communityFab" aria-label="Comunidade">
+    <svg class="community-fab-icon" id="communityFabIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="9" cy="8" r="3" fill="#2F6B4F"/>
+      <circle cx="17" cy="9" r="2.4" fill="#B7912C"/>
+      <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M13.5 14.2c2.6 0.3 4.5 2.5 4.5 5.3" stroke="#B7912C" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="community-fab-label">Comunidade</span>
+  </button>
 
   <header class="top">
     <div>
@@ -340,6 +436,10 @@
   </div>
 
   <footer class="note">Dados ficam visíveis para qualquer pessoa com acesso a este quadro. Não compartilhe informações além de nome, matrícula, média e IRA.</footer>
+
+  <div style="text-align:center; margin-top: 18px;">
+    <span class="ai-badge">Site desenvolvido com auxílio de inteligência artificial</span>
+  </div>
 </div>
 
 <script type="module">
@@ -441,6 +541,7 @@ CURRICULO.forEach(d => { (byPeriod[d.p] = byPeriod[d.p] || []).push(d); });
 
 const discSelect = document.getElementById('discSelect');
 const boardDiscSelect = document.getElementById('boardDiscSelect');
+const communityDiscSelect = document.getElementById('communityDiscSelect');
 
 function buildOptions(sel, withPlaceholder){
   sel.innerHTML = '';
@@ -463,6 +564,7 @@ function buildOptions(sel, withPlaceholder){
 }
 buildOptions(discSelect, true);
 buildOptions(boardDiscSelect, false);
+buildOptions(communityDiscSelect, false);
 
 // custom discipline toggle
 const toggleCustom = document.getElementById('toggleCustom');
@@ -511,6 +613,80 @@ function stopListening(){
   if(unsubscribeSnapshot){ unsubscribeSnapshot(); unsubscribeSnapshot = null; }
   cacheReady = false;
   Object.keys(cache).forEach(k => delete cache[k]);
+}
+
+// ---- Comunidade: comentários de experiência por disciplina ----
+const COMMUNITY_COLLECTION = 'community_comments';
+const communityCache = {}; // { code: [ {texto, nome|null, ownerId, ts} ] }
+let communityCacheReady = false;
+let unsubscribeCommunitySnapshot = null;
+
+function startCommunityListening(){
+  if(unsubscribeCommunitySnapshot) return;
+  unsubscribeCommunitySnapshot = onSnapshot(collection(db, COMMUNITY_COLLECTION), (snap) => {
+    snap.docChanges().forEach(change => {
+      const code = change.doc.id;
+      if(change.type === 'removed'){ delete communityCache[code]; }
+      else{ communityCache[code] = (change.doc.data().comments) || []; }
+    });
+    communityCacheReady = true;
+    renderCommunityComments();
+  }, (err) => {
+    console.error('Firestore (comunidade) error:', err);
+    const wrap = document.getElementById('communityComments');
+    if(wrap) wrap.innerHTML = `<div class="empty">Não foi possível carregar os comentários agora.</div>`;
+  });
+}
+
+function stopCommunityListening(){
+  if(unsubscribeCommunitySnapshot){ unsubscribeCommunitySnapshot(); unsubscribeCommunitySnapshot = null; }
+  communityCacheReady = false;
+  Object.keys(communityCache).forEach(k => delete communityCache[k]);
+}
+
+function getCommunityComments(code){
+  return communityCache[code] ? [...communityCache[code]] : [];
+}
+
+async function saveCommunityComments(code, arr){
+  await setDoc(doc(db, COMMUNITY_COLLECTION, code), { comments: arr, updatedAt: Date.now() });
+}
+
+function renderCommunityComments(){
+  const wrap = document.getElementById('communityComments');
+  if(!wrap) return;
+  const code = communityDiscSelect.value;
+  if(!code){ wrap.innerHTML = ''; return; }
+
+  if(!communityCacheReady){ wrap.innerHTML = `<div class="empty">Carregando comentários...</div>`; return; }
+
+  const comments = getCommunityComments(code).sort((a,b) => (b.ts||0) - (a.ts||0));
+  if(comments.length === 0){
+    wrap.innerHTML = `<div class="empty">Ainda não há comentários sobre a monitoria desta disciplina. Seja o primeiro a compartilhar sua experiência!</div>`;
+    return;
+  }
+
+  wrap.innerHTML = comments.map((c, i) => {
+    const isMine = c.ownerId && c.ownerId === currentUid;
+    const author = c.nome ? escapeHtml(c.nome) : 'Anônimo';
+    return `<div class="comment-item">
+      <div class="comment-author">
+        <span>${author}</span>
+        ${isMine ? `<button class="comment-remove" data-idx="${i}" title="Remover meu comentário">remover</button>` : ''}
+      </div>
+      <div class="comment-text">${escapeHtml(c.texto)}</div>
+    </div>`;
+  }).join('');
+
+  wrap.querySelectorAll('.comment-remove').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const idx = +btn.dataset.idx;
+      const target = comments[idx];
+      if(!confirm('Remover seu comentário?')) return;
+      const updated = getCommunityComments(code).filter(c => c !== target);
+      await saveCommunityComments(code, updated);
+    });
+  });
 }
 
 function getEntries(code){
@@ -792,6 +968,88 @@ signupBackdrop.addEventListener('click', (e)=>{
 });
 document.addEventListener('keydown', (e)=>{
   if(e.key === 'Escape' && signupBackdrop.classList.contains('open')) closeSignupModal();
+  if(e.key === 'Escape' && communityBackdrop.classList.contains('open')) closeCommunityModal();
+});
+
+// ---- Comunidade (pop-up) ----
+const communityFab = document.getElementById('communityFab');
+const communityBackdrop = document.getElementById('communityBackdrop');
+const communityCloseBtn = document.getElementById('communityCloseBtn');
+const communityText = document.getElementById('communityText');
+const communityAnon = document.getElementById('communityAnon');
+const communityName = document.getElementById('communityName');
+const communityNameLabel = document.getElementById('communityNameLabel');
+const communitySubmitBtn = document.getElementById('communitySubmitBtn');
+const communityMsg = document.getElementById('communityMsg');
+
+function updateCommunityNameVisibility(){
+  const hide = communityAnon.checked;
+  communityName.style.display = hide ? 'none' : '';
+  communityNameLabel.style.display = hide ? 'none' : '';
+}
+communityAnon.addEventListener('change', updateCommunityNameVisibility);
+
+function openCommunityModal(){
+  if(!communityDiscSelect.value){
+    communityDiscSelect.value = CURRICULO[0].code;
+  }
+  communityText.value = '';
+  communityName.value = '';
+  communityAnon.checked = false;
+  updateCommunityNameVisibility();
+  communityMsg.style.display = 'none';
+  communityBackdrop.classList.add('open');
+  renderCommunityComments();
+}
+function closeCommunityModal(){
+  communityBackdrop.classList.remove('open');
+}
+
+communityFab.addEventListener('click', openCommunityModal);
+communityCloseBtn.addEventListener('click', closeCommunityModal);
+communityBackdrop.addEventListener('click', (e)=>{
+  if(e.target === communityBackdrop) closeCommunityModal();
+});
+communityDiscSelect.addEventListener('change', renderCommunityComments);
+
+communitySubmitBtn.addEventListener('click', async ()=>{
+  communityMsg.className = 'msg'; communityMsg.style.display = 'none';
+  const code = communityDiscSelect.value;
+  const texto = communityText.value.trim();
+  const anon = communityAnon.checked;
+  const nome = communityName.value.trim();
+
+  if(!code || texto.length < 5){
+    communityMsg.textContent = 'Escreva um comentário com pelo menos 5 caracteres.';
+    communityMsg.classList.add('err'); communityMsg.style.display = 'block';
+    return;
+  }
+  if(!anon && !nome){
+    communityMsg.textContent = 'Digite seu nome ou marque "Publicar de forma anônima".';
+    communityMsg.classList.add('err'); communityMsg.style.display = 'block';
+    return;
+  }
+
+  communitySubmitBtn.disabled = true;
+  try{
+    const comments = getCommunityComments(code);
+    comments.push({
+      texto,
+      nome: anon ? null : nome,
+      ownerId: currentUid,
+      ts: Date.now()
+    });
+    await saveCommunityComments(code, comments);
+    communityText.value = '';
+    communityMsg.textContent = 'Comentário publicado!';
+    communityMsg.classList.add('ok'); communityMsg.style.display = 'block';
+  }catch(err){
+    console.error(err);
+    communityMsg.textContent = 'Não foi possível publicar. Tente novamente.';
+    communityMsg.classList.add('err'); communityMsg.style.display = 'block';
+  }finally{
+    communitySubmitBtn.disabled = false;
+  }
 });
 
 function authErrorMessage(err){
@@ -874,13 +1132,16 @@ onAuthStateChanged(auth, (user)=>{
     appWrap.style.display = 'block';
     authUser.value = ''; authPass.value = '';
     startListening();
+    startCommunityListening();
     renderBoard();
     renderOverview();
   } else {
     currentUid = null;
     authOverlay.style.display = 'flex';
     appWrap.style.display = 'none';
+    closeCommunityModal();
     stopListening();
+    stopCommunityListening();
   }
 });
 </script>
