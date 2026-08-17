@@ -31,7 +31,7 @@
     font-family: 'IBM Plex Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap{ max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  .wrap{ max-width: 1100px; margin: 0 auto; padding: 92px 20px 60px; }
 
   header.top{
     display:flex; align-items:flex-end; justify-content:space-between; gap: 20px;
@@ -56,7 +56,7 @@
   @media (max-width: 820px){ .grid{ grid-template-columns: 1fr; } }
 
   @media (max-width: 600px){
-    .wrap{ padding: 16px 12px 40px; }
+    .wrap{ padding: 84px 12px 40px; }
     header.top{ flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; }
     h1{ font-size: 23px; }
     .sub{ max-width: none; font-size: 13px; }
@@ -230,23 +230,23 @@
   .modal-close:hover{ color: var(--ink); }
 
   .community-fab{
-    position: fixed; bottom: 20px; left: 20px; z-index: 60;
-    display: flex; align-items: center; height: 44px; padding: 10px;
+    position: fixed; top: 20px; left: 20px; z-index: 60;
+    display: flex; align-items: center; height: 54px; padding: 12px;
     background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
     box-shadow: 0 2px 10px rgba(23,40,31,0.14); cursor: pointer;
     transition: box-shadow .2s ease; overflow: hidden;
   }
   .community-fab:hover{ box-shadow: 0 4px 16px rgba(23,40,31,0.2); }
   .community-fab-icon{
-    width: 22px; height: 22px; flex-shrink: 0; display:block;
+    width: 28px; height: 28px; flex-shrink: 0; display:block;
   }
   .community-fab-label{
     max-width: 0; opacity: 0; white-space: nowrap; overflow: hidden;
-    font-family:'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family:'IBM Plex Sans', sans-serif; font-size: 14.5px; font-weight: 600;
     color: var(--green-dark); transition: max-width .28s ease, opacity .22s ease, margin-left .28s ease;
     margin-left: 0;
   }
-  .community-fab:hover .community-fab-label{ max-width: 140px; opacity: 1; margin-left: 8px; }
+  .community-fab:hover .community-fab-label{ max-width: 150px; opacity: 1; margin-left: 9px; }
 
   .community-card{ max-width: 480px; text-align: left; }
   .community-card h2{
