@@ -285,6 +285,79 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
 .legacy-note{font-size:12px;color:var(--ink-soft);background:var(--bg);border-radius:6px;padding:8px 10px;margin-top:12px}
 .vote[disabled]{cursor:default;opacity:.7}
 .top-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+/* ---- cadastro em etapas ---- */
+.onb{max-width:620px;margin:0 auto}
+.onb-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px 24px;box-shadow:0 4px 18px rgba(23,40,31,.08);margin-top:70px}
+.onb-card .faminto{position:absolute;top:-86px;right:10px;width:84px;pointer-events:none}
+.onb-card h1{font-size:24px}
+.steps{display:flex;gap:6px;margin:16px 0 20px;list-style:none;padding:0}
+.steps li{flex:1;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);border-top:3px solid var(--line);padding-top:6px}
+.steps li.on{color:var(--green-dark);border-top-color:var(--green)}
+.steps li.done{color:var(--green);border-top-color:var(--green)}
+.onb-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;align-items:center}
+.onb-actions .primary{margin-top:0;width:auto;padding:11px 22px}
+.onb-actions .primary:disabled{background:var(--disabled);cursor:not-allowed}
+.photo-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.photo-row .av{--s:96px;font-size:34px}
+.photo-row .av .st{width:20px;height:20px;border-width:3px;right:3px;bottom:3px}
+.photo-row .col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.req{color:var(--danger)}
+
+/* pastas de período */
+.picked{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center;padding:8px;border:1px dashed var(--line);border-radius:8px;background:var(--field)}
+.picked .none{font-size:12.5px;color:var(--ink-soft)}
+.pchip{display:inline-flex;align-items:center;gap:6px;background:var(--green-dark);color:#fff;border-radius:999px;padding:4px 6px 4px 10px;font-size:12px;max-width:100%}
+.pchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip button{background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;padding:0;cursor:pointer;font-size:10px;flex:0 0 auto}
+.pchip button:hover{background:var(--danger)}
+.folders{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.folder{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.folder summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;user-select:none}
+.folder summary::-webkit-details-marker{display:none}
+.folder summary svg{width:22px;height:22px;flex:0 0 auto}
+.folder summary .ft{font-weight:600;color:var(--green-dark);flex:1}
+.folder summary .fc{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.folder summary .fc.has{color:#fff;background:var(--gold);border-color:var(--gold)}
+.folder summary .chev{transition:transform .15s;color:var(--ink-soft)}
+.folder[open] summary{border-bottom:1px solid var(--line);background:var(--bg)}
+.folder[open] summary .chev{transform:rotate(90deg)}
+.folder[open] summary .closed{display:none}
+.folder:not([open]) summary .open{display:none}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;padding:10px}
+.dbtn{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--field);border-radius:6px;padding:8px 10px;cursor:pointer;color:var(--ink);font-size:12.5px;line-height:1.3;position:relative}
+.dbtn small{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft)}
+.dbtn:hover{border-color:var(--green)}
+.dbtn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;padding-right:26px}
+.dbtn[aria-pressed="true"] small{color:#dbeadf}
+.dbtn[aria-pressed="true"]::after{content:"✓";position:absolute;right:9px;top:50%;transform:translateY(-50%);font-weight:700}
+.bio-count{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);text-align:right;margin-top:4px}
+.mini{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);margin-top:16px}
+.mini .av{--s:48px;font-size:17px}
+.mini .nm{font-weight:600}
+.mini .b{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+.mini .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.err-line{font-size:12px;color:var(--danger);margin:8px 0 0}
+
+/* perfil */
+.courses-period{margin-top:12px}
+.courses-period h3{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px;font-weight:600}
+.cchips{display:flex;flex-wrap:wrap;gap:6px}
+.cchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--green);color:var(--green-dark);background:var(--green-soft);border-radius:6px;padding:4px 6px 4px 9px;font-size:12.5px;text-decoration:none}
+.cchip b{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--green)}
+.cchip button{background:none;border:none;color:var(--ink-soft);cursor:pointer;font-size:11px;padding:0 2px}
+.cchip button:hover{color:var(--danger)}
+.edit-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pf-bio{font-size:13px;color:var(--ink);margin:8px 0 0;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:600px){.onb-card{padding:20px 16px;margin-top:64px}.onb-card .faminto{width:70px;top:-72px}.dgrid{grid-template-columns:1fr}}
+.onb-overlay{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:95;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cchip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
+.cchip a:hover{text-decoration:underline;text-underline-offset:2px}
+.stack-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.mydisc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mylbl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.mychips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.mychips a{font-size:12.5px;text-decoration:none;color:var(--green-dark);border:1px solid var(--green);background:var(--green-soft);border-radius:999px;padding:4px 11px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.mychips a.on{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
 </style>
 </head>
 <body>
@@ -322,6 +395,8 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
     <div class="msg err" id="signupMsg" hidden></div>
   </form>
 </div>
+
+<div class="onb-overlay" id="onbOverlay" hidden></div>
 
 <div class="wrap" id="appWrap" hidden>
   <header class="top">
@@ -411,14 +486,14 @@ const MIN=60000;
 
 /* ---------- estado ---------- */
 const st={uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},openPid:null,denied:false};
-const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false};
+const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set()};
 let unsubs=[], unsubReplies=null;
 
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=code=>CURRICULO.find(d=>d.code===code)||{code,p:0,name:code};
-const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan)\b/gi,w=>w.toUpperCase());
+const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan)\b/gi,w=>w.toUpperCase()).replace(/ À /g,' à ');
 const rel=ts=>{const m=Math.round((Date.now()-(ts||0))/MIN);if(m<1)return'agora';if(m<60)return`há ${m} min`;const h=Math.round(m/60);if(h<24)return`há ${h} h`;const d=Math.round(h/24);return d<30?`há ${d} d`:d<365?`há ${Math.round(d/30)} mês`:`há ${Math.round(d/365)} ano`};
 const size=b=>!b?'link':b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 const ext=n=>(String(n).split('.').pop()||'arq').slice(0,4);
@@ -544,6 +619,13 @@ function dropZone(id){
     <p class="hint">No Drive, deixe o arquivo como "Qualquer pessoa com o link pode ver". Até 5 links.</p>
     <div id="fileslist">${filesList()}</div>`;
 }
+function myDiscRow(){
+  const mine=(st.users[st.uid]?.disciplinas||[]).filter(c=>CURRICULO.some(d=>d.code===c)).map(D).sort((a,b)=>a.p-b.p);
+  if(!mine.length) return '';
+  return `<div class="mydisc"><span class="mylbl">Minhas disciplinas</span><div class="mychips">
+    <a href="#forum" data-allmine class="${!ui.forumDisc?'on':''}">Todas</a>
+    ${mine.map(d=>`<a href="#forum-${d.code}" class="${ui.forumDisc===d.code?'on':''}" title="${esc(cap(d.name))}">${esc(cap(d.name))}</a>`).join('')}</div></div>`;
+}
 function vForum(){
   if(!st.postsReady) return `<div class="loading">Carregando publicações…</div>`;
   const d=ui.forumDisc?D(ui.forumDisc):null, list=filteredPosts();
@@ -554,6 +636,7 @@ function vForum(){
         <div><label for="forum-disc">Disciplina</label><select id="forum-disc">${discOptions(ui.forumDisc,true)}</select></div>
         <div><label for="q">Buscar</label><input type="search" id="q" placeholder="Ex.: GET, TACO, Krebs" value="${esc(ui.q)}"></div>
       </div>
+      ${myDiscRow()}
       <div class="toggle" role="group" aria-label="Tipo de publicação">${[['','Tudo'],['duvida','Dúvidas'],['material','Materiais'],['dica','Dicas'],['experiencia','Experiências']].map(([k,l])=>`<button data-tipo="${k}" class="${ui.tipo===k?'active':''}">${l}</button>`).join('')}</div>
     </div>
     <div class="grid">
@@ -1155,30 +1238,126 @@ function vPerfil(uid){
   const posts=st.posts.filter(p=>p.autorUid===uid&&(mine||!p.anon));
   const v=posts.reduce((s,p)=>s+votes(p),0), rr=posts.reduce((s,p)=>s+(p.respostasCount||0),0), solved=posts.filter(p=>p.melhor).length;
   const s=STATUS[u.status]?u.status:'online';
-  const left=mine?`<form class="card" id="fperfil">
-      <div class="pf-head">${avatar(uid,112)}
-        <div class="pf-actions"><input type="file" id="pf-foto" accept="image/*" hidden>
-          <button type="button" class="ghost" data-pick="pf-foto">${u.foto?'Trocar foto':'Adicionar foto'}</button>
-          ${u.foto?'<button type="button" class="ghost" id="pf-rmfoto">Remover</button>':''}</div></div>
+  const disc=(u.disciplinas||[]).filter(c=>CURRICULO.some(d=>d.code===c));
+  const byP={}; disc.map(D).forEach(d=>(byP[d.p]||=[]).push(d));
+  const courses=Object.keys(byP).sort().map(p=>`<div class="courses-period"><h3>${p}º período</h3><div class="cchips">${byP[p].map(d=>`<span class="cchip"><a href="#forum-${d.code}"><b>${d.code}</b> ${esc(cap(d.name))}</a>${mine?`<button type="button" data-rmdisc="${d.code}" aria-label="Remover ${esc(cap(d.name))}" title="Remover">✕</button>`:''}</span>`).join('')}</div></div>`).join('');
+  const head=`<div class="pf-head">${avatar(uid,112)}<div class="pf-name">${esc(u.nome)}</div>
+      <div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período${u.monitor?' · <span class="badge">monitor</span>':''}</div>
+      ${u.bio?`<p class="pf-bio">${esc(u.bio)}</p>`:mine?'<p class="hint">Sem bio ainda.</p>':''}</div>`;
+  const left=mine?`<div class="card">${head}
       <label>Status no momento</label>
       <div class="status-opts">${Object.entries(STATUS).map(([k,[l,dsc]])=>`<button type="button" data-status="${k}" class="${s===k?'active':''}" aria-pressed="${s===k}"><i class="st ${k}"></i><span>${l}<small>${dsc}</small></span></button>`).join('')}</div>
-      <label for="pf-nome">Nome exibido</label><input type="text" id="pf-nome" value="${esc(u.nome)}" maxlength="40" required>
-      <label for="pf-per">Período</label><select id="pf-per">${[1,2,3,4,5,6,7,8,9].map(p=>`<option value="${p}"${p===u.periodo?' selected':''}>${p}º período</option>`).join('')}</select>
-      <label for="pf-bio">Sobre você <span style="font-weight:400">(opcional)</span></label><textarea id="pf-bio" maxlength="160" style="min-height:64px" placeholder="Ex.: Quero seguir em nutrição esportiva.">${esc(u.bio||'')}</textarea>
-      <button class="primary" type="submit">Salvar perfil</button>
+      <button type="button" class="ghost" data-onbedit style="width:100%;margin-top:14px">Editar foto, nome, período e bio</button>
       <button class="ghost" type="button" id="logoutBtn" style="width:100%;margin-top:8px">Sair da conta</button>
-    </form>`
-  :`<div class="card"><div class="pf-head">${avatar(uid,112)}<div class="pf-name">${esc(u.nome)}</div>
-      <div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período${u.monitor?' · <span class="badge">monitor</span>':''}</div>
-      ${u.bio?`<p class="sub" style="margin-top:8px">${esc(u.bio)}</p>`:''}
-      ${st.isAdmin?`<button type="button" class="ghost" data-setmonitor="${esc(uid)}" style="margin-top:10px">${u.monitor?'Remover selo de monitor':'Marcar como monitor(a)'} (admin)</button>`:''}</div></div>`;
+    </div>`
+  :`<div class="card">${head}
+      ${st.isAdmin?`<div style="text-align:center"><button type="button" class="ghost" data-setmonitor="${esc(uid)}" style="margin-top:10px">${u.monitor?'Remover selo de monitor':'Marcar como monitor(a)'} (admin)</button></div>`:''}</div>`;
   return `<div class="grid">${left}
+    <div class="stack-col">
+    <div class="card">
+      <div class="edit-head"><h2 style="margin:0">${mine?'Disciplinas que estou cursando':'Disciplinas que está cursando'} <span class="n">${disc.length}</span></h2>
+        ${mine?`<button type="button" class="ghost" data-discedit>${ui.discEdit?'Concluir':'+ Adicionar disciplinas'}</button>`:''}</div>
+      ${disc.length?courses:`<div class="empty">${mine?'Nenhuma disciplina. Adicione as que você está cursando.':'Nenhuma disciplina informada.'}</div>`}
+      ${mine&&ui.discEdit?`<div style="margin-top:6px">${discPicker(disc,'pf')}</div>`:''}
+      ${mine?'<p class="hint" style="margin-top:14px">Clique em uma disciplina para abrir o fórum dela, ou no ✕ para removê-la.</p>':''}
+    </div>
     <div class="card">
       <h2>${mine?'Sua atividade':'Atividade'}</h2>
       <div class="stats"><div><b>${posts.length}</b><span>publicações</span></div><div><b>${rr}</b><span>respostas recebidas</span></div><div><b>${solved}</b><span>dúvidas resolvidas</span></div><div><b>${v}</b><span>votos recebidos</span></div></div>
       <div class="sec-title">Publicações</div>
       ${posts.length?`<div class="posts">${posts.map(postRow).join('')}</div>`:`<div class="empty">${mine?'Você ainda não publicou nada. <a href="#forum">Ir para o fórum</a>':'Nenhuma publicação ainda.'}</div>`}
-    </div></div>`;
+    </div></div></div>`;
+}
+
+/* ---------- pastas de período (seleção de disciplinas) ---------- */
+const FOLDER='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="#F2E9CE" stroke="#B7912C" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const FOLDER_OPEN='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5V10H7.2a1.5 1.5 0 0 0-1.4 1L3 18z" fill="#F2E9CE" stroke="#B7912C" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.8 11a1.5 1.5 0 0 1 1.4-1H21.5l-2.6 8a1.5 1.5 0 0 1-1.4 1H3z" fill="#B7912C" stroke="#B7912C" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function discPicker(selected,ctx){
+  const sel=new Set(selected), f=norm(ui.discFilter);
+  let html=`<label for="dfilter-${ctx}" style="margin-top:14px">Procurar disciplina</label><input type="search" id="dfilter-${ctx}" data-dfilter placeholder="Ex.: dietoterapia, DNU0055" value="${esc(ui.discFilter)}"><div class="folders">`;
+  for(let p=1;p<=7;p++){
+    const list=CURRICULO.filter(d=>d.p===p&&(!f||norm(d.name+' '+d.code).includes(f)));
+    if(f&&!list.length) continue;
+    const n=CURRICULO.filter(d=>d.p===p&&sel.has(d.code)).length, total=CURRICULO.filter(d=>d.p===p).length;
+    html+=`<details class="folder" data-p="${p}"${f||ui.openP.has(p)?' open':''}><summary>
+      <span class="closed">${FOLDER}</span><span class="open">${FOLDER_OPEN}</span>
+      <span class="ft">${p}º Período</span><span class="fc${n?' has':''}">${n?`${n} de ${total}`:`${total} disciplinas`}</span><span class="chev">▶</span></summary>
+      <div class="dgrid">${list.map(d=>`<button type="button" class="dbtn" data-dtoggle="${d.code}" data-ctx="${ctx}" aria-pressed="${sel.has(d.code)}"><small>${d.code}</small>${esc(cap(d.name))}</button>`).join('')}</div></details>`;
+  }
+  return html+'</div>';
+}
+
+/* ---------- cadastro do perfil (obrigatório no primeiro acesso) ---------- */
+const needsOnb=()=>{const u=st.users[st.uid];return !!u&&(!u.onboarded||ui.onbEdit)};
+function startOnb(){
+  const u=st.users[st.uid]||{};
+  ui.onb={step:1,nome:u.nome||'',periodo:u.periodo||1,foto:u.foto||null,bio:u.bio||'',disc:(u.disciplinas||[]).slice(),tried:false,saving:false};
+  ui.discFilter=''; ui.openP=new Set([u.periodo||1]);
+}
+function onbAvatar(px){const o=ui.onb, u=st.users[st.uid]||{};const ini=String(o.nome||'?').split(/[\s.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+  const s=STATUS[u.status]?u.status:'online';
+  return `<span class="av" style="--s:${px}px;background:#2F6B4F">${o.foto?`<img src="${esc(o.foto)}" alt="">`:esc(ini)}<i class="st ${s}"></i></span>`}
+function onbMini(){const o=ui.onb, u=st.users[st.uid]||{};const s=STATUS[u.status]?u.status:'online';const l=o.disc.map(D).sort((a,b)=>a.p-b.p);
+  return `${onbAvatar(48)}<div style="min-width:0"><div class="nm">${esc(o.nome)}</div><div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${o.periodo}º período</div>
+  ${o.bio?`<div class="b">${esc(o.bio)}</div>`:''}<div class="tags">${l.slice(0,4).map(d=>`<span class="tag code">${d.code}</span>`).join('')}${l.length>4?`<span class="tag">+${l.length-4}</span>`:''}</div></div>`}
+function vOnb(){
+  const o=ui.onb, stp=o.step, edit=ui.onbEdit;
+  const steps=['Você','Disciplinas','Bio'].map((t,i)=>`<li class="${i+1===stp?'on':i+1<stp?'done':''}">${i+1}. ${t}</li>`).join('');
+  let body='';
+  if(stp===1) body=`
+    <div class="photo-row">${onbAvatar(96)}
+      <div class="col"><input type="file" id="onb-foto" accept="image/*" hidden>
+        <button type="button" class="ghost" data-pick="onb-foto">${o.foto?'Trocar foto':'Adicionar foto'}</button>
+        ${o.foto?'<button type="button" class="ghost" data-onbrmfoto>Remover foto</button>':''}
+        <span class="hint" style="margin:0">A foto é opcional. Sem ela, aparecem suas iniciais.</span></div></div>
+    <label for="onb-nome">Nome que os colegas vão ver <span class="req">*</span></label><input type="text" id="onb-nome" maxlength="40" value="${esc(o.nome)}">
+    <label for="onb-per">Período atual <span class="req">*</span></label><select id="onb-per">${[1,2,3,4,5,6,7,8,9].map(p=>`<option value="${p}"${p===o.periodo?' selected':''}>${p}º período</option>`).join('')}</select>
+    ${o.tried&&!o.nome.trim()?'<p class="err-line">Digite um nome para continuar.</p>':''}`;
+  else if(stp===2){const l=o.disc.map(D).sort((a,b)=>a.p-b.p); body=`
+    <p class="sub" style="margin:0 0 10px;max-width:none">Toque nas disciplinas que você está cursando neste semestre. Elas ficam guardadas nas pastas de cada período e podem ser mudadas depois no seu perfil.</p>
+    <label style="margin-top:0">Selecionadas (${o.disc.length})</label>
+    <div class="picked">${l.length?l.map(d=>`<span class="pchip" title="${esc(cap(d.name))}"><span>${esc(cap(d.name))}</span><button type="button" data-dtoggle="${d.code}" data-ctx="onb" aria-label="Remover ${esc(cap(d.name))}">✕</button></span>`).join(''):'<span class="none">Nenhuma disciplina selecionada ainda.</span>'}</div>
+    ${discPicker(o.disc,'onb')}
+    ${o.tried&&!o.disc.length?'<p class="err-line">Escolha pelo menos uma disciplina para continuar.</p>':''}`}
+  else body=`
+    <label for="onb-bio">Sua bio <span style="font-weight:400">(opcional)</span></label>
+    <textarea id="onb-bio" maxlength="160" style="min-height:90px" placeholder="Ex.: 4º período, apaixonada por nutrição clínica. Posso ajudar em Bioquímica!">${esc(o.bio)}</textarea>
+    <div class="bio-count" id="onb-count">${o.bio.length}/160</div>
+    <label>Assim os colegas vão ver você</label>
+    <div class="mini" id="onb-mini">${onbMini()}</div>`;
+  return `<div class="onb"><div class="onb-card">
+    <img class="faminto" src="${$('#mascotBtn img').src}" alt="">
+    <p class="eyebrow">${edit?'Editar perfil':'Bem-vindo(a) ao Fórum da Nutrição'}</p>
+    <h1>${edit?'Atualize seu perfil':'Monte seu perfil'}</h1>
+    <ol class="steps">${steps}</ol>
+    ${body}
+    <div class="onb-actions">${stp>1?'<button type="button" class="ghost" data-onbback>← Voltar</button>':edit?'<button type="button" class="ghost" data-onbcancel>Cancelar</button>':'<button type="button" class="auth-link" id="onbLogout">Sair</button>'}
+      <button type="button" class="primary" data-onbnext${o.saving?' disabled':''}>${stp<3?'Continuar':o.saving?'Salvando…':edit?'Salvar perfil':'Concluir perfil'}</button></div>
+  </div></div>`;
+}
+function renderOnb(){
+  const ov=$('#onbOverlay'); const a=document.activeElement, fid=a&&a.id&&ov.contains(a)?a.id:null, pos=fid?a.selectionStart:null;
+  if(!ui.onb) startOnb();
+  ov.innerHTML=vOnb();
+  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{if(pos!=null)el.setSelectionRange(pos,pos)}catch(e){}}}
+}
+async function finishOnb(){
+  const o=ui.onb; if(o.saving) return;
+  o.saving=true; renderOnb();
+  try{
+    await updateDoc(doc(db,C_USERS,st.uid),{nome:o.nome.trim().slice(0,40),periodo:o.periodo,foto:o.foto||null,bio:o.bio.trim().slice(0,160),disciplinas:o.disc.slice(0,46),onboarded:true});
+    const wasEdit=ui.onbEdit; ui.onb=null; ui.onbEdit=false;
+    toast(wasEdit?'Perfil atualizado':'Perfil pronto! Bem-vindo(a) ao fórum.');
+    if(!wasEdit&&location.hash!=='#forum'){location.hash='forum'} else render(false);
+    window.scrollTo(0,0);
+  }catch(err){console.error(err);o.saving=false;renderOnb();toast('Não foi possível salvar o perfil. Tente novamente.')}
+}
+function resizePhoto(file,cb){
+  if(!file||!file.type.startsWith('image/')){toast('Escolha um arquivo de imagem');return}
+  const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),N=160;c.width=c.height=N;const s=Math.min(img.width,img.height);
+    c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,N,N);cb(c.toDataURL('image/jpeg',.8))};img.onerror=()=>toast('Não consegui abrir essa imagem');img.src=r.result};
+  r.readAsDataURL(file);
 }
 
 /* ---------- MASCOTE FAMINTO ---------- */
@@ -1245,6 +1424,10 @@ function restoreForm(c){
 function routeOf(){return (location.hash||'#forum').slice(1)}
 function render(keep){
   if(!st.uid) return;
+  const onb=needsOnb();
+  $('#onbOverlay').hidden=!onb; $('#appWrap').hidden=onb; $('#appExtras').hidden=onb;
+  if(onb){renderOnb();return}
+  ui.onb=null;
   if(st.denied){$('#view').innerHTML=`<div class="card empty"><div class="big">Sem permissão para ler os dados</div>As regras do Firestore ainda não foram publicadas ou estão bloqueando o acesso. Veja o arquivo de regras que acompanha este site.</div>`;return}
   const h=routeOf(); let sec='forum',html,isUser=false;
   const saved=keep?captureForm():null;
@@ -1316,24 +1499,35 @@ function collectLinks(id){
   return ui.files.map(f=>({nome:f.nome.slice(0,80),url:f.url,link:true}));
 }
 
-/* ---------- foto de perfil (fica no próprio documento do usuário, sem Storage) ---------- */
-function setFoto(file){
-  if(!file||!file.type.startsWith('image/')){toast('Escolha um arquivo de imagem');return}
-  const r=new FileReader();
-  r.onload=()=>{const img=new Image();img.onload=async()=>{
-    const c=document.createElement('canvas'),N=160;c.width=c.height=N;const s=Math.min(img.width,img.height);
-    c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,N,N);
-    try{await updateDoc(doc(db,C_USERS,st.uid),{foto:c.toDataURL('image/jpeg',.8)});toast('Foto atualizada')}catch(e){console.error(e);toast('Não foi possível salvar a foto.')}
-  };img.onerror=()=>toast('Não consegui abrir essa imagem');img.src=r.result};
-  r.readAsDataURL(file);
-}
-
 /* ---------- eventos ---------- */
 const busy=async(btn,label,fn)=>{if(ui.busy)return;ui.busy=true;const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent=label}
   try{await fn()}catch(e){console.error(e);toast(e.message&&!e.code&&!/[a-z]+\.[a-z]+ is not/.test(e.message)?e.message:'Não foi possível concluir. Tente novamente.')}finally{ui.busy=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=old}}};
 
 document.addEventListener('click',async e=>{
   const t=e.target;
+  if(t.closest('[data-onbnext]')){const o=ui.onb;
+    if(o.step===1&&!o.nome.trim()){o.tried=true;renderOnb();return}
+    if(o.step===2&&!o.disc.length){o.tried=true;renderOnb();return}
+    o.tried=false; if(o.step<3){o.step++;ui.discFilter='';if(o.step===2)ui.openP=new Set([o.periodo]);renderOnb();$('#onbOverlay').scrollTo(0,0);window.scrollTo(0,0)} else finishOnb(); return}
+  if(t.closest('[data-onbback]')){ui.onb.step--;ui.onb.tried=false;renderOnb();return}
+  if(t.closest('[data-onbcancel]')){ui.onbEdit=false;ui.onb=null;render(false);return}
+  if(t.closest('[data-onbrmfoto]')){ui.onb.foto=null;renderOnb();return}
+  if(t.id==='onbLogout'){signOut(auth);return}
+  if(t.closest('[data-onbedit]')){ui.onbEdit=true;ui.onb=null;render(false);window.scrollTo(0,0);return}
+  const dt=t.closest('[data-dtoggle]');
+  if(dt){const c=dt.dataset.dtoggle;
+    if(dt.dataset.ctx==='onb'){const a=ui.onb.disc,i=a.indexOf(c);i<0?a.push(c):a.splice(i,1);renderOnb();return}
+    const cur=(st.users[st.uid].disciplinas||[]).slice(),i=cur.indexOf(c);
+    if(i>=0&&cur.length===1){toast('Mantenha pelo menos uma disciplina no perfil.');return}
+    i<0?cur.push(c):cur.splice(i,1);
+    try{await updateDoc(doc(db,C_USERS,st.uid),{disciplinas:cur})}catch(err){console.error(err);toast('Não foi possível salvar.')}
+    return}
+  const rd=t.closest('[data-rmdisc]');
+  if(rd){const cur=(st.users[st.uid].disciplinas||[]).filter(x=>x!==rd.dataset.rmdisc);
+    if(!cur.length){toast('Mantenha pelo menos uma disciplina no perfil.');return}
+    try{await updateDoc(doc(db,C_USERS,st.uid),{disciplinas:cur});toast('Disciplina removida')}catch(err){toast('Não foi possível remover.')}
+    return}
+  if(t.closest('[data-discedit]')){ui.discEdit=!ui.discEdit;ui.discFilter='';ui.openP=new Set([st.users[st.uid].periodo||1]);render(true);return}
   if(t.closest('#mascotBtn')){openChat($('#chat').hidden);return}
   if(t.closest('#chatClose')){openChat(false);$('#mascotBtn').focus();return}
   if(t.closest('#hintClose')){$('#hint').hidden=true;try{localStorage.setItem('faminto-hint','1')}catch(e){};return}
@@ -1354,6 +1548,7 @@ document.addEventListener('click',async e=>{
   const tp=t.closest('[data-tipo]'); if(tp){ui.tipo=tp.dataset.tipo;render(true);return}
   const nt=t.closest('[data-newtipo]'); if(nt){ui.newTipo=nt.dataset.newtipo;render(true);return}
   const m=t.closest('[data-mon]'); if(m){ui.monDisc=m.dataset.mon;return}
+  if(t.closest('[data-allmine]')){ui.forumDisc='';if(location.hash==='#forum'){e.preventDefault();render(true)}return}
   const pk=t.closest('[data-pick]'); if(pk){document.getElementById(pk.dataset.pick).click();return}
   const al=t.closest('[data-addlink]'); if(al){addLink(al.dataset.addlink);return}
   const rf=t.closest('[data-rmfile]'); if(rf){ui.files.splice(+rf.dataset.rmfile,1);$('#fileslist').innerHTML=filesList();return}
@@ -1372,7 +1567,6 @@ document.addEventListener('click',async e=>{
     return}
   const stb=t.closest('[data-status]'); if(stb){try{await updateDoc(doc(db,C_USERS,st.uid),{status:stb.dataset.status});toast('Status: '+STATUS[stb.dataset.status][0])}catch(err){toast('Não foi possível mudar o status.')}return}
   const sm=t.closest('[data-setmonitor]'); if(sm){const u=st.users[sm.dataset.setmonitor];try{await updateDoc(doc(db,C_USERS,u.id),{monitor:!u.monitor});toast('Selo atualizado')}catch(err){toast('Sem permissão para mudar o selo.')}return}
-  if(t.id==='pf-rmfoto'){try{await updateDoc(doc(db,C_USERS,st.uid),{foto:null});toast('Foto removida')}catch(err){toast('Não foi possível remover.')}return}
   if(t.id==='logoutBtn'){signOut(auth);return}
   if(t.id==='mon-toggle'){ui.monCustom=!ui.monCustom;render(true);return}
   const rm=t.closest('[data-rment]');
@@ -1395,20 +1589,23 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('change',e=>{
   const id=e.target.id;
-  if(id==='pf-foto'){setFoto(e.target.files[0]);e.target.value=''}
+  if(id==='onb-foto'){resizePhoto(e.target.files[0],url=>{ui.onb.foto=url;renderOnb()});e.target.value=''}
+  else if(id==='onb-per'){ui.onb.periodo=+e.target.value;ui.openP=new Set([ui.onb.periodo])}
   else if(id==='board-disc'){ui.monDisc=e.target.value;render(true)}
   else if(id==='mon-disc'){if(e.target.value){ui.monDisc=e.target.value;render(true)}}
   else if(id==='forum-disc'){const c=e.target.value;if(!c){ui.forumDisc='';if(location.hash==='#forum')render(true);else location.hash='forum'}else location.hash='forum-'+c}
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;render(true)}});
+document.addEventListener('input',e=>{const id=e.target.id;
+  if(id==='q'){ui.q=e.target.value;render(true)}
+  else if(e.target.hasAttribute&&e.target.hasAttribute('data-dfilter')){ui.discFilter=e.target.value;if(ui.onb&&needsOnb())renderOnb();else render(true)}
+  else if(id==='onb-nome'){ui.onb.nome=e.target.value}
+  else if(id==='onb-bio'){ui.onb.bio=e.target.value;$('#onb-count').textContent=`${ui.onb.bio.length}/160`;$('#onb-mini').innerHTML=onbMini()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('folder')){const p=+d.dataset.p;d.open?ui.openP.add(p):ui.openP.delete(p)}},true);
 
 document.addEventListener('submit',async e=>{
   const f=e.target; e.preventDefault();
   if(f.id==='askForm'){const i=$('#askInput');ask(i.value);i.value='';return}
-  if(f.id==='fperfil'){
-    const nome=$('#pf-nome').value.trim().slice(0,40); if(!nome){toast('Digite um nome.');return}
-    try{await updateDoc(doc(db,C_USERS,st.uid),{nome,periodo:+$('#pf-per').value,bio:$('#pf-bio').value.trim().slice(0,160)});toast('Perfil salvo')}catch(err){console.error(err);toast('Não foi possível salvar o perfil.')}
-    return}
   if(f.id==='fmon'){
     const code=ui.monCustom?$('#mon-custom').value.trim():$('#mon-disc').value;
     const nome=$('#mon-nome').value.trim(), mat=$('#mon-mat').value.trim();
@@ -1480,14 +1677,14 @@ onAuthStateChanged(auth,async user=>{
     st.uid=user.uid; st.isAdmin=user.uid===ADMIN_UID;
     $('#authOverlay').hidden=true; $('#signupBackdrop').hidden=true; $('#appWrap').hidden=false; $('#appExtras').hidden=false;
     $('#authUser').value=''; $('#authPass').value='';
-    let novo=false; try{novo=await ensureProfile(user)}catch(err){console.error(err)}
+    try{await ensureProfile(user)}catch(err){console.error(err)}
     startListeners();
-    if(novo){location.hash='perfil';toast('Bem-vindo(a)! Complete seu perfil com foto e período.')}
     render(false);
     try{if(!localStorage.getItem('faminto-hint'))$('#hint').hidden=false}catch(e){$('#hint').hidden=false}
   } else {
     stopListeners(); st.uid=null; st.isAdmin=false; chatLog.length=0; openChat(false);
-    $('#authOverlay').hidden=false; $('#appWrap').hidden=true; $('#appExtras').hidden=true;
+    $('#authOverlay').hidden=false; $('#appWrap').hidden=true; $('#appExtras').hidden=true; $('#onbOverlay').hidden=true;
+    Object.assign(ui,{onb:null,onbEdit:false,discEdit:false});
     $('#view').innerHTML='<div class="loading">Carregando…</div>';
   }
 });
