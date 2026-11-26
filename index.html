@@ -213,7 +213,7 @@ button.primary:hover{background:var(--green-dark)}
 .vbar button{width:26px;height:26px;border:2px solid var(--ink);background:var(--surface);box-shadow:2px 2px 0 var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;flex:0 0 auto}
 .vbar button svg{width:12px;height:12px}
 .vsub{text-align:center;font-size:13px;color:var(--ink-soft);margin:18px 16px 16px}
-.viewport{overflow:hidden;padding:0 0 22px;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.viewport{overflow:hidden;padding:20px 0 22px;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
 .track{display:flex;gap:20px;width:max-content;animation:slide var(--dur,60s) linear infinite;padding-left:20px}
 .vitrine.paused .track,.track:hover,.track:focus-within{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -1136,10 +1136,8 @@ function buildVitrine(){
   const posts=recentPosts();
   const cards=posts.map(vcardPost).concat(CURRICULO.map(vcardDisc));
   const el=document.createElement('section'); el.className='vitrine'+(vitPaused?' paused':''); el.setAttribute('aria-label','Em destaque');
-  const sub=posts.length?`${posts.length===1?'Uma publicação recente':posts.length+' publicações recentes'} e ${CURRICULO.length} disciplinas para explorar. Passe o mouse para pausar.`:`${CURRICULO.length} disciplinas prontas para receber dúvidas, materiais e dicas. As novas publicações aparecem aqui.`;
   el.innerHTML=`<div class="vbar"><span class="sq"></span><h2>Em destaque</h2><span class="rules"></span>
     <button type="button" data-vitpause aria-label="${vitPaused?'Retomar':'Pausar'} rolagem">${vitPaused?'<svg viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="#17281F"/></svg>':'<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" fill="#17281F"/><rect x="7" y="1.5" width="3" height="9" fill="#17281F"/></svg>'}</button></div>
-    <p class="vsub">${sub}</p>
     <div class="viewport"><div class="track" style="--dur:${cards.length*4}s">${cards.join('')}${cards.join('').replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div></div>`;
   return el;
 }
