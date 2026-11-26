@@ -368,6 +368,20 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
 .mychips a span{overflow:hidden;text-overflow:ellipsis}
 .mini .tags{gap:5px!important}
 @media (max-width:600px){.ctiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ocard{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;text-decoration:none;color:var(--ink);background:var(--surface);min-width:0}
+.ocard:hover{border-color:var(--green)}
+.ocard.me{background:var(--bg)}
+.ocard .av{--s:52px;font-size:18px}
+.oinfo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.onm{font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.obio{font-size:12.5px;color:var(--ink-soft);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.oicons{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.oicons .shared .dicon{box-shadow:0 0 0 2px var(--gold)}
+.ocomum{font-size:11.5px;color:var(--gold);font-weight:600}
+.switch a{position:relative}
+.oncount{position:absolute;top:6px;right:8px;min-width:18px;height:18px;border-radius:9px;background:var(--st-online);color:#fff;font-size:10.5px;font-weight:700;line-height:18px;padding:0 5px}
+@media (max-width:600px){.switch{gap:6px}.switch a{padding:8px 4px;font-size:11.5px}.ogrid{grid-template-columns:minmax(0,1fr)}}
 .onb-overlay{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:95;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .cchip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
 .cchip a:hover{text-decoration:underline;text-underline-offset:2px}
@@ -433,6 +447,10 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z" stroke="#2F6B4F" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 9H19a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v2.5L15 17h-4.5a1 1 0 0 1-1-1v-.5" stroke="#B7912C" stroke-width="1.8" stroke-linejoin="round"/></svg>
         Fórum
       </a>
+      <a href="#online" data-sec="online" id="onlineTile">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="#2F6B4F" stroke-width="1.8"/><path d="M3.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="7" r="2.6" class="fill" fill="#2E9E63"/></svg>
+        Online
+      </a>
       <a href="#perfil" data-sec="perfil" id="meTile">Meu perfil</a>
     </nav>
   </header>
@@ -462,7 +480,7 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs,
-  query, orderBy, limit, arrayUnion, arrayRemove, increment
+  query, orderBy, limit, where, arrayUnion, arrayRemove, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
   getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged,
@@ -488,7 +506,9 @@ setPersistence(auth, browserLocalPersistence);
 const ADMIN_UID = '3wuhuTioOVcUxrhHtcYvqxVahK23';
 const FAKE_EMAIL_DOMAIN = 'monitorias-nutricao-ufpi.app';
 const usernameToEmail = u => u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'') + '@' + FAKE_EMAIL_DOMAIN;
-const C_MON='monitoria_entries', C_COM='community_comments', C_POSTS='posts', C_USERS='users';
+const C_MON='monitoria_entries', C_COM='community_comments', C_POSTS='posts', C_USERS='users', C_PRES='presenca';
+// Presença: cada aba aberta avisa "estou aqui" a cada 2 minutos; conta como online quem avisou nos últimos 5.
+const BEAT_MS=2*60*1000, ONLINE_MS=5*60*1000;
 
 const CURRICULO = [
   {p:1,code:'DBF0058',name:'BIOQUÍMICA - NUTRIÇÃO'},{p:1,code:'DBI0045',name:'BIOLOGIA CELULAR E MOLECULAR'},{p:1,code:'DMC0001',name:'BIOESTATÍSTICA'},{p:1,code:'DMO0008',name:'ANATOMIA'},{p:1,code:'DMO0025',name:'HISTOLOGIA E EMBRIOLOGIA'},{p:1,code:'DNU0047',name:'INTRODUÇÃO AO CURSO DE NUTRIÇÃO'},{p:1,code:'DNU0048',name:'METODOLOGIA DO TRABALHO CIENTÍFICO E DA PESQUISA'},
@@ -497,22 +517,27 @@ const CURRICULO = [
   {p:4,code:'DMC0027',name:'ADMINISTRAÇÃO DE SERVIÇOS DE SAÚDE'},{p:4,code:'DNU0054',name:'ANÁLISE SENSORIAL DE ALIMENTOS'},{p:4,code:'DNU0055',name:'AVALIAÇÃO NUTRICIONAL'},{p:4,code:'DNU0056',name:'ÉTICA, BIOÉTICA E ORIENTAÇÃO PROFISSIONAL'},{p:4,code:'DNU0057',name:'FISIOPATOLOGIA DA NUTRIÇÃO'},{p:4,code:'DNU0058',name:'HIGIENE, VIGILÂNCIA SANITÁRIA E CONTROLE DE QUALIDADE DE ALIMENTOS'},{p:4,code:'DNU0059',name:'NUTRIÇÃO E DIETÉTICA'},
   {p:5,code:'DBF0059',name:'FARMACOLOGIA APLICADA À NUTRIÇÃO'},{p:5,code:'DFE0087',name:'PSICOLOGIA PARA NUTRIÇÃO'},{p:5,code:'DNU0060',name:'ADMINISTRAÇÃO EM UNIDADES DE ALIMENTAÇÃO E NUTRIÇÃO (AUAN I)'},{p:5,code:'DNU0061',name:'EDUCAÇÃO NUTRICIONAL'},{p:5,code:'DNU0062',name:'NUTRIÇÃO E DIETÉTICA NO CICLO DE VIDA I'},{p:5,code:'DNU0063',name:'NUTRIÇÃO EXPERIMENTAL'},{p:5,code:'DNU0064',name:'TECNOLOGIA DE ALIMENTOS'},
   {p:6,code:'DNU0078',name:'ESTUDO EXPERIMENTAL DE ALIMENTOS (Optativa)'},{p:6,code:'DNU0065',name:'ADMINISTRAÇÃO EM UNIDADES DE ALIMENTAÇÃO E NUTRIÇÃO II (AUAN II)'},{p:6,code:'DNU0066',name:'DIETOTERAPIA I'},{p:6,code:'DNU0068',name:'NUTRIÇÃO E ATIVIDADE FÍSICA'},{p:6,code:'DNU0069',name:'NUTRIÇÃO E DIETÉTICA NO CICLO DE VIDA II'},{p:6,code:'DNU0070',name:'NUTRIÇÃO E DIETÉTICA NO CICLO DE VIDA III'},
-  {p:7,code:'DNU0079',name:'GASTRONOMIA E NUTRIÇÃO (Optativa)'},{p:7,code:'DNU0080',name:'MARKETING EM ALIMENTAÇÃO E NUTRIÇÃO (Optativa)'},{p:7,code:'DNU0081',name:'NUTRIÇÃO FUNCIONAL (Optativa)'},{p:7,code:'DNU0071',name:'DIETOTERAPIA II'},{p:7,code:'DNU0074',name:'VIGILÂNCIA NUTRICIONAL E SAÚDE PÚBLICA'}
+  {p:7,code:'DNU0079',name:'GASTRONOMIA E NUTRIÇÃO (Optativa)'},{p:7,code:'DNU0080',name:'MARKETING EM ALIMENTAÇÃO E NUTRIÇÃO (Optativa)'},{p:7,code:'DNU0081',name:'NUTRIÇÃO FUNCIONAL (Optativa)'},{p:7,code:'DNU0071',name:'DIETOTERAPIA II'},{p:7,code:'DNU0074',name:'VIGILÂNCIA NUTRICIONAL E SAÚDE PÚBLICA'},
+  // Estágios obrigatórios: ficam numa pasta própria (p:8) e não entram no Quadro de Monitorias
+  {p:8,code:'EST-UAN',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO EM UAN'},{p:8,code:'EST-CIE',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO CIÊNCIAS'},{p:8,code:'EST-CLI',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO NUTRIÇÃO CLÍNICA'},{p:8,code:'EST-SOC',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO SOCIAL'}
 ];
+const MAXP=8;
+const perFolder=p=>p===8?'Estágios obrigatórios':`${p}º Período`;
+const perText=p=>p===8?'estágio obrigatório':`${p}º período`;
 const TIPOS={duvida:'Dúvida',material:'Material',dica:'Dica',experiencia:'Experiência'};
 const STATUS={online:['Online','Disponível para ajudar agora'],ausente:['Ausente','Volto mais tarde'],suspenso:['Suspenso','Participação pausada no momento']};
 const MIN=60000;
 
 /* ---------- estado ---------- */
-const st={uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},openPid:null,denied:false};
-const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set()};
+const st={pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},openPid:null,denied:false};
+const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set()};
 let unsubs=[], unsubReplies=null;
 
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=code=>CURRICULO.find(d=>d.code===code)||{code,p:0,name:code};
-const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan)\b/gi,w=>w.toUpperCase()).replace(/ À /g,' à ');
+const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan|Uan)\b/gi,w=>w.toUpperCase()).replace(/ À /g,' à ');
 const rel=ts=>{const m=Math.round((Date.now()-(ts||0))/MIN);if(m<1)return'agora';if(m<60)return`há ${m} min`;const h=Math.round(m/60);if(h<24)return`há ${h} h`;const d=Math.round(h/24);return d<30?`há ${d} d`:d<365?`há ${Math.round(d/30)} mês`:`há ${Math.round(d/365)} ano`};
 const size=b=>!b?'link':b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 const ext=n=>(String(n).split('.').pop()||'arq').slice(0,4);
@@ -524,9 +549,9 @@ const voted=p=>(p.votantes||[]).includes(st.uid);
 const myName=()=>st.users[st.uid]?.nome||'Estudante';
 const CLIP='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7L13 4.5a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4L14.7 7.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
-function discOptions(sel,withAll,placeholder){
+function discOptions(sel,withAll,placeholder,noEst){
   let h=withAll?`<option value=""${!sel?' selected':''}>Todas as disciplinas</option>`:placeholder?`<option value="">Selecione a disciplina...</option>`:'';
-  for(let p=1;p<=7;p++){h+=`<optgroup label="${p}º Período">`+CURRICULO.filter(d=>d.p===p).map(d=>`<option value="${d.code}"${d.code===sel?' selected':''}>${d.code} — ${esc(cap(d.name))}</option>`).join('')+'</optgroup>'}
+  for(let p=1;p<=(noEst?7:MAXP);p++){h+=`<optgroup label="${perFolder(p)}">`+CURRICULO.filter(d=>d.p===p).map(d=>`<option value="${d.code}"${d.code===sel?' selected':''}>${d.code} — ${esc(cap(d.name))}</option>`).join('')+'</optgroup>'}
   const extra=Object.keys(st.mon).filter(c=>!CURRICULO.some(d=>d.code===c)&&(st.mon[c]||[]).length);
   if(extra.length&&!withAll) h+=`<optgroup label="Adicionadas manualmente">${extra.map(c=>`<option value="${esc(c)}"${c===sel?' selected':''}>${esc(c)}</option>`).join('')}</optgroup>`;
   return h;
@@ -584,7 +609,7 @@ function vMonitorias(){
     <form class="card" id="fmon">
       <h2>Manifestar interesse <span class="n">passo 1</span></h2>
       <label for="mon-disc">Disciplina</label>
-      <select id="mon-disc"${ui.monCustom?' disabled':''}>${discOptions(ui.monCustom?'':code)}</select>
+      <select id="mon-disc"${ui.monCustom?' disabled':''}>${discOptions(ui.monCustom?'':code,false,false,true)}</select>
       <button type="button" class="auth-link" id="mon-toggle" style="margin-top:8px">${ui.monCustom?'✕ usar lista de disciplinas':'+ minha disciplina não está na lista'}</button>
       <input type="text" id="mon-custom" placeholder="Ex: DNUXXXX - NOME DA DISCIPLINA" style="margin-top:6px"${ui.monCustom?'':' hidden'}>
       <label for="mon-nome">Seu nome</label><input type="text" id="mon-nome" placeholder="Nome completo" value="${esc(myName())}">
@@ -599,7 +624,7 @@ function vMonitorias(){
     <div class="card">
       <h2>Concorrência por disciplina <span class="n">passo 2</span></h2>
       <div class="board-head">
-        <div class="grow"><select id="board-disc" aria-label="Disciplina">${discOptions(code)}</select></div>
+        <div class="grow"><select id="board-disc" aria-label="Disciplina">${discOptions(code,false,false,true)}</select></div>
         <div class="toggle"><button data-sort="media" class="${ui.sort==='media'?'active':''}">Ordenar por média</button><button data-sort="ira" class="${ui.sort==='ira'?'active':''}">Ordenar por IRA</button></div>
       </div>
       <div class="disc-meta">${esc(d.p?`${d.code} · ${d.p}º período`:code)} · ${total} manifestações no total · <a href="#forum-${esc(code)}">ver discussões da disciplina →</a></div>
@@ -673,7 +698,7 @@ function vForum(){
       </form>
       <div class="card">
         <h2>${d?esc(cap(d.name)):'Todas as disciplinas'} ${d?`<span class="n">${esc(d.code)}</span>`:''}</h2>
-        <div class="disc-meta">${d&&d.p?`${d.p}º período · `:''}${list.length} publicação(ões)${nMon?` · <a href="#monitorias" data-mon="${esc(d.code)}">${nMon} concorrendo à monitoria →</a>`:''}</div>
+        <div class="disc-meta">${d&&d.p?`${perText(d.p)} · `:''}${list.length} publicação(ões)${nMon?` · <a href="#monitorias" data-mon="${esc(d.code)}">${nMon} concorrendo à monitoria →</a>`:''}</div>
         ${list.length?`<div class="posts">${list.map(postRow).join('')}</div>`:`<div class="empty"><div class="big">Nada por aqui ainda</div>Use o formulário ao lado para abrir a primeira publicação${d?' desta disciplina':''}.</div>`}
       </div>
     </div>`;
@@ -1161,7 +1186,8 @@ const ART_DISC={
   DMC0027:['uan','clipboard','chart'],DNU0054:['cozinha','cups','chefhat'],DNU0055:['avaliacao','scale','ruler','tape'],DNU0056:['aula','books','bubble'],DNU0057:['clinica','monitor','heart'],DNU0058:['cozinha','spray','bubbles'],DNU0059:['calc','calculator','plate'],
   DBF0059:['clinica','pills','clipboard'],DFE0087:['aula','bubble','bulb'],DNU0060:['uan','tray','clipboard'],DNU0061:['aula','plate','apple'],DNU0062:['vida','bottle','apple'],DNU0063:['lab','mouse','flask'],DNU0064:['cozinha','stove','tubes'],
   DNU0078:['lab','flask','apple'],DNU0065:['uan','tray','chart'],DNU0066:['clinica','bed','iv'],DNU0068:['esporte','dumbbell','apple'],DNU0069:['vida','apple','broccoli'],DNU0070:['vida','scale','herb'],
-  DNU0079:['cozinha','chefhat','pot'],DNU0080:['uan','chart','bulb'],DNU0081:['horta','broccoli','herb','carrot'],DNU0071:['clinica','monitor','iv','clipboard'],DNU0074:['saude','house','cross']
+  DNU0079:['cozinha','chefhat','pot'],DNU0080:['uan','chart','bulb'],DNU0081:['horta','broccoli','herb','carrot'],DNU0071:['clinica','monitor','iv','clipboard'],DNU0074:['saude','house','cross'],
+  'EST-UAN':['uan','tray','chefhat'],'EST-CIE':['lab','microscope','flask'],'EST-CLI':['clinica','bed','iv'],'EST-SOC':['saude','house','cross']
 };
 const ARTN=72;
 function drawSprite(ctx,name,x,y,k=1){const rows=SPR[name];rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=PAL[row[i]];if(c){ctx.fillStyle=c;ctx.fillRect(x+i*k,y+j*k,k,k)}}})}
@@ -1259,7 +1285,7 @@ function vPerfil(uid){
   const s=STATUS[u.status]?u.status:'online';
   const disc=(u.disciplinas||[]).filter(c=>CURRICULO.some(d=>d.code===c));
   const byP={}; disc.map(D).forEach(d=>(byP[d.p]||=[]).push(d));
-  const courses=Object.keys(byP).sort().map(p=>`<div class="courses-period"><h3>${p}º período</h3><div class="ctiles">${byP[p].map(d=>`<div class="ctile"><a href="#forum-${d.code}" title="Abrir o fórum de ${esc(cap(d.name))}">${dIcon(d.code,56)}<span class="cn">${esc(cap(d.name))}</span><b>${d.code}</b></a>${mine?`<button type="button" class="crm" data-rmdisc="${d.code}" aria-label="Remover ${esc(cap(d.name))}" title="Remover">✕</button>`:''}</div>`).join('')}</div></div>`).join('');
+  const courses=Object.keys(byP).sort().map(p=>`<div class="courses-period"><h3>${perFolder(+p)}</h3><div class="ctiles">${byP[p].map(d=>`<div class="ctile"><a href="#forum-${d.code}" title="Abrir o fórum de ${esc(cap(d.name))}">${dIcon(d.code,56)}<span class="cn">${esc(cap(d.name))}</span><b>${d.code}</b></a>${mine?`<button type="button" class="crm" data-rmdisc="${d.code}" aria-label="Remover ${esc(cap(d.name))}" title="Remover">✕</button>`:''}</div>`).join('')}</div></div>`).join('');
   const head=`<div class="pf-head">${avatar(uid,112)}<div class="pf-name">${esc(u.nome)}</div>
       <div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período${u.monitor?' · <span class="badge">monitor</span>':''}</div>
       ${u.bio?`<p class="pf-bio">${esc(u.bio)}</p>`:mine?'<p class="hint">Sem bio ainda.</p>':''}</div>`;
@@ -1316,7 +1342,11 @@ const DICON_SVG={
   DNU0080:['#2f2b3a','#fff1d6','<path d="M4 10v4h3l8.5 4.5v-13L7 10zM7 14l1.5 5h2.5l-1-4.5M18.5 9.5a3.2 3.2 0 0 1 0 5"/>'],
   DNU0081:['#cde8c4','#1f3a1a','<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7M9.5 14.5h3M12 12V9"/>'],
   DNU0071:['#3a1f2b','#ffe3ec','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2.3l1.4-2.4 2 4.6 1.4-2.2h2"/>'],
-  DNU0074:['#a8d5ba','#1d3a2a','<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8"/>']
+  DNU0074:['#a8d5ba','#1d3a2a','<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8"/>'],
+  'EST-UAN':['#8a5a2b','#fff3e4','<path d="M3 17.5h18M5 17.5a7 7 0 0 1 14 0M12 8.5V7M10.5 7h3M4.5 20.5h15"/><path d="M8.5 14.2c.8-1.4 2-2.2 3.5-2.4"/>'],
+  'EST-CIE':['#24476b','#e6f1ff','<path d="M10 3.5h4M11 3.5v6.5l-5 8.5A1.4 1.4 0 0 0 7.2 20.5h9.6a1.4 1.4 0 0 0 1.2-2L13 10V3.5"/><path d="M8.2 15h7.6M10.5 17.5h.01M13.5 16.8h.01"/>'],
+  'EST-CLI':['#7d2a3a','#ffe8ee','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M12 8.5v8M8 12.5h8M9 5V3.5h6V5"/>'],
+  'EST-SOC':['#2a6a4a','#e7f8ee','<circle cx="8" cy="8" r="2.3"/><circle cx="16" cy="8" r="2.3"/><circle cx="12" cy="6" r="2.3"/><path d="M3.5 18c0-2.8 2-4.8 4.5-4.8 1.6 0 3 .8 4 2 1-1.2 2.4-2 4-2 2.5 0 4.5 2 4.5 4.8"/><path d="M9 11.5c.9-.7 1.9-1 3-1s2.1.3 3 1"/>']
 };
 function dIcon(code,px=32){
   if(DICON_IMG[code]) return `<span class="dicon" style="--s:${px}px"><img src="${DICON_IMG[code]}" alt="" loading="lazy"></span>`;
@@ -1330,13 +1360,13 @@ const FOLDER_OPEN='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path
 function discPicker(selected,ctx){
   const sel=new Set(selected), f=norm(ui.discFilter);
   let html=`<label for="dfilter-${ctx}" style="margin-top:14px">Procurar disciplina</label><input type="search" id="dfilter-${ctx}" data-dfilter placeholder="Ex.: dietoterapia, DNU0055" value="${esc(ui.discFilter)}"><div class="folders">`;
-  for(let p=1;p<=7;p++){
+  for(let p=1;p<=MAXP;p++){
     const list=CURRICULO.filter(d=>d.p===p&&(!f||norm(d.name+' '+d.code).includes(f)));
     if(f&&!list.length) continue;
     const n=CURRICULO.filter(d=>d.p===p&&sel.has(d.code)).length, total=CURRICULO.filter(d=>d.p===p).length;
     html+=`<details class="folder" data-p="${p}"${f||ui.openP.has(p)?' open':''}><summary>
       <span class="closed">${FOLDER}</span><span class="open">${FOLDER_OPEN}</span>
-      <span class="ft">${p}º Período</span><span class="fc${n?' has':''}">${n?`${n} de ${total}`:`${total} disciplinas`}</span><span class="chev">▶</span></summary>
+      <span class="ft">${perFolder(p)}</span><span class="fc${n?' has':''}">${n?`${n} de ${total}`:`${total} ${p===8?'estágios':'disciplinas'}`}</span><span class="chev">▶</span></summary>
       <div class="dgrid">${list.map(d=>`<button type="button" class="dbtn" data-dtoggle="${d.code}" data-ctx="${ctx}" aria-pressed="${sel.has(d.code)}">${dIcon(d.code,36)}<span class="dtx"><small>${d.code}</small>${esc(cap(d.name))}</span></button>`).join('')}</div></details>`;
   }
   return html+'</div>';
@@ -1400,7 +1430,7 @@ async function finishOnb(){
   const o=ui.onb; if(o.saving) return;
   o.saving=true; renderOnb();
   try{
-    await updateDoc(doc(db,C_USERS,st.uid),{nome:o.nome.trim().slice(0,40),periodo:o.periodo,foto:o.foto||null,bio:o.bio.trim().slice(0,160),disciplinas:o.disc.slice(0,46),onboarded:true});
+    await updateDoc(doc(db,C_USERS,st.uid),{nome:o.nome.trim().slice(0,40),periodo:o.periodo,foto:o.foto||null,bio:o.bio.trim().slice(0,160),disciplinas:o.disc.slice(0,50),onboarded:true});
     const wasEdit=ui.onbEdit; ui.onb=null; ui.onbEdit=false;
     toast(wasEdit?'Perfil atualizado':'Perfil pronto! Bem-vindo(a) ao fórum.');
     if(!wasEdit&&location.hash!=='#forum'){location.hash='forum'} else render(false);
@@ -1489,23 +1519,67 @@ function render(keep){
   if(h==='monitorias'){sec='monitorias';html=vMonitorias()}
   else if(h==='perfil'){sec='perfil';html=vPerfil(st.uid)}
   else if(h.startsWith('u-')){isUser=true;html=vPerfil(h.slice(2))}
+  else if(h==='online'){sec='online';html=vOnline()}
   else if(h.startsWith('p-')){watchReplies(h.slice(2));html=vPost(h.slice(2))}
   else{if(h.startsWith('forum-'))ui.forumDisc=h.slice(6);html=vForum()}
   if(!h.startsWith('p-')) watchReplies(null);
+  watchPresence(h==='online');
   if(vitNode&&vitNode.parentNode) vitNode.remove();
   $('#view').innerHTML=html; mountVitrine();
   if(saved) restoreForm(saved);
   $('#meTile').innerHTML=`${avatar(st.uid,26)}Meu perfil`;
   if(ui.draft&&$('#fpost')){ui.draft=null;$('#fpost').scrollIntoView({behavior:'smooth',block:'start'});$('#np-corpo').focus({preventScroll:true})}
   document.querySelectorAll('.switch a').forEach(a=>{const on=a.dataset.sec===sec&&!isUser;a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')});
-  $('#pageTitle').textContent=sec==='monitorias'?'Quadro de Monitorias':sec==='perfil'?'Meu perfil':isUser?'Perfil de estudante':'Fórum da Nutrição';
+  $('#pageTitle').textContent=sec==='monitorias'?'Quadro de Monitorias':sec==='perfil'?'Meu perfil':sec==='online'?'Quem está online':isUser?'Perfil de estudante':'Fórum da Nutrição';
   $('#pageSub').textContent=sec==='monitorias'?'Manifeste interesse em uma monitoria e veja, com transparência, o IRA e a média de quem mais está concorrendo à mesma vaga.'
     :sec==='perfil'?'Sua foto, período e status aparecem ao lado das suas publicações e respostas.'
+    :sec==='online'?'Estudantes com o fórum aberto nos últimos 5 minutos. Toque em alguém para ver o perfil.'
     :isUser?'Veja o período, o status e o que esta pessoa já publicou no fórum.'
     :'Escolha a disciplina, tire dúvidas, compartilhe materiais e conte sua experiência com quem está cursando.';
 }
 let rq=0; function rerender(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>render(true))}
 window.addEventListener('hashchange',()=>{ui.files=[];ui.q='';render(false);window.scrollTo(0,0)});
+
+/* ---------- presença (aba Online) ---------- */
+let beatTimer=null, unsubPres=null, presTick=null;
+async function beat(){if(!st.uid||document.visibilityState!=='visible')return;try{await setDoc(doc(db,C_PRES,st.uid),{visto:Date.now()})}catch(e){console.warn('presença',e)}}
+function startBeat(){stopBeat();beat();beatTimer=setInterval(beat,BEAT_MS)}
+function stopBeat(){if(beatTimer){clearInterval(beatTimer);beatTimer=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.uid)beat()});
+function watchPresence(on){
+  if(on&&!unsubPres){
+    unsubPres=onSnapshot(query(collection(db,C_PRES),where('visto','>',Date.now()-ONLINE_MS)),s=>{const m={};s.forEach(d=>m[d.id]=d.data().visto||0);st.pres=m;st.presReady=true;rerender()},onErr);
+    presTick=setInterval(()=>{if(routeOf()==='online')render(true)},30000);
+  } else if(!on&&unsubPres){unsubPres();unsubPres=null;clearInterval(presTick);presTick=null;st.presReady=false}
+}
+function onlineNow(){const lim=Date.now()-ONLINE_MS;const ids=Object.keys(st.pres).filter(id=>st.pres[id]>lim&&st.users[id]);if(st.uid&&st.users[st.uid]&&!ids.includes(st.uid))ids.push(st.uid);return ids}
+function vOnline(){
+  if(!st.presReady) return `<div class="loading">Procurando quem está online…</div>`;
+  const myDisc=new Set(st.users[st.uid]?.disciplinas||[]);
+  const ord={online:0,ausente:1,suspenso:2};
+  let ids=onlineNow().sort((a,b)=>(a===st.uid?-1:b===st.uid?1:0)||(ord[st.users[a].status]??0)-(ord[st.users[b].status]??0)||String(st.users[a].nome).localeCompare(st.users[b].nome));
+  const comum=id=>(st.users[id].disciplinas||[]).filter(c=>myDisc.has(c));
+  if(ui.onFilter==='comum') ids=ids.filter(id=>id===st.uid||comum(id).length);
+  const others=onlineNow().filter(id=>id!==st.uid).length;
+  const cards=ids.map(id=>{const u=st.users[id],me=id===st.uid,c=comum(id),s=STATUS[u.status]?u.status:'online';
+    const disc=(u.disciplinas||[]).filter(x=>CURRICULO.some(d=>d.code===x));
+    const ago=st.pres[id]?Math.max(0,Math.round((Date.now()-st.pres[id])/60000)):0;
+    return `<a class="ocard${me?' me':''}" href="#${me?'perfil':'u-'+id}">
+      ${avatar(id,52)}
+      <span class="oinfo"><span class="onm">${esc(u.nome)}${me?' <span class="tag">você</span>':''}${u.monitor?' <span class="badge">monitor</span>':''}</span>
+        <span class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período · ${me||ago<1?'ativo agora':`ativo há ${ago} min`}</span>
+        ${u.bio?`<span class="obio">${esc(u.bio)}</span>`:''}
+        ${disc.length?`<span class="oicons">${disc.slice(0,8).map(x=>`<span title="${esc(cap(D(x).name))}" class="${!me&&myDisc.has(x)?'shared':''}">${dIcon(x,24)}</span>`).join('')}${disc.length>8?`<span class="tag">+${disc.length-8}</span>`:''}</span>`:''}
+        ${!me&&c.length?`<span class="ocomum">${c.length} ${c.length===1?'disciplina':'disciplinas'} em comum com você</span>`:''}
+      </span></a>`}).join('');
+  return `<div class="card">
+    <div class="board-head"><h2 style="margin:0">Online agora <span class="n">${others+1}</span></h2>
+      <div class="toggle"><button data-onf="todos" class="${ui.onFilter!=='comum'?'active':''}">Todos</button><button data-onf="comum" class="${ui.onFilter==='comum'?'active':''}">Das minhas disciplinas</button></div></div>
+    ${others?'':'<div class="empty" style="padding:18px 10px"><div class="big">Só você por aqui agora</div>Quando outros colegas abrirem o fórum, eles aparecem nesta lista.</div>'}
+    <div class="ogrid">${cards}</div>
+    <p class="hint" style="margin-top:14px">A bolinha mostra o status escolhido por cada um (Online, Ausente ou Suspenso). Os ícones destacados são disciplinas que vocês cursam juntos.</p>
+  </div>`;
+}
 
 /* ---------- Firestore ---------- */
 function onErr(err){console.error(err);if(err&&err.code==='permission-denied'){st.denied=true;render(false)}else toast('Problema de conexão com o banco de dados.')}
@@ -1600,6 +1674,7 @@ document.addEventListener('click',async e=>{
     try{await updateDoc(ref,{votantes:voted(target)?arrayRemove(st.uid):arrayUnion(st.uid)})}catch(err){console.error(err);toast('Não foi possível registrar o voto.')}
     return}
   const s=t.closest('[data-sort]'); if(s){ui.sort=s.dataset.sort;render(true);return}
+  const of=t.closest('[data-onf]'); if(of){ui.onFilter=of.dataset.onf;render(true);return}
   const tp=t.closest('[data-tipo]'); if(tp){ui.tipo=tp.dataset.tipo;render(true);return}
   const nt=t.closest('[data-newtipo]'); if(nt){ui.newTipo=nt.dataset.newtipo;render(true);return}
   const m=t.closest('[data-mon]'); if(m){ui.monDisc=m.dataset.mon;return}
@@ -1622,7 +1697,7 @@ document.addEventListener('click',async e=>{
     return}
   const stb=t.closest('[data-status]'); if(stb){try{await updateDoc(doc(db,C_USERS,st.uid),{status:stb.dataset.status});toast('Status: '+STATUS[stb.dataset.status][0])}catch(err){toast('Não foi possível mudar o status.')}return}
   const sm=t.closest('[data-setmonitor]'); if(sm){const u=st.users[sm.dataset.setmonitor];try{await updateDoc(doc(db,C_USERS,u.id),{monitor:!u.monitor});toast('Selo atualizado')}catch(err){toast('Sem permissão para mudar o selo.')}return}
-  if(t.id==='logoutBtn'){signOut(auth);return}
+  if(t.id==='logoutBtn'){stopBeat();try{await setDoc(doc(db,C_PRES,st.uid),{visto:0})}catch(e){} signOut(auth);return}
   if(t.id==='mon-toggle'){ui.monCustom=!ui.monCustom;render(true);return}
   const rm=t.closest('[data-rment]');
   if(rm){const code=rm.dataset.rment, ts=rm.dataset.ts, nome=rm.dataset.nome;
@@ -1733,11 +1808,11 @@ onAuthStateChanged(auth,async user=>{
     $('#authOverlay').hidden=true; $('#signupBackdrop').hidden=true; $('#appWrap').hidden=false; $('#appExtras').hidden=false;
     $('#authUser').value=''; $('#authPass').value='';
     try{await ensureProfile(user)}catch(err){console.error(err)}
-    startListeners();
+    startListeners(); startBeat();
     render(false);
     try{if(!localStorage.getItem('faminto-hint'))$('#hint').hidden=false}catch(e){$('#hint').hidden=false}
   } else {
-    stopListeners(); st.uid=null; st.isAdmin=false; chatLog.length=0; openChat(false);
+    stopBeat(); watchPresence(false); stopListeners(); st.uid=null; st.isAdmin=false; chatLog.length=0; openChat(false);
     $('#authOverlay').hidden=false; $('#appWrap').hidden=true; $('#appExtras').hidden=true; $('#onbOverlay').hidden=true;
     Object.assign(ui,{onb:null,onbEdit:false,discEdit:false});
     $('#view').innerHTML='<div class="loading">Carregando…</div>';
