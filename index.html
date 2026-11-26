@@ -217,6 +217,8 @@ button.primary:hover{background:var(--green-dark)}
 .track{display:flex;gap:20px;width:max-content;animation:slide var(--dur,60s) linear infinite;padding-left:20px}
 .vitrine.paused .track,.track:hover,.track:focus-within{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
+.viewport.still{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+.viewport.still .track{animation:none;padding-right:20px}
 @media (prefers-reduced-motion:reduce){.track{animation:none}.viewport{overflow-x:auto}}
 .vcard{width:243px;flex:0 0 auto;text-decoration:none;color:var(--ink)}
 .cover{height:144px;border:1.5px solid var(--ink);display:grid;grid-template-columns:96px 144px;overflow:hidden;background:var(--bg)}
@@ -1120,32 +1122,29 @@ function discArt(code){
 
 /* ---------- vitrine "Em destaque" (sempre no topo) ---------- */
 let vitNode=null, vitKey='', vitPaused=false;
-const recentPosts=()=>st.posts.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,15);
+const recentPosts=()=>st.posts.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20);
 function coverHTML(code){const d=D(code);return `<div class="cover"><div class="lbl"><span>${esc(cap(d.name))}</span><span class="code">${esc(d.code)}</span></div><div class="art"><img src="${discArt(code)}" alt="" width="72" height="72"></div></div>`}
 function vcardPost(p){
   const nA=(p.anexos||[]).length;
   return `<a class="vcard" href="#p-${esc(p.id)}">${coverHTML(p.disc)}<div class="vt">${esc(p.titulo)}</div><div class="vd">${esc(p.corpo)}</div>
     <div class="vm"><span class="tag ${p.tipo}">${TIPOS[p.tipo]||''}</span>${nA?`<span class="clip">${CLIP}${nA}</span>`:''}<span>▲ ${votes(p)}</span><span>· ${rel(p.ts)}</span></div></a>`;
 }
-function vcardDisc(d){
-  const n=st.posts.filter(p=>p.disc===d.code).length;
-  return `<a class="vcard" href="#forum-${d.code}">${coverHTML(d.code)}<div class="vt">${esc(cap(d.name))}</div><div class="vd">${n?`${n} ${n===1?'publicação':'publicações'} · ${d.p}º período`:`${d.p}º período · seja o primeiro a publicar`}</div>
-    <div class="vm"><span class="tag code">${d.code}</span><span>Disciplina</span></div></a>`;
-}
 function buildVitrine(){
-  const posts=recentPosts();
-  const cards=posts.map(vcardPost).concat(CURRICULO.map(vcardDisc));
+  const posts=recentPosts(); if(!posts.length) return null;
+  const cards=posts.map(vcardPost);
+  const roda=posts.length>=4; // com poucas publicações os cartões ficam parados, sem repetir
+  const pauseBtn=roda?`<button type="button" data-vitpause aria-label="${vitPaused?'Retomar':'Pausar'} rolagem">${vitPaused?'<svg viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="#17281F"/></svg>':'<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" fill="#17281F"/><rect x="7" y="1.5" width="3" height="9" fill="#17281F"/></svg>'}</button>`:'';
   const el=document.createElement('section'); el.className='vitrine'+(vitPaused?' paused':''); el.setAttribute('aria-label','Em destaque');
   el.innerHTML=`<div class="vbar"><span class="sq"></span><h2>Em destaque</h2><span class="rules"></span>
-    <button type="button" data-vitpause aria-label="${vitPaused?'Retomar':'Pausar'} rolagem">${vitPaused?'<svg viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="#17281F"/></svg>':'<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" fill="#17281F"/><rect x="7" y="1.5" width="3" height="9" fill="#17281F"/></svg>'}</button></div>
-    <div class="viewport"><div class="track" style="--dur:${cards.length*4}s">${cards.join('')}${cards.join('').replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div></div>`;
+    ${pauseBtn}</div>
+    <div class="viewport${roda?'':' still'}"><div class="track" style="--dur:${cards.length*5}s">${cards.join('')}${roda?cards.join('').replace(/<a /g,'<a tabindex="-1" aria-hidden="true" '):''}</div></div>`;
   return el;
 }
 function mountVitrine(){
   const slot=$('#vit-slot'); if(!slot) return;
   const key=vitPaused+'|'+recentPosts().map(p=>p.id+':'+votes(p)+':'+(p.anexos||[]).length+':'+p.titulo).join(',')+'|'+st.posts.length;
   if(!vitNode||vitKey!==key){vitNode=buildVitrine();vitKey=key}
-  slot.replaceWith(vitNode);
+  if(vitNode) slot.replaceWith(vitNode); else slot.remove();
 }
 
 /* ---------- PERFIL ---------- */
