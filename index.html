@@ -218,11 +218,12 @@ button.primary:hover{background:var(--green-dark)}
 .vitrine.paused .track,.track:hover,.track:focus-within{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}.viewport{overflow-x:auto}}
-.vcard{width:240px;flex:0 0 auto;text-decoration:none;color:var(--ink)}
-.cover{height:144px;border:1.5px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:var(--bg)}
+.vcard{width:243px;flex:0 0 auto;text-decoration:none;color:var(--ink)}
+.cover{height:144px;border:1.5px solid var(--ink);display:grid;grid-template-columns:96px 144px;overflow:hidden;background:var(--bg)}
 .cover .lbl{padding:12px 10px;font-family:'Lora',serif;font-style:italic;font-size:12px;line-height:1.3;color:var(--ink-soft);display:flex;flex-direction:column;justify-content:space-between}
 .cover .lbl .code{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:10px;color:var(--green)}
-.cover .art{display:grid;place-items:center;position:relative}
+.cover .art{display:block;position:relative;border-left:1.5px solid var(--ink)}
+.cover .art img{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .cover .art svg{width:78px;height:78px}
 .cover.material .art{background:var(--gold-soft)}
 .cover.dica .art{background:var(--green-soft)}
@@ -235,7 +236,7 @@ button.primary:hover{background:var(--green-dark)}
 .vcard:hover .vt{text-decoration:underline;text-underline-offset:3px}
 .vcard .vd{font-size:12.5px;color:var(--ink-soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcard .vm{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--ink-soft)}
-@media (max-width:600px){.vcard{width:200px}.cover{height:124px}.vbar h2{font-size:15px}.vitrine{margin-right:6px}}
+@media (max-width:600px){.vcard{width:190px}.cover{height:110px;grid-template-columns:78px 108px}.cover .lbl{font-size:11px;padding:8px 7px}.vbar h2{font-size:15px}.vitrine{margin-right:6px}}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green-dark);color:#fff;padding:9px 16px;border-radius:6px;font-size:13px;z-index:20}
 footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:center}
 
@@ -483,7 +484,7 @@ function vMonitorias(){
     const codes=Object.keys(st.mon).filter(c=>(st.mon[c]||[]).length).sort((a,b)=>(D(a).p||99)-(D(b).p||99)||a.localeCompare(b));
     overview=codes.length?codes.map(c=>{const dd=D(c);return `<div class="ov-group"><div class="ov-group-title">${esc(dd.p?`${c} — ${cap(dd.name)} (${dd.p}º período)`:`${c} (adicionada manualmente)`)} <span class="n">${st.mon[c].length}</span></div>${ledger([...st.mon[c]].sort((a,b)=>(b.media??-1)-(a.media??-1)),'media',false,c)}</div>`}).join(''):`<div class="empty">Ainda não há nenhum registro em nenhuma disciplina.</div>`;
   } else overview=`<div class="empty locked"><div class="big">🔒 Registre seu interesse em pelo menos uma disciplina</div>Assim você libera a visão geral com todas as pessoas que já se manifestaram.</div>`;
-  return `<div class="grid">
+  return `<div id="vit-slot"></div><div class="grid">
     <form class="card" id="fmon">
       <h2>Manifestar interesse <span class="n">passo 1</span></h2>
       <label for="mon-disc">Disciplina</label>
@@ -616,45 +617,537 @@ function vPost(id){
   </div>`;
 }
 
-/* ---------- vitrine ---------- */
-const ART={
-  material:'<svg viewBox="0 0 80 80" fill="none"><path d="M22 10h26l14 14v46H22z" fill="#FFFFFF" stroke="#17281F" stroke-width="2.5" stroke-linejoin="round"/><path d="M48 10v14h14" stroke="#17281F" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 36h24M30 44h24M30 52h16" stroke="#2F6B4F" stroke-width="2.5" stroke-linecap="round"/><rect x="14" y="56" width="30" height="14" rx="2" fill="#B7912C" stroke="#17281F" stroke-width="2"/></svg>',
-  dica:'<svg viewBox="0 0 80 80" fill="none"><path d="M40 12a20 20 0 0 0-12 36c3 2.5 4 5 4 8h16c0-3 1-5.5 4-8a20 20 0 0 0-12-36z" fill="#F2E9CE" stroke="#17281F" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 62h14M35 68h10" stroke="#17281F" stroke-width="2.5" stroke-linecap="round"/><path d="M40 26v14M34 34l6 6 6-6" stroke="#2F6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  experiencia:'<svg viewBox="0 0 80 80" fill="none"><circle cx="30" cy="30" r="9" fill="#FFFFFF" stroke="#2F6B4F" stroke-width="2.5"/><circle cx="54" cy="33" r="7" fill="#FFFFFF" stroke="#B7912C" stroke-width="2.5"/><path d="M12 64c0-10 8-18 18-18s18 8 18 18" stroke="#2F6B4F" stroke-width="2.5" stroke-linecap="round"/><path d="M45 49c8 1 14 7 14 15" stroke="#B7912C" stroke-width="2.5" stroke-linecap="round"/></svg>',
-  duvida:'<svg viewBox="0 0 80 80" fill="none"><path d="M14 18h52v34H34l-12 10V52h-8z" fill="#FFFFFF" stroke="#17281F" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 30a6 6 0 1 1 8 5.6c-1.4.6-2 1.6-2 3V40" stroke="#2F6B4F" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="45" r="1.8" fill="#2F6B4F"/></svg>'
+const FAM={w:22,h:23,px:",,,,,,,,,,4c1013,751b1f,9a2424,a23837,733230,,,,,,,,,,,,,,,,370c0c,911b24,ce282d,d72a2e,d0272d,6c1e25,67242a,ac3f41,,,,,,,,,,,,,,,ae1f2a,b8202d,d62a2d,d7292d,9f1f22,5c1f27,671c27,791e23,4f1113,,,,,,,,,,,,,480b18,ba1d31,b01d2c,a61e29,6c1926,421a26,392d38,3a2e3a,423b46,3a3940,,,,,,,,,,,,,410b13,6d0e25,3f1d2c,373743,5f606c,6e707c,515361,505261,505261,585b6a,595d68,,,,,,,,,,5c1216,891628,550e21,31313c,71737e,d6d7da,d3cfce,857672,b9b6b8,5d5f6d,505362,515361,545665,4d505b,,,,,,,,,530b1f,4c0720,322d37,585c6b,e4e5e7,fdfdfd,7b6963,614e48,82726c,9c9ea6,505362,474856,424151,484856,,,,,,,,,,303139,545763,505361,e2e3e5,fefefe,b5a9a4,5f473b,b9b0ac,797b85,4c4e5d,484957,535664,525564,50525f,,,,,,,,585c69,383a43,626674,4f5260,545765,80828c,81838d,848791,5f616a,505260,505260,4b4d5b,4b4c55,7e8087,50525a,,,,,,,565967,33373f,1a2b20,4e505d,4e515f,4e5160,525563,b2b3b9,f6f7f8,b9babc,7b7c81,76767c,acadaf,f1f2f3,f7f8f9,848a8f,,,,,,3f404a,3b3b49,20262a,2e5a3f,284d34,2f4a3a,374243,919297,fdfefe,fdfdfd,fdfefd,fdfefd,fdfefd,fdfdfd,f0f2f5,9da2a8,,353a3f,363641,,,,1a1a21,,080c0c,153025,2b3b27,1a3526,244a34,315b3f,687f6e,d1d2d1,fafbfb,f7f8fa,e8ebef,d2d7df,899598,172117,315136,244532,21232a,,,,,,,565a32,637947,2c5c3f,172f22,12261d,1b3727,203d2a,586b65,bfc6cf,6d777a,31423b,13261c,224731,2d5e41,1a3728,,,,,,,555b34,587446,2d6041,26523a,193526,757a77,355a44,20412e,1f422e,21372b,214230,1e3c2c,193627,1d4030,1a3a2b,08100e,,,,,181a1f,2e3938,20422d,27543a,1f4432,142b22,244d37,49633c,657c48,78864e,6b7f48,5d683b,677d48,77864d,34462c,0b1b14,,,,,,,,27262f,101e19,0b1712,12261e,1e4230,2d5f40,708149,848b4a,728249,6d7f48,676f3e,808a4a,81894a,444f2f,,,,,,,,,,,,11261e,183527,214832,28573c,28573c,28573c,28573c,1d3e2b,28573c,234c35,142c20,,,,,,,,,44464f,363741,,121919,182924,182a22,142c1f,193525,1a3826,1b3826,14291c,1a3525,1a2b23,,,,,,282731,4c4f59,4f525c,40424b,4e4f5d,2d2d36,,212026,494c57,4f525e,797b83,bcbfc2,c9cacb,c6c8c9,b8bcbf,9299a0,3a3b41,,,,,,,33323e,4a4c5a,484957,41424e,454751,4a4c58,2e2e37,616572,525662,4a4c59,8c919b,c3cbd6,b7bec8,838791,44444f,41434d,,,,,,,,,,1d1d25,2c2b36,595a67,4d4e57,4e505d,525662,41414f,4f5258,868c94,2b2a33,312f3c,4d505c,3c3d46,,,,,,,,,,,,,0e0e10,24232c,363542,26242e,,,211f29,343240,32313d,222228,,,,,,,,,,,,,26252e,373842,2f2e38,16161c,,,,2c2b35,383843,3a3b45,,,,,".split(",")};
+/* ---------- ilustrações pixeladas das disciplinas (desenhadas no navegador) ---------- */
+const PAL={K:'#1c1f1d',W:'#ffffff',w:'#e3e8e4',g:'#9aa3a0',G:'#59625e',r:'#d9483b',R:'#8e2a22',o:'#f09a3e',y:'#f2cf55',Y:'#c4962a',l:'#9fd27c',e:'#4f9b58',E:'#2c6447',b:'#79bdf0',B:'#2f6db5',p:'#b48ad8',n:'#b07a43',N:'#6b4423',s:'#f1c9a0',c:'#c9eef6',m:'#ec8fb3',v:'#7d5bb5'};
+const SPR={
+microscope:`
+....KKK.....
+....KGK.....
+...KKgKK....
+...KGgGK....
+....KgK.....
+....KgKKKK..
+....KgKggK..
+...KKgKKgK..
+..KwwwwwwK..
+....KgK.gK..
+....KgK.gK..
+...KGGGKgK..
+..KKGGGGGK..
+.KGGGGGGGGK.
+.KKKKKKKKKK.`,
+flask:`
+...KKKK...
+...KccK...
+...KccK...
+...KccK...
+..KccccK..
+.KccccccK.
+KclllllcK.
+KlleleelK.
+KlllllllK.
+.KKKKKKK..`,
+tubes:`
+KKKKKKKKKKK
+K.K.K.K.K.K
+KrKKbKKyKKK
+KrK.bK.yK.K
+KrK.bK.yK.K
+KKK.KK.KK.K
+K.........K`,
+petri:`
+..KKKKKKKK..
+.KccmcccccK.
+KcclccmcclcK
+KcmccclcccK.
+.KKKKKKKKKK.`,
+dna:`
+B....r
+.B..r.
+..Br..
+..rB..
+.r..B.
+r....B
+r....B
+.r..B.
+..rB..
+..Br..
+.B..r.
+B....r`,
+molecule:`
+.KK.....KK.
+KrrK...KbbK
+KrrKKKKKbbK
+.KK..K..KK.
+.....K.....
+....KyK....
+...KyyyK...
+....KyK....`,
+calculator:`
+KKKKKKKKKK
+KggggggggK
+KgEEEEEEgK
+KgElllyEgK
+KgEEEEEEgK
+KggggggggK
+KgwgwgwgrK
+KggggggggK
+KgwgwgwgwK
+KggggggggK
+KgwgwgwgyK
+KggggggggK
+KKKKKKKKKK`,
+board:`
+NNNNNNNNNNNNNNNNNNNNNN
+NEEEEEEEEEEEEEEEEEEEEN
+NEwwEwEwwEEEEEEEEEEyEN
+NEEEEEEEEEEEEEEEEEyEEN
+NEwwwEwwEwEEEEEEEyEEEN
+NEEEEEEEEEEEEEEyyEEEEN
+NEwEwwwEwwEEEEyEEEEEEN
+NEEEEEEEEEEEyyEEEEEEEN
+NEwwEwwEEEEyEEEEEEEEEN
+NEEEEEEEEEEEEEEEEEEEEN
+NNNNNNNNNNNNNNNNNNNNNN
+...N..............N...
+...N..............N...`,
+chart:`
+K...........
+K.........B.
+K.........B.
+K......o..B.
+K......o..B.
+K...e..o..B.
+K...e..o..B.
+K.y.e..o..B.
+K.y.e..o..B.
+KKKKKKKKKKKK`,
+bed:`
+KK..................
+KwK.................
+KwKKKKKKKKKKKKKKKKKK
+KwWWWWWbbbbbbbbbbbbK
+KwWWWWbbbbbbbbbbbbbK
+KKKKKKKKKKKKKKKKKKKK
+.Kg..............gK.
+.Kg..............gK.
+KKKK............KKKK`,
+iv:`
+.KKKK.
+KccccK
+KcyycK
+KcyycK
+.KccK.
+..KK..
+..K...
+..g...
+..g...
+..g...
+..g...
+..g...
+..g...
+..g...
+..g...
+.KgK..
+KK.KK.`,
+monitor:`
+KKKKKKKKKKKKKK
+KGGGGGGGGGGGGK
+KGGGGGlGGGGGGK
+KGGGGlGlGGGGGK
+KllllGGGlllllK
+KGGGGGGGGlGGGK
+KGGGGGGGGGGGGK
+KKKKKKKKKKKKKK
+.....KggK.....
+....KKKKKK....`,
+clipboard:`
+...KKK...
+.KKgggKK.
+KnWWWWWnK
+KnWKKKWnK
+KnWWWWWnK
+KnWKKWWnK
+KnWWWWWnK
+KnWKKKWnK
+KnWWWWWnK
+KnnnnnnnK
+KKKKKKKKK`,
+pills:`
+.KKKKKK...
+KrrrWWWK..
+KrrrWWWK..
+.KKKKKK...
+....KKKKKK
+...KBBBWWK
+...KBBBWWK
+....KKKKKK`,
+plate:`
+...KKKKKKKK...
+..KwwwwwwwwK..
+.KwwlleooowwK.
+KwwleellooowwK
+KwwwnnnnrrwwwK
+.KwwnnnrrrwwK.
+..KwwwwwwwwK..
+...KKKKKKKK...`,
+apple:`
+....N...
+...Ne...
+.KKKKKK.
+KrrrrWrK
+KrrrrrrK
+KrrrrrrK
+KRrrrrRK
+.KRRRRK.
+..KKKK..`,
+broccoli:`
+.KKK.KK.
+KeelKelK
+KleeeeeK
+KeeleeeK
+.KeeeeK.
+..KllK..
+..KllK..
+..KllK..
+..KKKK..`,
+carrot:`
+.e.e.
+..e..
+.KKK.
+KooooK
+KoooK
+.KooK
+.KoK.
+..K..`,
+scale:`
+KKKKKKKKKKKKKK
+KwwwwKKKKwwwwK
+KwwwwKyyKwwwwK
+KwwwwwwwwwwwwK
+KwwwwwwwwwwwwK
+KKKKKKKKKKKKKK`,
+ruler:`
+KKKK
+KyyK
+KKyK
+KyyK
+KyyK
+KKyK
+KyyK
+KyyK
+KKyK
+KyyK
+KyyK
+KKyK
+KyyK
+KyyK
+KKyK
+KyyK
+KyyK
+KKKK`,
+tape:`
+.KKKKK..
+KyyyyyK.
+KyKKKyK.
+KyKwKyK.
+KyKKKyK.
+KyyyyyKK
+.KKKKKyyK`,
+stove:`
+KKKKKKKKKKKKKKKK
+KwwwwwwwwwwwwwwK
+KwKKwwwwwwwwKKwK
+KwwwwwwwwwwwwwwK
+KwKKKKKKKKKKKKwK
+KwKggggggggggKwK
+KwKggKKKKKKggKwK
+KwKggggggggggKwK
+KwKKKKKKKKKKKKwK
+KKKKKKKKKKKKKKKK`,
+pot:`
+.w..w..w....
+..w..w..w...
+KKKKKKKKKKKK
+KGGGGGGGGGGK
+.KggggggggK.
+.KggggggggK.
+..KKKKKKKK..`,
+chefhat:`
+.KKK.KKK..
+KWWWKWWWK.
+KWWWWWWWK.
+.KWWWWWK..
+.KwwwwwK..
+.KKKKKKK..`,
+tray:`
+KKKKKKKKKKKKKKKKKK
+KggggggggggggggggK
+KgKKKKgKKKKKgKKKgK
+KgKrrKgKlllKgKyKgK
+KgKKKKgKKKKKgKKKgK
+KKKKKKKKKKKKKKKKKK`,
+cups:`
+KKKK.KKKK.KKKK
+KrrK.KyyK.KllK
+KrrK.KyyK.KllK
+.KK...KK...KK.`,
+spray:`
+.KKKK...
+KbbbbKKK
+.KKKK...
+..KK....
+.KbbK...
+KbbbbK..
+KbWbbK..
+KbWbbK..
+KbbbbK..
+KKKKKK..`,
+bubbles:`
+.KK...
+KcWK..
+.KK.K.
+...KcK
+....K.`,
+books:`
+.KKKKKKKK.
+.KrrrrrrK.
+KKKKKKKKKK
+KBBBBBBBBK
+KKKKKKKKKK
+.KeeeeeeK.
+.KKKKKKKK.`,
+bubble:`
+KKKKKKKKKK
+KWWWWWWWWK
+KWeWlWyWWK
+KWWWWWWWWK
+KKKKKKKKKK
+.KK.......
+K.........`,
+bulb:`
+..KKKK..
+.KyyyyK.
+KyyWyyyK
+KyyyyyyK
+.KyyyyK.
+..KggK..
+..KggK..
+...KK...`,
+bottle:`
+..KK..
+..Ky..
+.KyyK.
+.KKKK.
+KwwwwK
+KWWWWK
+KWwWWK
+KWWWWK
+KWwWWK
+KWWWWK
+.KKKK.`,
+dumbbell:`
+KKK......KKK
+KGKKKKKKKKGK
+KGGGGGGGGGGK
+KGKKKKKKKKGK
+KKK......KKK`,
+house:`
+......KKKK......
+.....KrrrrK.....
+....KrrrrrrK....
+...KrrrrrrrrK...
+..KKKKKKKKKKKK..
+..KwwwwwwwwwwK..
+..KwBBwwwwBBwK..
+..KwBBwwwwBBwK..
+..KwwwwKKwwwwK..
+..KwwwwKnKwwwK..
+..KKKKKKKKKKKK..`,
+cross:`
+KKKKKKK
+KWWrWWK
+KWWrWWK
+KrrrrrK
+KWWrWWK
+KWWrWWK
+KKKKKKK`,
+coins:`
+.KKKK.
+KyyyyK
+KKKKKK
+KyyyyK
+KKKKKK
+KyyyyK
+.KKKK.`,
+heart:`
+.KK...KK.
+KrrK.KrrK
+KrWrKrrrK
+KrrrrrrrK
+.KrrrrrK.
+..KrrrK..
+...KrK...
+....K....`,
+skeleton:`
+..KKK..
+.KWWWK.
+.KWKWK.
+.KWWWK.
+..KWK..
+KKKWKKK
+.KWWWK.
+.KWWWK.
+..KWK..
+.KK.KK.
+.KW.WK.
+.KW.WK.
+KK...KK`,
+herb:`
+.l...l.
+lel.lel
+.le.el.
+..lel..
+...e...
+..KKK..
+.KnnnK.
+.KnnnK.
+..KKK..`,
+mouse:`
+..KK.KK.
+.KwwKwwK
+.KwwwwwK
+KwKwwKwK
+KwwwmwwK
+.KwwwwK.
+..KKKK..`,
+globe:`
+..KKKK..
+.KbbebK.
+KbeebbbK
+KbbeeebK
+KbbbebbK
+.KbbbbK.
+..KKKK..
+...KK...
+..KKKK..`
 };
-let vitNode=null, vitKey='', vitPaused=false;
-function vitrineItems(){
-  const ok=p=>!p.legacy&&(p.tipo==='material'||p.tipo==='dica'||(p.anexos||[]).length);
-  let l=st.posts.filter(p=>ok(p)&&(!ui.forumDisc||p.disc===ui.forumDisc));
-  const scoped=!!ui.forumDisc&&l.length>0;
-  if(!l.length) l=st.posts.filter(ok);
-  return {list:l.sort((a,b)=>votes(b)-votes(a)||(b.ts||0)-(a.ts||0)).slice(0,20),scoped};
+for(const k in SPR){SPR[k]=SPR[k].replace(/^\n/,'').split('\n')}
+// temas: parede, piso, enfeite de parede e se há bancada
+const THEMES={
+  lab:{wall:'#d6ecef',wall2:'#c3e1e6',floor:'#8fa9ae',deco:'shelf',table:true},
+  corpo:{wall:'#f3dede',wall2:'#ead0d0',floor:'#a99393',deco:'poster',table:false},
+  calc:{wall:'#e9e4d2',wall2:'#ddd6c0',floor:'#a39a83',deco:'board',table:true},
+  clinica:{wall:'#e1eef4',wall2:'#d2e4ec',floor:'#9fb3bd',deco:'window',table:false},
+  avaliacao:{wall:'#e6f0dc',wall2:'#d8e6cb',floor:'#9aab8c',deco:'poster',table:false},
+  cozinha:{wall:'#f5e7cf',wall2:'#ecdab9',floor:'#b89a74',deco:'tiles',table:false},
+  uan:{wall:'#e7e3f0',wall2:'#dad4e7',floor:'#9d97ad',deco:'window',table:true},
+  aula:{wall:'#e8efe3',wall2:'#dbe5d4',floor:'#a3ad97',deco:'board',table:true},
+  vida:{wall:'#f6e3ea',wall2:'#efd3de',floor:'#b59aa5',deco:'window',table:false},
+  esporte:{wall:'#dfeaf6',wall2:'#cfdff0',floor:'#c9874f',deco:'poster',table:false},
+  saude:{wall:'#d9eef9',wall2:'#c7e5f5',floor:'#7fae6b',deco:'sky',table:false},
+  horta:{wall:'#e4f3d9',wall2:'#d4eac6',floor:'#8c6a45',deco:'sky',table:false}
+};
+// cada disciplina: tema + objetos (o primeiro fica em destaque)
+const ART_DISC={
+  DBF0058:['lab','molecule','flask'],DBI0045:['lab','microscope','dna'],DMC0001:['calc','chart','calculator'],DMO0008:['corpo','skeleton','heart'],DMO0025:['lab','microscope','petri'],DNU0047:['aula','plate','books'],DNU0048:['aula','books','bulb'],
+  DBF0027:['corpo','heart','monitor'],DBI0046:['lab','dna','microscope'],DCS0102:['aula','bubble','globe'],DMT0158:['aula','books','bulb'],DNU0049:['lab','molecule','tubes'],DNU0050:['lab','tubes','apple'],DPM0005:['lab','petri','microscope'],
+  DAA0075:['calc','coins','chart'],DMC0005:['saude','house','chart'],DME0004:['lab','microscope','heart'],DNU0051:['lab','flask','apple'],DNU0052:['lab','petri','flask'],DNU0053:['cozinha','pot','plate'],DPM0012:['lab','microscope','petri'],
+  DMC0027:['uan','clipboard','chart'],DNU0054:['cozinha','cups','chefhat'],DNU0055:['avaliacao','scale','ruler','tape'],DNU0056:['aula','books','bubble'],DNU0057:['clinica','monitor','heart'],DNU0058:['cozinha','spray','bubbles'],DNU0059:['calc','calculator','plate'],
+  DBF0059:['clinica','pills','clipboard'],DFE0087:['aula','bubble','bulb'],DNU0060:['uan','tray','clipboard'],DNU0061:['aula','plate','apple'],DNU0062:['vida','bottle','apple'],DNU0063:['lab','mouse','flask'],DNU0064:['cozinha','stove','tubes'],
+  DNU0078:['lab','flask','apple'],DNU0065:['uan','tray','chart'],DNU0066:['clinica','bed','iv'],DNU0068:['esporte','dumbbell','apple'],DNU0069:['vida','apple','broccoli'],DNU0070:['vida','scale','herb'],
+  DNU0079:['cozinha','chefhat','pot'],DNU0080:['uan','chart','bulb'],DNU0081:['horta','broccoli','herb','carrot'],DNU0071:['clinica','monitor','iv','clipboard'],DNU0074:['saude','house','cross']
+};
+const ARTN=72;
+function drawSprite(ctx,name,x,y,k=1){const rows=SPR[name];rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=PAL[row[i]];if(c){ctx.fillStyle=c;ctx.fillRect(x+i*k,y+j*k,k,k)}}})}
+const sw=n=>Math.max(...SPR[n].map(r=>r.length)), sh=n=>SPR[n].length;
+function drawFaminto(ctx,x,y){for(let j=0;j<FAM.h;j++)for(let i=0;i<FAM.w;i++){const c=FAM.px[j*FAM.w+i];if(c){ctx.fillStyle='#'+c;ctx.fillRect(x+i,y+j,1,1)}}}
+function rnd(seed){let s=seed>>>0;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
+const artCache={};
+function discArt(code){
+  if(artCache[code]) return artCache[code];
+  const spec=ART_DISC[code]||['aula','books','apple'];
+  const T=THEMES[spec[0]], items=spec.slice(1);
+  let seed=0;for(const ch of code)seed=seed*31+ch.charCodeAt(0);const R=rnd(seed);
+  const cv=document.createElement('canvas');cv.width=cv.height=ARTN;const ctx=cv.getContext('2d');
+  const FL=54; // linha do piso
+  // parede com listras sutis
+  ctx.fillStyle=T.wall;ctx.fillRect(0,0,ARTN,FL);
+  ctx.fillStyle=T.wall2;for(let x=0;x<ARTN;x+=8)ctx.fillRect(x,0,4,FL);
+  // enfeite
+  if(T.deco==='window'||T.deco==='sky'){
+    const wx=T.deco==='sky'?0:6, ww=T.deco==='sky'?ARTN:22, wy=T.deco==='sky'?0:6, wh=T.deco==='sky'?FL:18;
+    ctx.fillStyle='#bfe4fa';ctx.fillRect(wx,wy,ww,wh);
+    ctx.fillStyle='#ffffff';const cx=wx+4+Math.floor(R()*10);ctx.fillRect(cx,wy+4,8,2);ctx.fillRect(cx+2,wy+2,4,2);
+    if(T.deco==='sky'){ctx.fillStyle='#f2cf55';ctx.fillRect(56,6,6,6);ctx.fillStyle='#ffffff';ctx.fillRect(30,12,10,2);ctx.fillRect(32,10,6,2)}
+    else{ctx.fillStyle='#1c1f1d';ctx.strokeStyle='#1c1f1d';ctx.fillRect(wx-1,wy-1,ww+2,1);ctx.fillRect(wx-1,wy+wh,ww+2,1);ctx.fillRect(wx-1,wy,1,wh);ctx.fillRect(wx+ww,wy,1,wh);ctx.fillRect(wx+ww/2,wy,1,wh)}
+  } else if(T.deco==='shelf'){
+    ctx.fillStyle='#6b4423';ctx.fillRect(40,12,28,2);
+    const cols=['#d9483b','#79bdf0','#9fd27c','#f2cf55'];for(let i=0;i<4;i++){ctx.fillStyle='#1c1f1d';ctx.fillRect(42+i*6,5,5,7);ctx.fillStyle=cols[i];ctx.fillRect(43+i*6,6,3,6)}
+  } else if(T.deco==='poster'){
+    ctx.fillStyle='#1c1f1d';ctx.fillRect(5,5,18,22);ctx.fillStyle='#ffffff';ctx.fillRect(6,6,16,20);
+    ctx.fillStyle='#4f9b58';ctx.fillRect(8,20,3,4);ctx.fillStyle='#f09a3e';ctx.fillRect(12,15,3,9);ctx.fillStyle='#2f6db5';ctx.fillRect(16,10,3,14);
+  } else if(T.deco==='board'){
+    drawSprite(ctx,'board',ARTN-SPR.board[0].length-4,4);
+  } else if(T.deco==='tiles'){
+    for(let y=4;y<30;y+=5)for(let x=0;x<ARTN;x+=5){ctx.fillStyle=(x/5+y/5)%2?'#ffffff':'#e7f1ea';ctx.fillRect(x,y,4,4)}
+  }
+  // rodapé e piso
+  ctx.fillStyle='#1c1f1d';ctx.fillRect(0,FL,ARTN,1);
+  ctx.fillStyle=T.floor;ctx.fillRect(0,FL+1,ARTN,ARTN-FL-1);
+  ctx.fillStyle='rgba(0,0,0,.08)';for(let x=0;x<ARTN;x+=12)ctx.fillRect(x+((FL)%2),FL+1,1,ARTN-FL);for(let y=FL+6;y<ARTN;y+=7)ctx.fillRect(0,y,ARTN,1);
+  // Faminto à direita
+  const fx=ARTN-FAM.w-3, fy=ARTN-FAM.h-3;
+  // objetos
+  let base=T.table?44:ARTN-6, x=3;
+  if(T.table){ctx.fillStyle='#1c1f1d';ctx.fillRect(0,base,fx-1,1);ctx.fillStyle='#b07a43';ctx.fillRect(0,base+1,fx-1,3);ctx.fillStyle='#1c1f1d';ctx.fillRect(0,base+4,fx-1,1);ctx.fillStyle='#6b4423';ctx.fillRect(3,base+5,2,ARTN-base-8);ctx.fillRect(fx-7,base+5,2,ARTN-base-8)}
+  const limit=fx+4;
+  items.forEach((n,i)=>{
+    if(!SPR[n]) return;
+    let k=(i===0&&sw(n)*2<=limit-x-(items.length>1?8:0))?2:1;
+    const w=sw(n)*k,h=sh(n)*k;
+    if(x+w>limit) return; // sem espaço
+    drawSprite(ctx,n,x,base-h,k); x+=w+3;
+  });
+  // brilhos
+  ctx.fillStyle='#f2cf55';for(let i=0;i<3;i++){const sx=4+Math.floor(R()*60),sy=2+Math.floor(R()*14);ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy,1,3)}
+  // sombra e mascote
+  ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(fx+3,ARTN-3,FAM.w-6,2);
+  drawFaminto(ctx,fx,fy);
+  return artCache[code]=cv.toDataURL();
 }
-function vcard(p){
-  const d=D(p.disc), img=(p.anexos||[]).find(a=>!a.link&&a.url&&(/^image\//.test(a.tipo||'')||/\.(png|jpe?g|webp)$/i.test(a.nome)));
-  const lbl=`<span>${esc(cap(d.name))}</span><span class="code">${esc(d.code)}</span>`;
-  const cover=img?`<div class="cover photo"><img src="${esc(img.url)}" alt="" loading="lazy"><div class="lbl">${lbl}</div></div>`:`<div class="cover ${p.tipo}"><div class="lbl">${lbl}</div><div class="art">${ART[p.tipo]||ART.material}</div></div>`;
+
+/* ---------- vitrine "Em destaque" (sempre no topo) ---------- */
+let vitNode=null, vitKey='', vitPaused=false;
+const recentPosts=()=>st.posts.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,15);
+function coverHTML(code){const d=D(code);return `<div class="cover"><div class="lbl"><span>${esc(cap(d.name))}</span><span class="code">${esc(d.code)}</span></div><div class="art"><img src="${discArt(code)}" alt="" width="72" height="72"></div></div>`}
+function vcardPost(p){
   const nA=(p.anexos||[]).length;
-  return `<a class="vcard" href="#p-${esc(p.id)}">${cover}<div class="vt">${esc(p.titulo)}</div><div class="vd">${esc(p.corpo)}</div>
-    <div class="vm"><span class="tag ${p.tipo}">${TIPOS[p.tipo]}</span>${nA?`<span class="clip">${CLIP}${nA}</span>`:''}<span>▲ ${votes(p)}</span></div></a>`;
+  return `<a class="vcard" href="#p-${esc(p.id)}">${coverHTML(p.disc)}<div class="vt">${esc(p.titulo)}</div><div class="vd">${esc(p.corpo)}</div>
+    <div class="vm"><span class="tag ${p.tipo}">${TIPOS[p.tipo]||''}</span>${nA?`<span class="clip">${CLIP}${nA}</span>`:''}<span>▲ ${votes(p)}</span><span>· ${rel(p.ts)}</span></div></a>`;
+}
+function vcardDisc(d){
+  const n=st.posts.filter(p=>p.disc===d.code).length;
+  return `<a class="vcard" href="#forum-${d.code}">${coverHTML(d.code)}<div class="vt">${esc(cap(d.name))}</div><div class="vd">${n?`${n} ${n===1?'publicação':'publicações'} · ${d.p}º período`:`${d.p}º período · seja o primeiro a publicar`}</div>
+    <div class="vm"><span class="tag code">${d.code}</span><span>Disciplina</span></div></a>`;
 }
 function buildVitrine(){
-  const {list,scoped}=vitrineItems(); if(!list.length) return null;
-  let base=list.slice(); while(base.length<6) base=base.concat(list);
+  const posts=recentPosts();
+  const cards=posts.map(vcardPost).concat(CURRICULO.map(vcardDisc));
   const el=document.createElement('section'); el.className='vitrine'+(vitPaused?' paused':''); el.setAttribute('aria-label','Em destaque');
+  const sub=posts.length?`${posts.length===1?'Uma publicação recente':posts.length+' publicações recentes'} e ${CURRICULO.length} disciplinas para explorar. Passe o mouse para pausar.`:`${CURRICULO.length} disciplinas prontas para receber dúvidas, materiais e dicas. As novas publicações aparecem aqui.`;
   el.innerHTML=`<div class="vbar"><span class="sq"></span><h2>Em destaque</h2><span class="rules"></span>
     <button type="button" data-vitpause aria-label="${vitPaused?'Retomar':'Pausar'} rolagem">${vitPaused?'<svg viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="#17281F"/></svg>':'<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" fill="#17281F"/><rect x="7" y="1.5" width="3" height="9" fill="#17281F"/></svg>'}</button></div>
-    <p class="vsub">${list.length} ${list.length===1?'publicação':'publicações'} com materiais, arquivos e dicas${scoped?' nesta disciplina':' compartilhados pela turma'}. Passe o mouse para pausar.</p>
-    <div class="viewport"><div class="track" style="--dur:${base.length*6}s">${base.map(vcard).join('')}${base.map(vcard).join('').replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div></div>`;
+    <p class="vsub">${sub}</p>
+    <div class="viewport"><div class="track" style="--dur:${cards.length*4}s">${cards.join('')}${cards.join('').replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div></div>`;
   return el;
 }
 function mountVitrine(){
   const slot=$('#vit-slot'); if(!slot) return;
-  const {list}=vitrineItems();
-  const key=ui.forumDisc+'|'+vitPaused+'|'+list.map(p=>p.id+':'+votes(p)+':'+(p.anexos||[]).length+':'+p.titulo).join(',');
+  const key=vitPaused+'|'+recentPosts().map(p=>p.id+':'+votes(p)+':'+(p.anexos||[]).length+':'+p.titulo).join(',')+'|'+st.posts.length;
   if(!vitNode||vitKey!==key){vitNode=buildVitrine();vitKey=key}
-  if(vitNode) slot.replaceWith(vitNode); else slot.remove();
+  slot.replaceWith(vitNode);
 }
 
 /* ---------- PERFIL ---------- */
