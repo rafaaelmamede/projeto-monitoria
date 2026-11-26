@@ -371,7 +371,6 @@ import {
   getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged,
   createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getStorage, ref as sref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB7nQAxMd8MUlbGHeKkLmsgxByRQwBzZqQ",
@@ -385,7 +384,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-const storage = getStorage(app);
 setPersistence(auth, browserLocalPersistence);
 
 // Conta administradora: pode remover qualquer registro/publicação, zerar a monitoria e marcar monitores.
@@ -406,7 +404,7 @@ const CURRICULO = [
 ];
 const TIPOS={duvida:'Dúvida',material:'Material',dica:'Dica',experiencia:'Experiência'};
 const STATUS={online:['Online','Disponível para ajudar agora'],ausente:['Ausente','Volto mais tarde'],suspenso:['Suspenso','Participação pausada no momento']};
-const MIN=60000, MAXB=10*1024*1024;
+const MIN=60000;
 
 /* ---------- estado ---------- */
 const st={uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},openPid:null,denied:false};
@@ -535,13 +533,13 @@ function postRow(p){
   </div>`;
 }
 function filesList(){
-  return ui.files.length?`<ul class="files">${ui.files.map((f,i)=>`<li><span class="ext">${f.link?'link':esc(ext(f.nome))}</span><span class="fname">${esc(f.nome)}</span><span class="fsize">${size(f.tamanho)}</span><button type="button" class="rm" data-rmfile="${i}" aria-label="Remover ${esc(f.nome)}">✕</button></li>`).join('')}</ul>`:'';
+  return ui.files.length?`<ul class="files">${ui.files.map((f,i)=>`<li><span class="ext">drive</span><span class="fname" title="${esc(f.url)}">${esc(f.nome)}</span><button type="button" class="rm" data-rmfile="${i}" aria-label="Remover ${esc(f.nome)}">✕</button></li>`).join('')}</ul>`:'';
 }
 function dropZone(id){
-  return `<input type="file" id="${id}" multiple hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.webp">
-    <div class="drop" data-pick="${id}" tabindex="0" role="button">${CLIP}Clique ou arraste arquivos aqui<br><span class="hint">PDF, Word, PowerPoint, Excel ou imagem · até 10 MB cada · máx. 5</span></div>
-    <div class="linkrow"><input type="url" id="${id}-link" placeholder="ou cole um link (Google Drive, YouTube…)"><button type="button" class="ghost" data-addlink="${id}-link">Adicionar</button></div>
-    <div id="fileslist">${filesList()}</div><div class="prog" id="prog" hidden></div>`;
+  return `<input type="url" id="${id}-link" placeholder="https://drive.google.com/...">
+    <div class="linkrow"><input type="text" id="${id}-nome" maxlength="80" placeholder="Nome do arquivo (opcional)"><button type="button" class="ghost" data-addlink="${id}">Adicionar</button></div>
+    <p class="hint">No Drive, deixe o arquivo como "Qualquer pessoa com o link pode ver". Até 5 links.</p>
+    <div id="fileslist">${filesList()}</div>`;
 }
 function vForum(){
   if(!st.postsReady) return `<div class="loading">Carregando publicações…</div>`;
@@ -563,7 +561,7 @@ function vForum(){
         <label for="np-disc">Disciplina</label><select id="np-disc" required>${discOptions((ui.draft&&ui.draft.disc)||ui.forumDisc||'',false,true)}</select>
         <label for="np-tit">Título</label><input type="text" id="np-tit" required minlength="3" maxlength="140" placeholder="${ph}" value="${ui.draft?esc(ui.draft.titulo):''}">
         <label for="np-corpo">Texto</label><textarea id="np-corpo" required maxlength="5000" placeholder="Dê detalhes: o que você já tentou, de qual aula ou lista é…"></textarea>
-        <label>Anexos</label>${dropZone('np-files')}
+        <label for="np-files-link">Link do Google Drive <span style="font-weight:400">(opcional)</span></label>${dropZone('np-files')}
         <label class="check" for="np-anon"><input type="checkbox" id="np-anon"> Publicar de forma anônima</label>
         ${ui.newTipo==='material'?'<p class="hint">Compartilhe só material feito por você ou com autorização. Livros e PDFs protegidos não são permitidos.</p>':''}
         <button class="primary" type="submit" id="np-submit">Publicar</button>
@@ -589,7 +587,7 @@ function vPost(id){
   const replyForm=p.legacy?'':`<form class="card" id="fresp" data-p="${esc(p.id)}">
       <h2>Responder</h2>
       <label for="fr-corpo">Sua resposta</label><textarea id="fr-corpo" required maxlength="5000" placeholder="Explique com calma. Cite a fonte se usou livro ou tabela."></textarea>
-      <label>Anexos</label>${dropZone('fr-files')}
+      <label for="fr-files-link">Link do Google Drive <span style="font-weight:400">(opcional)</span></label>${dropZone('fr-files')}
       <label class="check" for="fr-anon"><input type="checkbox" id="fr-anon"> Responder de forma anônima</label>
       <button class="primary" type="submit" id="fr-submit">Publicar resposta</button>
     </form>`;
@@ -809,42 +807,24 @@ async function ensureProfile(user){
   return true;
 }
 
-/* ---------- anexos ---------- */
-const MIME={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'};
-function addFiles(list){
-  [...list].forEach(f=>{
-    if(ui.files.length>=5){toast('Máximo de 5 anexos por publicação');return}
-    const e=ext(f.name).toLowerCase(), type=f.type||MIME[e];
-    if(!type||!Object.values(MIME).includes(type)){toast(`${f.name}: tipo de arquivo não aceito`);return}
-    if(f.size>MAXB){toast(`${f.name} passa de 10 MB`);return}
-    ui.files.push({file:f,nome:f.name,tamanho:f.size,tipo:type});
-  });
-  const fl=$('#fileslist'); if(fl) fl.innerHTML=filesList();
+/* ---------- links do Google Drive ---------- */
+const DRIVE=/^https:\/\/(drive|docs)\.google\.com\/\S+$/i;
+function addLink(id){
+  const el=document.getElementById(id+'-link'), nm=document.getElementById(id+'-nome'); const v=(el.value||'').trim();
+  if(!DRIVE.test(v)){toast('Cole um link do Google Drive (começa com https://drive.google.com ou https://docs.google.com).');el.focus();return false}
+  if(ui.files.length>=5){toast('Máximo de 5 links por publicação');return false}
+  if(ui.files.some(f=>f.url===v)){toast('Esse link já foi adicionado');return false}
+  const tipo=/docs\.google\.com\/(document|spreadsheets|presentation|forms)/i.exec(v);
+  const padrao=tipo?{document:'Documento Google',spreadsheets:'Planilha Google',presentation:'Apresentação Google',forms:'Formulário Google'}[tipo[1].toLowerCase()]:'Arquivo no Google Drive';
+  ui.files.push({link:true,url:v,nome:(nm&&nm.value.trim())||padrao}); el.value=''; if(nm) nm.value='';
+  $('#fileslist').innerHTML=filesList(); return true;
 }
-function addLink(inputId){
-  const el=document.getElementById(inputId); const v=(el.value||'').trim();
-  if(!/^https:\/\/\S+$/i.test(v)){toast('Cole um link completo, começando com https://');return}
-  if(ui.files.length>=5){toast('Máximo de 5 anexos por publicação');return}
-  let nome=v; try{const u=new URL(v);nome=u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname.slice(0,30):'')}catch(e){}
-  ui.files.push({link:true,url:v,nome,tamanho:0}); el.value=''; $('#fileslist').innerHTML=filesList();
+// Se a pessoa colou um link e esqueceu de clicar em "Adicionar", ele entra na publicação mesmo assim.
+function collectLinks(id){
+  const el=document.getElementById(id+'-link');
+  if(el&&el.value.trim()&&!addLink(id)) throw new Error('Corrija o link do Drive ou apague-o antes de publicar.');
+  return ui.files.map(f=>({nome:f.nome.slice(0,80),url:f.url,link:true}));
 }
-async function uploadAll(){
-  const out=[], prog=$('#prog'); let i=0;
-  for(const f of ui.files){
-    i++;
-    if(f.link){out.push({nome:f.nome,url:f.url,tamanho:0,link:true});continue}
-    if(prog){prog.hidden=false;prog.textContent=`Enviando anexo ${i} de ${ui.files.length}: ${f.nome}…`}
-    const safe=f.nome.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9._-]+/g,'_').slice(-80);
-    const path=`anexos/${st.uid}/${Date.now()}-${safe}`;
-    try{
-      const r=sref(storage,path); await uploadBytes(r,f.file,{contentType:f.tipo});
-      out.push({nome:f.nome,tamanho:f.tamanho,tipo:f.tipo,path,url:await getDownloadURL(r)});
-    }catch(err){console.error(err);throw new Error(`Não foi possível enviar "${f.nome}". Se o envio de arquivos não estiver ativado, use a opção de colar um link.`)}
-  }
-  if(prog) prog.hidden=true;
-  return out;
-}
-const delFiles=list=>Promise.all((list||[]).filter(a=>a.path).map(a=>deleteObject(sref(storage,a.path)).catch(()=>{})));
 
 /* ---------- foto de perfil (fica no próprio documento do usuário, sem Storage) ---------- */
 function setFoto(file){
@@ -860,7 +840,7 @@ function setFoto(file){
 
 /* ---------- eventos ---------- */
 const busy=async(btn,label,fn)=>{if(ui.busy)return;ui.busy=true;const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent=label}
-  try{await fn()}catch(e){console.error(e);toast(e.message&&!e.code?e.message:'Não foi possível concluir. Tente novamente.')}finally{ui.busy=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=old}}};
+  try{await fn()}catch(e){console.error(e);toast(e.message&&!e.code&&!/[a-z]+\.[a-z]+ is not/.test(e.message)?e.message:'Não foi possível concluir. Tente novamente.')}finally{ui.busy=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=old}}};
 
 document.addEventListener('click',async e=>{
   const t=e.target;
@@ -891,12 +871,12 @@ document.addEventListener('click',async e=>{
   const dp=t.closest('[data-delpost]');
   if(dp){const p=findPost(dp.dataset.delpost); if(!p||!confirm('Excluir esta publicação e todas as respostas? Isso não pode ser desfeito.')) return;
     await busy(dp,'Excluindo…',async()=>{const rs=await getDocs(collection(db,C_POSTS,p.id,'respostas'));
-      for(const r of rs.docs){await delFiles(r.data().anexos);await deleteDoc(r.ref)}
-      await delFiles(p.anexos); await deleteDoc(doc(db,C_POSTS,p.id)); toast('Publicação excluída'); location.hash='forum-'+p.disc});
+      for(const r of rs.docs){await deleteDoc(r.ref)}
+      await deleteDoc(doc(db,C_POSTS,p.id)); toast('Publicação excluída'); location.hash='forum-'+p.disc});
     return}
   const dr=t.closest('[data-delresp]');
   if(dr){const pid=dr.dataset.p,rid=dr.dataset.delresp,p=findPost(pid),r=(st.replies[pid]||[]).find(x=>x.id===rid); if(!r||!confirm('Excluir esta resposta?')) return;
-    await busy(dr,'Excluindo…',async()=>{await delFiles(r.anexos);await deleteDoc(doc(db,C_POSTS,pid,'respostas',rid));
+    await busy(dr,'Excluindo…',async()=>{await deleteDoc(doc(db,C_POSTS,pid,'respostas',rid));
       const upd={respostasCount:increment(-1),ultimaAtividade:Date.now()}; if(p&&p.melhor===rid) upd.melhor=null;
       await updateDoc(doc(db,C_POSTS,pid),upd); toast('Resposta excluída')});
     return}
@@ -920,21 +900,17 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{
   const pk=e.target.closest?.('[data-pick]'); if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();document.getElementById(pk.dataset.pick).click()}
+  if(e.key==='Enter'&&/-(link|nome)$/.test(e.target.id||'')&&e.target.closest('form')){e.preventDefault();addLink(e.target.id.replace(/-(link|nome)$/,''));return}
   if(e.key==='Escape'){if(!$('#chat').hidden){openChat(false);$('#mascotBtn').focus()} if(!$('#signupBackdrop').hidden) $('#signupBackdrop').hidden=true}
 });
 document.addEventListener('change',e=>{
   const id=e.target.id;
-  if(id==='np-files'||id==='fr-files'){addFiles(e.target.files);e.target.value=''}
-  else if(id==='pf-foto'){setFoto(e.target.files[0]);e.target.value=''}
+  if(id==='pf-foto'){setFoto(e.target.files[0]);e.target.value=''}
   else if(id==='board-disc'){ui.monDisc=e.target.value;render(true)}
   else if(id==='mon-disc'){if(e.target.value){ui.monDisc=e.target.value;render(true)}}
   else if(id==='forum-disc'){const c=e.target.value;if(!c){ui.forumDisc='';if(location.hash==='#forum')render(true);else location.hash='forum'}else location.hash='forum-'+c}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;render(true)}});
-['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{
-  const dz=e.target.closest?.('.drop'); if(!dz) return; e.preventDefault();
-  dz.classList.toggle('over',ev==='dragover'); if(ev==='drop') addFiles(e.dataTransfer.files);
-}));
 
 document.addEventListener('submit',async e=>{
   const f=e.target; e.preventDefault();
@@ -963,7 +939,7 @@ document.addEventListener('submit',async e=>{
     const disc=$('#np-disc').value, titulo=$('#np-tit').value.trim(), corpo=$('#np-corpo').value.trim(), anon=$('#np-anon').checked;
     if(!disc){toast('Escolha a disciplina.');return} if(titulo.length<3||!corpo){toast('Preencha o título e o texto.');return}
     await busy($('#np-submit'),'Publicando…',async()=>{
-      const anexos=await uploadAll();
+      const anexos=collectLinks('np-files');
       const r=await addDoc(collection(db,C_POSTS),{disc,tipo:ui.newTipo,titulo:titulo.slice(0,140),corpo:corpo.slice(0,5000),anon,autorUid:st.uid,autorNome:anon?null:myName(),anexos,ts:Date.now(),votantes:[],respostasCount:0,melhor:null});
       ui.files=[]; $('#np-tit').value=''; $('#np-corpo').value=''; toast('Publicado'); location.hash='p-'+r.id;
     });
@@ -971,10 +947,10 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fresp'){
     const pid=f.dataset.p, corpo=$('#fr-corpo').value.trim(), anon=$('#fr-anon').checked; if(!corpo){toast('Escreva a resposta.');return}
     await busy($('#fr-submit'),'Publicando…',async()=>{
-      const anexos=await uploadAll();
+      const anexos=collectLinks('fr-files');
       await addDoc(collection(db,C_POSTS,pid,'respostas'),{corpo:corpo.slice(0,5000),anon,autorUid:st.uid,autorNome:anon?null:myName(),anexos,ts:Date.now(),votantes:[]});
       await updateDoc(doc(db,C_POSTS,pid),{respostasCount:increment(1),ultimaAtividade:Date.now()});
-      ui.files=[]; $('#fr-corpo').value=''; $('#fileslist').innerHTML=''; toast('Resposta publicada');
+      ui.files=[]; $('#fr-corpo').value=''; const fl=$('#fileslist'); if(fl) fl.innerHTML=''; toast('Resposta publicada');
     });
     return}
 });
