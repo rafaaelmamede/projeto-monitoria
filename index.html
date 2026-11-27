@@ -387,6 +387,11 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
 .pf-mon{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--green-dark);background:var(--green-soft);border:1px solid var(--green);border-radius:999px;padding:3px 12px 3px 4px;margin-top:8px;max-width:100%}
 .pf-mon span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oinfo .pf-mon,.mini .pf-mon{margin-top:4px;font-size:12px;align-self:flex-start;display:flex;width:fit-content}
+.social{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.mini .social{justify-content:flex-start;margin-top:6px;gap:6px}
+.lattes{display:inline-block;border-radius:50%;line-height:0;box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(23,40,31,.12);transition:transform .15s}
+.lattes:hover{transform:scale(1.08);box-shadow:0 0 0 2px var(--green)}
+.lattes img{display:block;border-radius:50%}
 .onb-overlay{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:95;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .cchip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
 .cchip a:hover{text-decoration:underline;text-underline-offset:2px}
@@ -524,11 +529,13 @@ const CURRICULO = [
   {p:6,code:'DNU0078',name:'ESTUDO EXPERIMENTAL DE ALIMENTOS (Optativa)'},{p:6,code:'DNU0065',name:'ADMINISTRAÇÃO EM UNIDADES DE ALIMENTAÇÃO E NUTRIÇÃO II (AUAN II)'},{p:6,code:'DNU0066',name:'DIETOTERAPIA I'},{p:6,code:'DNU0068',name:'NUTRIÇÃO E ATIVIDADE FÍSICA'},{p:6,code:'DNU0069',name:'NUTRIÇÃO E DIETÉTICA NO CICLO DE VIDA II'},{p:6,code:'DNU0070',name:'NUTRIÇÃO E DIETÉTICA NO CICLO DE VIDA III'},
   {p:7,code:'DNU0079',name:'GASTRONOMIA E NUTRIÇÃO (Optativa)'},{p:7,code:'DNU0080',name:'MARKETING EM ALIMENTAÇÃO E NUTRIÇÃO (Optativa)'},{p:7,code:'DNU0081',name:'NUTRIÇÃO FUNCIONAL (Optativa)'},{p:7,code:'DNU0071',name:'DIETOTERAPIA II'},{p:7,code:'DNU0074',name:'VIGILÂNCIA NUTRICIONAL E SAÚDE PÚBLICA'},
   // Estágios obrigatórios: ficam numa pasta própria (p:8) e não entram no Quadro de Monitorias
-  {p:8,code:'EST-UAN',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO EM UAN'},{p:8,code:'EST-CIE',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO CIÊNCIAS'},{p:8,code:'EST-CLI',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO NUTRIÇÃO CLÍNICA'},{p:8,code:'EST-SOC',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO SOCIAL'}
+  {p:8,code:'EST-UAN',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO EM UAN'},{p:8,code:'EST-CIE',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO CIÊNCIAS'},{p:8,code:'EST-CLI',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO NUTRIÇÃO CLÍNICA'},{p:8,code:'EST-SOC',name:'ESTÁGIO SUPERVISIONADO OBRIGATÓRIO SOCIAL'},
+  // Trabalho de Conclusão de Curso: pasta própria (p:9), também fora do Quadro de Monitorias
+  {p:9,code:'TCC-1',name:'TCC 1'},{p:9,code:'TCC-2',name:'TCC 2'},{p:9,code:'TCC-3',name:'TCC 3'}
 ];
-const MAXP=8;
-const perFolder=p=>p===8?'Estágios obrigatórios':`${p}º Período`;
-const perText=p=>p===8?'estágio obrigatório':`${p}º período`;
+const MAXP=9;
+const perFolder=p=>p===8?'Estágios obrigatórios':p===9?'TCC':`${p}º Período`;
+const perText=p=>p===8?'estágio obrigatório':p===9?'trabalho de conclusão de curso':`${p}º período`;
 const TIPOS={duvida:'Dúvida',material:'Material',dica:'Dica',experiencia:'Experiência'};
 const STATUS={online:['Online','Disponível para ajudar agora'],ausente:['Ausente','Volto mais tarde'],suspenso:['Suspenso','Participação pausada no momento']};
 const MIN=60000;
@@ -542,7 +549,7 @@ let unsubs=[], unsubReplies=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=code=>CURRICULO.find(d=>d.code===code)||{code,p:0,name:code};
-const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan|Uan)\b/gi,w=>w.toUpperCase()).replace(/ À /g,' à ');
+const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan|Uan|Tcc)\b/gi,w=>w.toUpperCase()).replace(/ À /g,' à ');
 const rel=ts=>{const m=Math.round((Date.now()-(ts||0))/MIN);if(m<1)return'agora';if(m<60)return`há ${m} min`;const h=Math.round(m/60);if(h<24)return`há ${h} h`;const d=Math.round(h/24);return d<30?`há ${d} d`:d<365?`há ${Math.round(d/30)} mês`:`há ${Math.round(d/365)} ano`};
 const size=b=>!b?'link':b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 const ext=n=>(String(n).split('.').pop()||'arq').slice(0,4);
@@ -1192,7 +1199,7 @@ const ART_DISC={
   DBF0059:['clinica','pills','clipboard'],DFE0087:['aula','bubble','bulb'],DNU0060:['uan','tray','clipboard'],DNU0061:['aula','plate','apple'],DNU0062:['vida','bottle','apple'],DNU0063:['lab','mouse','flask'],DNU0064:['cozinha','stove','tubes'],
   DNU0078:['lab','flask','apple'],DNU0065:['uan','tray','chart'],DNU0066:['clinica','bed','iv'],DNU0068:['esporte','dumbbell','apple'],DNU0069:['vida','apple','broccoli'],DNU0070:['vida','scale','herb'],
   DNU0079:['cozinha','chefhat','pot'],DNU0080:['uan','chart','bulb'],DNU0081:['horta','broccoli','herb','carrot'],DNU0071:['clinica','monitor','iv','clipboard'],DNU0074:['saude','house','cross'],
-  'EST-UAN':['uan','tray','chefhat'],'EST-CIE':['lab','microscope','flask'],'EST-CLI':['clinica','bed','iv'],'EST-SOC':['saude','house','cross']
+  'TCC-1':['aula','books','bulb'],'TCC-2':['calc','chart','books'],'TCC-3':['aula','clipboard','books'],'EST-UAN':['uan','tray','chefhat'],'EST-CIE':['lab','microscope','flask'],'EST-CLI':['clinica','bed','iv'],'EST-SOC':['saude','house','cross']
 };
 const ARTN=72;
 function drawSprite(ctx,name,x,y,k=1){const rows=SPR[name];rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=PAL[row[i]];if(c){ctx.fillStyle=c;ctx.fillRect(x+i*k,y+j*k,k,k)}}})}
@@ -1294,7 +1301,8 @@ function vPerfil(uid){
   const head=`<div class="pf-head">${avatar(uid,112)}<div class="pf-name">${esc(u.nome)}</div>
       <div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período${u.monitor?' · <span class="badge">monitor</span>':''}</div>
       ${monLine(u)}
-      ${u.bio?`<p class="pf-bio">${esc(u.bio)}</p>`:mine&&!u.monitorDe?'<p class="hint">Sem bio ainda.</p>':''}</div>`;
+      ${u.bio?`<p class="pf-bio">${esc(u.bio)}</p>`:mine&&!u.monitorDe?'<p class="hint">Sem bio ainda.</p>':''}
+      ${socialRow(u)}</div>`;
   const left=mine?`<div class="card">${head}
       <label>Status no momento</label>
       <div class="status-opts">${Object.entries(STATUS).map(([k,[l,dsc]])=>`<button type="button" data-status="${k}" class="${s===k?'active':''}" aria-pressed="${s===k}"><i class="st ${k}"></i><span>${l}<small>${dsc}</small></span></button>`).join('')}</div>
@@ -1349,6 +1357,9 @@ const DICON_SVG={
   DNU0081:['#cde8c4','#1f3a1a','<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7M9.5 14.5h3M12 12V9"/>'],
   DNU0071:['#3a1f2b','#ffe3ec','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2.3l1.4-2.4 2 4.6 1.4-2.2h2"/>'],
   DNU0074:['#a8d5ba','#1d3a2a','<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8"/>'],
+  'TCC-1':['#e7dcf5','#3a2a5a','<path d="M5.5 2.5h9l4 4v15h-13z"/><path d="M14.5 2.5v4h4"/><text x="12" y="18.6" font-size="11" text-anchor="middle" fill="#3a2a5a" stroke="none" font-family="IBM Plex Mono,monospace" font-weight="700">1</text>'],
+  'TCC-2':['#bcd3ee','#1f3350','<path d="M5.5 2.5h9l4 4v15h-13z"/><path d="M14.5 2.5v4h4"/><text x="12" y="18.6" font-size="11" text-anchor="middle" fill="#1f3350" stroke="none" font-family="IBM Plex Mono,monospace" font-weight="700">2</text>'],
+  'TCC-3':['#3a2a5a','#f1e9ff','<path d="M5.5 2.5h9l4 4v15h-13z"/><path d="M14.5 2.5v4h4"/><text x="12" y="18.6" font-size="11" text-anchor="middle" fill="#f1e9ff" stroke="none" font-family="IBM Plex Mono,monospace" font-weight="700">3</text>'],
   'EST-UAN':['#8a5a2b','#fff3e4','<path d="M3 17.5h18M5 17.5a7 7 0 0 1 14 0M12 8.5V7M10.5 7h3M4.5 20.5h15"/><path d="M8.5 14.2c.8-1.4 2-2.2 3.5-2.4"/>'],
   'EST-CIE':['#24476b','#e6f1ff','<path d="M10 3.5h4M11 3.5v6.5l-5 8.5A1.4 1.4 0 0 0 7.2 20.5h9.6a1.4 1.4 0 0 0 1.2-2L13 10V3.5"/><path d="M8.2 15h7.6M10.5 17.5h.01M13.5 16.8h.01"/>'],
   'EST-CLI':['#7d2a3a','#ffe8ee','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M12 8.5v8M8 12.5h8M9 5V3.5h6V5"/>'],
@@ -1360,6 +1371,21 @@ function dIcon(code,px=32){
   return `<span class="dicon" style="--s:${px}px;background:${v[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="${v[1]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v[2]}</svg></span>`;
 }
 
+// Currículo Lattes (opcional): aceita só endereços da plataforma Lattes do CNPq
+const LATTES_LOGO='data:image/webp;base64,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';
+function normLattes(v){v=String(v||'').trim(); if(!v) return '';
+  if(/^(lattes|buscatextual)\.cnpq\.br\//i.test(v)) v='https://'+v;
+  v=v.replace(/^http:\/\//i,'https://');
+  return /^https:\/\/(lattes|buscatextual)\.cnpq\.br\/\S+$/i.test(v)&&v.length<=120?v:null}
+const lattesBtn=(u,px=40)=>u&&u.lattes?`<a class="lattes" href="${esc(u.lattes)}" target="_blank" rel="noopener noreferrer" title="Abrir o Currículo Lattes" aria-label="Abrir o Currículo Lattes de ${esc(u.nome||'')}"><img src="${LATTES_LOGO}" alt="" style="width:${px}px;height:${px}px"></a>`:'';
+// Instagram (opcional): aceita o link do perfil ou @usuario e guarda sempre como https://www.instagram.com/usuario/
+const INSTA_LOGO='data:image/webp;base64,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';
+function normInsta(v){v=String(v||'').trim(); if(!v) return '';
+  let m=v.match(/^@?([A-Za-z0-9._]{1,30})$/)||v.match(/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:[?#].*)?$/i);
+  if(!m||/^(p|reel|reels|explore|stories|accounts)$/i.test(m[1])) return null;
+  return `https://www.instagram.com/${m[1]}/`}
+const instaBtn=(u,px=40)=>u&&u.instagram?`<a class="lattes" href="${esc(u.instagram)}" target="_blank" rel="noopener noreferrer" title="Abrir o Instagram" aria-label="Abrir o Instagram de ${esc(u.nome||'')}"><img src="${INSTA_LOGO}" alt="" style="width:${px}px;height:${px}px"></a>`:'';
+const socialRow=(u,px=40)=>{const h=lattesBtn(u,px)+instaBtn(u,px);return h?`<div class="social">${h}</div>`:''};
 // Monitoria declarada pelo próprio aluno, mostrada no perfil abaixo do status
 function monLine(u,px=22){const c=u&&u.monitorDe; if(!c||!CURRICULO.some(d=>d.code===c)) return '';
   return `<div class="pf-mon">${dIcon(c,px)}<span>${u.monitorTitulo==='Monitora'?'Monitora':'Monitor'} ${esc(cap(D(c).name))}</span></div>`}
@@ -1375,7 +1401,7 @@ function discPicker(selected,ctx){
     const n=CURRICULO.filter(d=>d.p===p&&sel.has(d.code)).length, total=CURRICULO.filter(d=>d.p===p).length;
     html+=`<details class="folder" data-p="${p}"${f||ui.openP.has(p)?' open':''}><summary>
       <span class="closed">${FOLDER}</span><span class="open">${FOLDER_OPEN}</span>
-      <span class="ft">${perFolder(p)}</span><span class="fc${n?' has':''}">${n?`${n} de ${total}`:`${total} ${p===8?'estágios':'disciplinas'}`}</span><span class="chev">▶</span></summary>
+      <span class="ft">${perFolder(p)}</span><span class="fc${n?' has':''}">${n?`${n} de ${total}`:`${total} ${p===8?'estágios':p===9?'etapas':'disciplinas'}`}</span><span class="chev">▶</span></summary>
       <div class="dgrid">${list.map(d=>`<button type="button" class="dbtn" data-dtoggle="${d.code}" data-ctx="${ctx}" aria-pressed="${sel.has(d.code)}">${dIcon(d.code,36)}<span class="dtx"><small>${d.code}</small>${esc(cap(d.name))}</span></button>`).join('')}</div></details>`;
   }
   return html+'</div>';
@@ -1385,7 +1411,7 @@ function discPicker(selected,ctx){
 const needsOnb=()=>{const u=st.users[st.uid];return !!u&&(!u.onboarded||ui.onbEdit)};
 function startOnb(){
   const u=st.users[st.uid]||{};
-  ui.onb={step:1,nome:u.nome||'',periodo:u.periodo||1,foto:u.foto||null,bio:u.bio||'',disc:(u.disciplinas||[]).slice(),monitorDe:u.monitorDe||'',monitorTitulo:u.monitorTitulo||'Monitor',tried:false,saving:false};
+  ui.onb={step:1,nome:u.nome||'',periodo:u.periodo||1,foto:u.foto||null,bio:u.bio||'',disc:(u.disciplinas||[]).slice(),monitorDe:u.monitorDe||'',monitorTitulo:u.monitorTitulo||'Monitor',lattes:u.lattes||'',instagram:u.instagram||'',tried:false,saving:false};
   ui.discFilter=''; ui.openP=new Set([u.periodo||1]);
 }
 function onbAvatar(px){const o=ui.onb, u=st.users[st.uid]||{};const ini=String(o.nome||'?').split(/[\s.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
@@ -1393,7 +1419,7 @@ function onbAvatar(px){const o=ui.onb, u=st.users[st.uid]||{};const ini=String(o
   return `<span class="av" style="--s:${px}px;background:#2F6B4F">${o.foto?`<img src="${esc(o.foto)}" alt="">`:esc(ini)}<i class="st ${s}"></i></span>`}
 function onbMini(){const o=ui.onb, u=st.users[st.uid]||{};const s=STATUS[u.status]?u.status:'online';const l=o.disc.map(D).sort((a,b)=>a.p-b.p);
   return `${onbAvatar(48)}<div style="min-width:0"><div class="nm">${esc(o.nome)}</div><div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${o.periodo}º período</div>
-  ${monLine(o,18)}${o.bio?`<div class="b">${esc(o.bio)}</div>`:''}<div class="tags">${l.slice(0,6).map(d=>`<span title="${esc(cap(d.name))}">${dIcon(d.code,26)}</span>`).join('')}${l.length>6?`<span class="tag">+${l.length-6}</span>`:''}</div></div>`}
+  ${monLine(o,18)}${o.bio?`<div class="b">${esc(o.bio)}</div>`:''}${socialRow({lattes:normLattes(o.lattes),instagram:normInsta(o.instagram),nome:o.nome},26)}<div class="tags">${l.slice(0,6).map(d=>`<span title="${esc(cap(d.name))}">${dIcon(d.code,26)}</span>`).join('')}${l.length>6?`<span class="tag">+${l.length-6}</span>`:''}</div></div>`}
 function vOnb(){
   const o=ui.onb, stp=o.step, edit=ui.onbEdit;
   const steps=['Você','Disciplinas','Bio'].map((t,i)=>`<li class="${i+1===stp?'on':i+1<stp?'done':''}">${i+1}. ${t}</li>`).join('');
@@ -1420,6 +1446,12 @@ function vOnb(){
     <label for="onb-mon">Você é monitor(a) de alguma disciplina? <span style="font-weight:400">(opcional)</span></label>
     <select id="onb-mon"><option value="">Não sou monitor(a)</option>${(()=>{let h='';for(let p=1;p<=7;p++){h+=`<optgroup label="${p}º Período">`+CURRICULO.filter(d=>d.p===p).map(d=>`<option value="${d.code}"${d.code===o.monitorDe?' selected':''}>${esc(cap(d.name))}</option>`).join('')+'</optgroup>'}return h})()}</select>
     ${o.monitorDe?`<div class="toggle" style="margin-top:8px" role="group" aria-label="Como aparece no perfil">${['Monitor','Monitora'].map(t=>`<button type="button" data-montit="${t}" class="${o.monitorTitulo===t?'active':''}">${t}</button>`).join('')}</div>`:''}
+    <label for="onb-lattes">Link do Currículo Lattes <span style="font-weight:400">(opcional)</span></label>
+    <input type="url" id="onb-lattes" placeholder="http://lattes.cnpq.br/0000000000000000" value="${esc(o.lattes)}">
+    ${o.tried&&o.lattes&&normLattes(o.lattes)===null?'<p class="err-line">Esse link não é do Lattes. Copie o endereço que aparece no seu currículo, começando com lattes.cnpq.br.</p>':'<p class="hint">No seu currículo, copie o "Endereço para acessar este CV".</p>'}
+    <label for="onb-insta">Instagram <span style="font-weight:400">(opcional)</span></label>
+    <input type="text" id="onb-insta" placeholder="@seuusuario ou instagram.com/seuusuario" autocomplete="off" value="${esc(o.instagram)}">
+    ${o.tried&&o.instagram&&normInsta(o.instagram)===null?'<p class="err-line">Não reconheci esse Instagram. Use @seuusuario ou cole o link do seu perfil.</p>':''}
     <label>Assim os colegas vão ver você</label>
     <div class="mini" id="onb-mini">${onbMini()}</div>`;
   return `<div class="onb"><div class="onb-card">
@@ -1442,7 +1474,7 @@ async function finishOnb(){
   const o=ui.onb; if(o.saving) return;
   o.saving=true; renderOnb();
   try{
-    await updateDoc(doc(db,C_USERS,st.uid),{nome:o.nome.trim().slice(0,40),periodo:o.periodo,foto:o.foto||null,bio:o.bio.trim().slice(0,160),disciplinas:o.disc.slice(0,50),monitorDe:o.monitorDe||null,monitorTitulo:o.monitorTitulo==='Monitora'?'Monitora':'Monitor',onboarded:true});
+    await updateDoc(doc(db,C_USERS,st.uid),{nome:o.nome.trim().slice(0,40),periodo:o.periodo,foto:o.foto||null,bio:o.bio.trim().slice(0,160),disciplinas:o.disc.slice(0,60),monitorDe:o.monitorDe||null,monitorTitulo:o.monitorTitulo==='Monitora'?'Monitora':'Monitor',lattes:normLattes(o.lattes)||null,instagram:normInsta(o.instagram)||null,onboarded:true});
     const wasEdit=ui.onbEdit; ui.onb=null; ui.onbEdit=false;
     toast(wasEdit?'Perfil atualizado':'Perfil pronto! Bem-vindo(a) ao fórum.');
     if(!wasEdit&&location.hash!=='#forum'){location.hash='forum'} else render(false);
@@ -1649,6 +1681,7 @@ document.addEventListener('click',async e=>{
   if(t.closest('[data-onbnext]')){const o=ui.onb;
     if(o.step===1&&!o.nome.trim()){o.tried=true;renderOnb();return}
     if(o.step===2&&!o.disc.length){o.tried=true;renderOnb();return}
+    if(o.step===3&&((o.lattes&&normLattes(o.lattes)===null)||(o.instagram&&normInsta(o.instagram)===null))){o.tried=true;renderOnb();return}
     o.tried=false; if(o.step<3){o.step++;ui.discFilter='';if(o.step===2)ui.openP=new Set([o.periodo]);renderOnb();$('#onbOverlay').scrollTo(0,0);window.scrollTo(0,0)} else finishOnb(); return}
   if(t.closest('[data-onbback]')){ui.onb.step--;ui.onb.tried=false;renderOnb();return}
   if(t.closest('[data-onbcancel]')){ui.onbEdit=false;ui.onb=null;render(false);return}
@@ -1743,6 +1776,8 @@ document.addEventListener('input',e=>{const id=e.target.id;
   if(id==='q'){ui.q=e.target.value;render(true)}
   else if(e.target.hasAttribute&&e.target.hasAttribute('data-dfilter')){ui.discFilter=e.target.value;if(ui.onb&&needsOnb())renderOnb();else render(true)}
   else if(id==='onb-nome'){ui.onb.nome=e.target.value}
+  else if(id==='onb-lattes'){ui.onb.lattes=e.target.value;$('#onb-mini').innerHTML=onbMini()}
+  else if(id==='onb-insta'){ui.onb.instagram=e.target.value;$('#onb-mini').innerHTML=onbMini()}
   else if(id==='onb-bio'){ui.onb.bio=e.target.value;$('#onb-count').textContent=`${ui.onb.bio.length}/160`;$('#onb-mini').innerHTML=onbMini()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('folder')){const p=+d.dataset.p;d.open?ui.openP.add(p):ui.openP.delete(p)}},true);
