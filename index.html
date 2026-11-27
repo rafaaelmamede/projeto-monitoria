@@ -382,6 +382,8 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
 .switch a{position:relative}
 .oncount{position:absolute;top:6px;right:8px;min-width:18px;height:18px;border-radius:9px;background:var(--st-online);color:#fff;font-size:10.5px;font-weight:700;line-height:18px;padding:0 5px}
 @media (max-width:600px){.switch{gap:6px}.switch a{padding:8px 4px;font-size:11.5px}.ogrid{grid-template-columns:minmax(0,1fr)}}
+.tag.dname{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:11px;max-width:240px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+@media (max-width:600px){.tag.dname{max-width:150px}}
 .onb-overlay{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:95;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .cchip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
 .cchip a:hover{text-decoration:underline;text-underline-offset:2px}
@@ -647,7 +649,7 @@ function postRow(p){
   const d=D(p.disc), solved=!!p.melhor, n=p.respostasCount||0;
   return `<div class="post-row">${voteBtn('p:'+p.id,p)}
     <div><a class="t" href="#p-${esc(p.id)}">${esc(p.titulo)}</a>
-      <div class="meta"><span class="tag ${p.tipo}">${TIPOS[p.tipo]||'Publicação'}</span>${ui.forumDisc?'':`<span class="tag code" title="${esc(cap(d.name))}">${esc(d.code)}</span>`}
+      <div class="meta"><span class="tag ${p.tipo}">${TIPOS[p.tipo]||'Publicação'}</span>${ui.forumDisc?'':`<span class="tag code dname" title="${esc(d.code)} — ${esc(cap(d.name))}">${esc(cap(d.name))}</span>`}
       ${(p.anexos||[]).length?`<span class="clip">${CLIP}${p.anexos.length}</span>`:''}
       ${who(p)}<span>· ${rel(p.ts)}</span></div>
     </div>
@@ -725,7 +727,7 @@ function vPost(id){
   <div class="grid">
     <div class="card thread" style="grid-column:1/-1">
       <div class="entry" style="padding-top:0">${voteBtn('p:'+p.id,p)}
-        <div><div class="meta" style="margin:0 0 6px"><span class="tag ${p.tipo}">${TIPOS[p.tipo]||''}</span><span class="tag code">${esc(d.code)}</span>${who(p,24)}<span>· ${rel(p.ts)}</span></div>
+        <div><div class="meta" style="margin:0 0 6px"><span class="tag ${p.tipo}">${TIPOS[p.tipo]||''}</span><span class="tag code dname" title="${esc(d.code)}">${esc(cap(d.name))}</span>${who(p,24)}<span>· ${rel(p.ts)}</span></div>
         <h2 class="title">${esc(p.titulo)}</h2><div class="body">${esc(p.corpo)}</div>${attachView(p.anexos)}
         ${p.legacy?'<div class="legacy-note">Comentário trazido da antiga Comunidade do Quadro de Monitorias.</div>':''}
         ${canDel?`<button class="danger-link" data-delpost="${esc(p.id)}" style="margin-top:12px">Excluir publicação${mine?'':' (admin)'}</button>`:''}</div>
@@ -1475,7 +1477,7 @@ function drawChat(typing){
 const bot=html=>{chatLog.push({who:'bot',html});drawChat()};
 function hitCard(p){
   const d=D(p.disc);
-  return `<a class="hit" href="#p-${esc(p.id)}" data-hit><strong>${esc(p.titulo)}</strong><span class="meta"><span class="tag ${p.tipo}">${TIPOS[p.tipo]}</span><span class="tag code">${esc(d.code)}</span>${p.melhor?'<span class="tag ok">resolvida</span>':`<span>${p.respostasCount||0} resp.</span>`}${(p.anexos||[]).length?`<span class="clip">${CLIP}${p.anexos.length}</span>`:''}</span></a>`;
+  return `<a class="hit" href="#p-${esc(p.id)}" data-hit><strong>${esc(p.titulo)}</strong><span class="meta"><span class="tag ${p.tipo}">${TIPOS[p.tipo]}</span><span class="tag code dname" title="${esc(d.code)}">${esc(cap(d.name))}</span>${p.melhor?'<span class="tag ok">resolvida</span>':`<span>${p.respostasCount||0} resp.</span>`}${(p.anexos||[]).length?`<span class="clip">${CLIP}${p.anexos.length}</span>`:''}</span></a>`;
 }
 function ask(q){
   q=q.trim(); if(!q) return;
@@ -1521,7 +1523,7 @@ function render(keep){
   else if(h.startsWith('u-')){isUser=true;html=vPerfil(h.slice(2))}
   else if(h==='online'){sec='online';html=vOnline()}
   else if(h.startsWith('p-')){watchReplies(h.slice(2));html=vPost(h.slice(2))}
-  else{if(h.startsWith('forum-'))ui.forumDisc=h.slice(6);html=vForum()}
+  else{if(h.startsWith('forum-'))ui.forumDisc=h.slice(6);else if(h==='forum'||h==='')ui.forumDisc='';html=vForum()}
   if(!h.startsWith('p-')) watchReplies(null);
   watchPresence(h==='online');
   if(vitNode&&vitNode.parentNode) vitNode.remove();
