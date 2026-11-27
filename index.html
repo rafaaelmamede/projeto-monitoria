@@ -384,6 +384,9 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
 @media (max-width:600px){.switch{gap:6px}.switch a{padding:8px 4px;font-size:11.5px}.ogrid{grid-template-columns:minmax(0,1fr)}}
 .tag.dname{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:11px;max-width:240px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 @media (max-width:600px){.tag.dname{max-width:150px}}
+.pf-mon{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--green-dark);background:var(--green-soft);border:1px solid var(--green);border-radius:999px;padding:3px 12px 3px 4px;margin-top:8px;max-width:100%}
+.pf-mon span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oinfo .pf-mon,.mini .pf-mon{margin-top:4px;font-size:12px;align-self:flex-start;display:flex;width:fit-content}
 .onb-overlay{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:95;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .cchip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
 .cchip a:hover{text-decoration:underline;text-underline-offset:2px}
@@ -1290,7 +1293,8 @@ function vPerfil(uid){
   const courses=Object.keys(byP).sort().map(p=>`<div class="courses-period"><h3>${perFolder(+p)}</h3><div class="ctiles">${byP[p].map(d=>`<div class="ctile"><a href="#forum-${d.code}" title="Abrir o fórum de ${esc(cap(d.name))}">${dIcon(d.code,56)}<span class="cn">${esc(cap(d.name))}</span><b>${d.code}</b></a>${mine?`<button type="button" class="crm" data-rmdisc="${d.code}" aria-label="Remover ${esc(cap(d.name))}" title="Remover">✕</button>`:''}</div>`).join('')}</div></div>`).join('');
   const head=`<div class="pf-head">${avatar(uid,112)}<div class="pf-name">${esc(u.nome)}</div>
       <div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período${u.monitor?' · <span class="badge">monitor</span>':''}</div>
-      ${u.bio?`<p class="pf-bio">${esc(u.bio)}</p>`:mine?'<p class="hint">Sem bio ainda.</p>':''}</div>`;
+      ${monLine(u)}
+      ${u.bio?`<p class="pf-bio">${esc(u.bio)}</p>`:mine&&!u.monitorDe?'<p class="hint">Sem bio ainda.</p>':''}</div>`;
   const left=mine?`<div class="card">${head}
       <label>Status no momento</label>
       <div class="status-opts">${Object.entries(STATUS).map(([k,[l,dsc]])=>`<button type="button" data-status="${k}" class="${s===k?'active':''}" aria-pressed="${s===k}"><i class="st ${k}"></i><span>${l}<small>${dsc}</small></span></button>`).join('')}</div>
@@ -1356,6 +1360,9 @@ function dIcon(code,px=32){
   return `<span class="dicon" style="--s:${px}px;background:${v[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="${v[1]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v[2]}</svg></span>`;
 }
 
+// Monitoria declarada pelo próprio aluno, mostrada no perfil abaixo do status
+function monLine(u,px=22){const c=u&&u.monitorDe; if(!c||!CURRICULO.some(d=>d.code===c)) return '';
+  return `<div class="pf-mon">${dIcon(c,px)}<span>${u.monitorTitulo==='Monitora'?'Monitora':'Monitor'} ${esc(cap(D(c).name))}</span></div>`}
 /* ---------- pastas de período (seleção de disciplinas) ---------- */
 const FOLDER='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="#F2E9CE" stroke="#B7912C" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const FOLDER_OPEN='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5V10H7.2a1.5 1.5 0 0 0-1.4 1L3 18z" fill="#F2E9CE" stroke="#B7912C" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.8 11a1.5 1.5 0 0 1 1.4-1H21.5l-2.6 8a1.5 1.5 0 0 1-1.4 1H3z" fill="#B7912C" stroke="#B7912C" stroke-width="1.6" stroke-linejoin="round"/></svg>';
@@ -1378,7 +1385,7 @@ function discPicker(selected,ctx){
 const needsOnb=()=>{const u=st.users[st.uid];return !!u&&(!u.onboarded||ui.onbEdit)};
 function startOnb(){
   const u=st.users[st.uid]||{};
-  ui.onb={step:1,nome:u.nome||'',periodo:u.periodo||1,foto:u.foto||null,bio:u.bio||'',disc:(u.disciplinas||[]).slice(),tried:false,saving:false};
+  ui.onb={step:1,nome:u.nome||'',periodo:u.periodo||1,foto:u.foto||null,bio:u.bio||'',disc:(u.disciplinas||[]).slice(),monitorDe:u.monitorDe||'',monitorTitulo:u.monitorTitulo||'Monitor',tried:false,saving:false};
   ui.discFilter=''; ui.openP=new Set([u.periodo||1]);
 }
 function onbAvatar(px){const o=ui.onb, u=st.users[st.uid]||{};const ini=String(o.nome||'?').split(/[\s.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
@@ -1386,7 +1393,7 @@ function onbAvatar(px){const o=ui.onb, u=st.users[st.uid]||{};const ini=String(o
   return `<span class="av" style="--s:${px}px;background:#2F6B4F">${o.foto?`<img src="${esc(o.foto)}" alt="">`:esc(ini)}<i class="st ${s}"></i></span>`}
 function onbMini(){const o=ui.onb, u=st.users[st.uid]||{};const s=STATUS[u.status]?u.status:'online';const l=o.disc.map(D).sort((a,b)=>a.p-b.p);
   return `${onbAvatar(48)}<div style="min-width:0"><div class="nm">${esc(o.nome)}</div><div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${o.periodo}º período</div>
-  ${o.bio?`<div class="b">${esc(o.bio)}</div>`:''}<div class="tags">${l.slice(0,6).map(d=>`<span title="${esc(cap(d.name))}">${dIcon(d.code,26)}</span>`).join('')}${l.length>6?`<span class="tag">+${l.length-6}</span>`:''}</div></div>`}
+  ${monLine(o,18)}${o.bio?`<div class="b">${esc(o.bio)}</div>`:''}<div class="tags">${l.slice(0,6).map(d=>`<span title="${esc(cap(d.name))}">${dIcon(d.code,26)}</span>`).join('')}${l.length>6?`<span class="tag">+${l.length-6}</span>`:''}</div></div>`}
 function vOnb(){
   const o=ui.onb, stp=o.step, edit=ui.onbEdit;
   const steps=['Você','Disciplinas','Bio'].map((t,i)=>`<li class="${i+1===stp?'on':i+1<stp?'done':''}">${i+1}. ${t}</li>`).join('');
@@ -1410,6 +1417,9 @@ function vOnb(){
     <label for="onb-bio">Sua bio <span style="font-weight:400">(opcional)</span></label>
     <textarea id="onb-bio" maxlength="160" style="min-height:90px" placeholder="Ex.: 4º período, apaixonada por nutrição clínica. Posso ajudar em Bioquímica!">${esc(o.bio)}</textarea>
     <div class="bio-count" id="onb-count">${o.bio.length}/160</div>
+    <label for="onb-mon">Você é monitor(a) de alguma disciplina? <span style="font-weight:400">(opcional)</span></label>
+    <select id="onb-mon"><option value="">Não sou monitor(a)</option>${(()=>{let h='';for(let p=1;p<=7;p++){h+=`<optgroup label="${p}º Período">`+CURRICULO.filter(d=>d.p===p).map(d=>`<option value="${d.code}"${d.code===o.monitorDe?' selected':''}>${esc(cap(d.name))}</option>`).join('')+'</optgroup>'}return h})()}</select>
+    ${o.monitorDe?`<div class="toggle" style="margin-top:8px" role="group" aria-label="Como aparece no perfil">${['Monitor','Monitora'].map(t=>`<button type="button" data-montit="${t}" class="${o.monitorTitulo===t?'active':''}">${t}</button>`).join('')}</div>`:''}
     <label>Assim os colegas vão ver você</label>
     <div class="mini" id="onb-mini">${onbMini()}</div>`;
   return `<div class="onb"><div class="onb-card">
@@ -1432,7 +1442,7 @@ async function finishOnb(){
   const o=ui.onb; if(o.saving) return;
   o.saving=true; renderOnb();
   try{
-    await updateDoc(doc(db,C_USERS,st.uid),{nome:o.nome.trim().slice(0,40),periodo:o.periodo,foto:o.foto||null,bio:o.bio.trim().slice(0,160),disciplinas:o.disc.slice(0,50),onboarded:true});
+    await updateDoc(doc(db,C_USERS,st.uid),{nome:o.nome.trim().slice(0,40),periodo:o.periodo,foto:o.foto||null,bio:o.bio.trim().slice(0,160),disciplinas:o.disc.slice(0,50),monitorDe:o.monitorDe||null,monitorTitulo:o.monitorTitulo==='Monitora'?'Monitora':'Monitor',onboarded:true});
     const wasEdit=ui.onbEdit; ui.onb=null; ui.onbEdit=false;
     toast(wasEdit?'Perfil atualizado':'Perfil pronto! Bem-vindo(a) ao fórum.');
     if(!wasEdit&&location.hash!=='#forum'){location.hash='forum'} else render(false);
@@ -1570,7 +1580,7 @@ function vOnline(){
       ${avatar(id,52)}
       <span class="oinfo"><span class="onm">${esc(u.nome)}${me?' <span class="tag">você</span>':''}${u.monitor?' <span class="badge">monitor</span>':''}</span>
         <span class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período · ${me||ago<1?'ativo agora':`ativo há ${ago} min`}</span>
-        ${u.bio?`<span class="obio">${esc(u.bio)}</span>`:''}
+        ${monLine(u,18)}${u.bio?`<span class="obio">${esc(u.bio)}</span>`:''}
         ${disc.length?`<span class="oicons">${disc.slice(0,8).map(x=>`<span title="${esc(cap(D(x).name))}" class="${!me&&myDisc.has(x)?'shared':''}">${dIcon(x,24)}</span>`).join('')}${disc.length>8?`<span class="tag">+${disc.length-8}</span>`:''}</span>`:''}
         ${!me&&c.length?`<span class="ocomum">${c.length} ${c.length===1?'disciplina':'disciplinas'} em comum com você</span>`:''}
       </span></a>`}).join('');
@@ -1643,6 +1653,7 @@ document.addEventListener('click',async e=>{
   if(t.closest('[data-onbback]')){ui.onb.step--;ui.onb.tried=false;renderOnb();return}
   if(t.closest('[data-onbcancel]')){ui.onbEdit=false;ui.onb=null;render(false);return}
   if(t.closest('[data-onbrmfoto]')){ui.onb.foto=null;renderOnb();return}
+  const mt=t.closest('[data-montit]'); if(mt){ui.onb.monitorTitulo=mt.dataset.montit;renderOnb();return}
   if(t.id==='onbLogout'){signOut(auth);return}
   if(t.closest('[data-onbedit]')){ui.onbEdit=true;ui.onb=null;render(false);window.scrollTo(0,0);return}
   const dt=t.closest('[data-dtoggle]');
@@ -1723,6 +1734,7 @@ document.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='onb-foto'){resizePhoto(e.target.files[0],url=>{ui.onb.foto=url;renderOnb()});e.target.value=''}
   else if(id==='onb-per'){ui.onb.periodo=+e.target.value;ui.openP=new Set([ui.onb.periodo])}
+  else if(id==='onb-mon'){ui.onb.monitorDe=e.target.value;renderOnb()}
   else if(id==='board-disc'){ui.monDisc=e.target.value;render(true)}
   else if(id==='mon-disc'){if(e.target.value){ui.monDisc=e.target.value;render(true)}}
   else if(id==='forum-disc'){const c=e.target.value;if(!c){ui.forumDisc='';if(location.hash==='#forum')render(true);else location.hash='forum'}else location.hash='forum-'+c}
