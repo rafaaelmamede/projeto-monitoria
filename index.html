@@ -668,6 +668,26 @@ a,.linkbtn{color:var(--navy)}
 /* onça-pintada em pixels no canto do painel da floresta (cerca de 4 cm de altura), encostada na borda de baixo */
 header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:auto;image-rendering:pixelated;filter:drop-shadow(-4px 0 8px rgba(12,40,34,.35));pointer-events:none}
 @media (max-width:899px){header.top .hero-onca{display:none}}
+
+/* ===== celular: menu vira barra fixa embaixo da tela; Faminto menor e acima da barra ===== */
+@media (max-width:899px){
+  nav.switch{position:fixed;left:0;right:0;bottom:0;z-index:38;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0;
+    background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(22,48,42,.10);
+    padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  nav.switch a{min-width:0!important;width:auto;flex:none;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:12px;
+    padding:6px 0 5px!important;gap:3px;font-size:10.5px!important;font-weight:700!important;letter-spacing:-.01em;line-height:1.1;color:var(--ink-soft)!important;white-space:nowrap;text-align:center}
+  nav.switch a svg{width:22px!important;height:22px!important;padding:0!important;background:none!important;box-shadow:none!important}
+  nav.switch a .av{--s:22px;width:22px!important;height:22px!important;font-size:9px;box-shadow:none!important}
+  nav.switch a.on{background:var(--slate-soft)!important;color:var(--navy)!important}
+  nav.switch a.on svg *{stroke:var(--navy)}
+  nav.switch a.on svg .fill{fill:var(--st-online)}
+  .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .mascot{bottom:calc(76px + env(safe-area-inset-bottom,0px));right:max(10px,env(safe-area-inset-right,0px))}
+  .mascot-btn{width:52px;height:56px}
+  .hint-bubble{margin-bottom:34px;max-width:170px}
+  .chat{bottom:calc(140px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 210px))}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
