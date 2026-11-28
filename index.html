@@ -427,6 +427,27 @@ button.primary.sm{margin-top:0;width:auto;padding:7px 11px;font-size:12.5px}
 .estoque{margin-top:6px}
 .badge.ca{background:var(--green-dark)}
 @media (max-width:600px){.ca-sums{grid-template-columns:minmax(0,1fr);gap:12px}.switch a{min-width:0;font-size:10.5px}}
+.drawer-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;writing-mode:vertical-rl;rotate:180deg;background:var(--green-dark);color:#fff;border:none;border-radius:0 8px 8px 0;padding:14px 8px;font-weight:600;font-size:12.5px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);padding-left:max(8px,env(safe-area-inset-left,0px))}
+.drawer-tab[aria-expanded="true"]{display:none}
+.drawer-back{position:fixed;inset:0;background:rgba(23,40,31,.35);z-index:44}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,92vw);background:var(--surface);border-right:2px solid var(--ink);box-shadow:6px 0 0 var(--green-dark);z-index:45;display:flex;flex-direction:column;gap:10px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px))}
+.dr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dr-head h2{font-family:'Lora',serif;font-size:18px;color:var(--green-dark);margin:2px 0 0;display:flex;gap:8px;align-items:center}
+.dr-head .modal-close{position:static}
+.drawer input[type=search]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font-size:13.5px}
+.dr-f{gap:4px}.dr-f button{padding:5px 8px}
+.dr-ord .linkbtn{margin:0;font-size:12px;text-decoration:none}.dr-ord .linkbtn.on{text-decoration:underline;font-weight:600}
+.dr-list{flex:1;overflow-y:auto;margin:0 -6px;padding:0 6px;border-top:2px solid var(--green-dark)}
+.dr-user{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);border-radius:6px}
+.dr-user:hover{background:var(--bg)}
+.dr-user.cur{background:var(--green-soft)}
+.dr-user .av{--s:38px}
+.dr-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dr-nm{font-weight:600;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.dr-on{color:var(--st-online)}
+.dr-mon{color:var(--green-dark);font-weight:500}
+.dr-pend{color:var(--danger)}
+@media (min-width:1500px){.drawer-back{display:none}}
 .onb-overlay{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:95;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .cchip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
 .cchip a:hover{text-decoration:underline;text-underline-offset:2px}
@@ -513,6 +534,9 @@ button.primary.sm{margin-top:0;width:auto;padding:7px 11px;font-size:12.5px}
 <div class="toast" id="toast" hidden></div>
 
 <div id="appExtras" hidden>
+  <button type="button" class="drawer-tab" id="drawerTab" hidden aria-controls="drawer" aria-expanded="false">Usuários</button>
+  <div class="drawer-back" id="drawerBack" hidden></div>
+  <aside class="drawer" id="drawer" hidden aria-label="Todos os usuários"></aside>
   <section class="chat" id="chat" hidden aria-label="Pergunte ao Faminto">
     <div class="vbar"><span class="sq"></span><h2>Pergunte ao Faminto</h2><span class="rules"></span>
       <button type="button" id="chatClose" aria-label="Fechar"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#17281F" stroke-width="2"/></svg></button></div>
@@ -588,7 +612,7 @@ let unsubs=[], unsubReplies=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=code=>CURRICULO.find(d=>d.code===code)||{code,p:0,name:code};
-const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan|Uan|Tcc)\b/gi,w=>w.toUpperCase()).replace(/ À /g,' à ');
+const cap=s=>s.toLowerCase().replace(/(^|[\s(\-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|Da|De|Do|Das|Dos|Em|Ao|À|No|Na)\b/g,w=>w.toLowerCase()).replace(/\b(Nut|Auan|Uan|Tcc|Ii|Iii)\b/gi,w=>w.toUpperCase()).replace(/ À /g,' à ');
 const rel=ts=>{const m=Math.round((Date.now()-(ts||0))/MIN);if(m<1)return'agora';if(m<60)return`há ${m} min`;const h=Math.round(m/60);if(h<24)return`há ${h} h`;const d=Math.round(h/24);return d<30?`há ${d} d`:d<365?`há ${Math.round(d/30)} mês`:`há ${Math.round(d/365)} ano`};
 const size=b=>!b?'link':b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 const ext=n=>(String(n).split('.').pop()||'arq').slice(0,4);
@@ -1580,6 +1604,40 @@ function openChat(open){
   }
 }
 
+
+/* ---------- aba lateral do admin: todos os usuários ---------- */
+function drawerUsers(){
+  const q=norm(ui.drQ||''), f=ui.drF||'todos', lim=Date.now()-ONLINE_MS;
+  let l=Object.values(st.users);
+  if(f==='online') l=l.filter(u=>u.id===st.uid||(st.pres[u.id]||0)>lim);
+  else if(f==='monitores') l=l.filter(u=>u.monitor||u.monitorDe);
+  else if(f==='ca') l=l.filter(u=>u.ca);
+  else if(f==='pendente') l=l.filter(u=>!u.onboarded);
+  if(q) l=l.filter(u=>norm([u.nome,u.bio,...(u.disciplinas||[]).map(c=>D(c).name+' '+c)].join(' ')).includes(q));
+  return l.sort((a,b)=>ui.drOrd==='periodo'?((a.periodo||0)-(b.periodo||0)||String(a.nome).localeCompare(b.nome)):String(a.nome).localeCompare(b.nome,'pt'));
+}
+function renderDrawer(){
+  const tab=$('#drawerTab'); if(!tab) return;
+  tab.hidden=!st.isAdmin; if(!st.isAdmin){$('#drawer').hidden=true;$('#drawerBack').hidden=true;return}
+  const total=Object.keys(st.users).length; tab.textContent=`Usuários (${total})`;
+  tab.setAttribute('aria-expanded',!!ui.drawer); $('#drawer').hidden=!ui.drawer; $('#drawerBack').hidden=!ui.drawer;
+  if(!ui.drawer) return;
+  const a=document.activeElement, keep=a&&a.id==='drQ'?a.selectionStart:null;
+  const lim=Date.now()-ONLINE_MS, l=drawerUsers(), cur=(location.hash||'').slice(3);
+  $('#drawer').innerHTML=`<div class="dr-head"><div><p class="eyebrow" style="margin:0">Somente admin</p><h2>Todos os usuários <span class="n">${total}</span></h2></div>
+      <button type="button" class="modal-close" data-drclose aria-label="Fechar">✕</button></div>
+    <input type="search" id="drQ" placeholder="Buscar por nome, bio ou disciplina" value="${esc(ui.drQ||'')}">
+    <div class="toggle dr-f">${[['todos','Todos'],['online','Online agora'],['monitores','Monitores'],['ca','CA'],['pendente','Cadastro pendente']].map(([k,t])=>`<button data-drf="${k}" class="${(ui.drF||'todos')===k?'active':''}">${t}</button>`).join('')}</div>
+    <div class="dr-ord small muted">Ordenar: <button class="linkbtn${ui.drOrd!=='periodo'?' on':''}" data-drord="nome">nome</button> · <button class="linkbtn${ui.drOrd==='periodo'?' on':''}" data-drord="periodo">período</button> · ${l.length} na lista</div>
+    <div class="dr-list">${l.map(u=>{const s=STATUS[u.status]?u.status:'online', on=u.id===st.uid||(st.pres[u.id]||0)>lim, nd=(u.disciplinas||[]).length;
+      return `<a class="dr-user${cur===u.id?' cur':''}" href="#${u.id===st.uid?'perfil':'u-'+u.id}">${avatar(u.id,38)}
+        <span class="dr-info"><span class="dr-nm">${esc(u.nome)}${u.id===st.uid?' <span class="tag">você</span>':''}${u.monitor?' <span class="badge">monitor</span>':''}${u.ca?' <span class="badge ca">CA</span>':''}</span>
+        <span class="small muted">${STATUS[s][0]} · ${u.periodo||'?'}º período · ${nd} disciplina${nd===1?'':'s'}${on?' · <b class="dr-on">online agora</b>':''}</span>
+        ${u.monitorDe&&CURRICULO.some(d=>d.code===u.monitorDe)?`<span class="small dr-mon">${u.monitorTitulo==='Monitora'?'Monitora':'Monitor'} ${esc(cap(D(u.monitorDe).name))}</span>`:''}
+        ${u.onboarded?'':'<span class="small dr-pend">cadastro não concluído</span>'}</span></a>`}).join('')||'<div class="empty">Ninguém encontrado.</div>'}</div>`;
+  if(keep!=null){const i=$('#drQ');i.focus();i.setSelectionRange(keep,keep)}
+}
+
 /* ---------- render ---------- */
 function captureForm(){
   const vals={};document.querySelectorAll('#view input[id],#view textarea[id],#view select[id]').forEach(el=>{if(el.type==='file')return;vals[el.id]=el.type==='checkbox'?el.checked:el.value});
@@ -1608,11 +1666,12 @@ function render(keep){
   else if(h.startsWith('p-')){watchReplies(h.slice(2));html=vPost(h.slice(2))}
   else{if(h.startsWith('forum-'))ui.forumDisc=h.slice(6);else if(h==='forum'||h==='')ui.forumDisc='';html=vForum()}
   if(!h.startsWith('p-')) watchReplies(null);
-  watchPresence(h==='online'); if(h!=='emprestimos') watchCA(false);
+  watchPresence(h==='online'||(st.isAdmin&&!!ui.drawer)); if(h!=='emprestimos') watchCA(false);
   if(vitNode&&vitNode.parentNode) vitNode.remove();
   $('#view').innerHTML=html; mountVitrine();
   if(saved) restoreForm(saved);
   $('#meTile').innerHTML=`${avatar(st.uid,26)}Meu perfil`;
+  renderDrawer();
   if(ui.draft&&$('#fpost')){ui.draft=null;$('#fpost').scrollIntoView({behavior:'smooth',block:'start'});$('#np-corpo').focus({preventScroll:true})}
   document.querySelectorAll('.switch a').forEach(a=>{const on=a.dataset.sec===sec&&!isUser;a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')});
   $('#pageTitle').textContent=sec==='monitorias'?'Quadro de Monitorias':sec==='perfil'?'Meu perfil':sec==='online'?'Quem está online':sec==='emprestimos'?'Empréstimos do CA':isUser?'Perfil de estudante':'Fórum da Nutrição';
@@ -1859,6 +1918,11 @@ document.addEventListener('click',async e=>{
     try{await updateDoc(doc(db,C_USERS,st.uid),{disciplinas:cur});toast('Disciplina removida')}catch(err){toast('Não foi possível remover.')}
     return}
   if(t.closest('[data-discedit]')){ui.discEdit=!ui.discEdit;ui.discFilter='';ui.openP=new Set([st.users[st.uid].periodo||1]);render(true);return}
+  if(t.closest('#drawerTab')){ui.drawer=!ui.drawer;render(true);if(ui.drawer)setTimeout(()=>$('#drQ')&&$('#drQ').focus(),30);return}
+  if(t.closest('[data-drclose]')||t.id==='drawerBack'){ui.drawer=false;render(true);$('#drawerTab').focus();return}
+  const drf=t.closest('[data-drf]'); if(drf){ui.drF=drf.dataset.drf;renderDrawer();return}
+  const dro=t.closest('[data-drord]'); if(dro){ui.drOrd=dro.dataset.drord;renderDrawer();return}
+  if(t.closest('.dr-user')&&window.innerWidth<1500){ui.drawer=false}
   if(t.closest('#mascotBtn')){openChat($('#chat').hidden);return}
   if(t.closest('#chatClose')){openChat(false);$('#mascotBtn').focus();return}
   if(t.closest('#hintClose')){$('#hint').hidden=true;try{localStorage.setItem('faminto-hint','1')}catch(e){};return}
@@ -1924,6 +1988,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{
   const pk=e.target.closest?.('[data-pick]'); if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();document.getElementById(pk.dataset.pick).click()}
   if(e.key==='Enter'&&/-(link|nome)$/.test(e.target.id||'')&&e.target.closest('form')){e.preventDefault();addLink(e.target.id.replace(/-(link|nome)$/,''));return}
+  if(e.key==='Escape'&&ui.drawer){ui.drawer=false;render(true);$('#drawerTab').focus();return}
   if(e.key==='Escape'){if(!$('#chat').hidden){openChat(false);$('#mascotBtn').focus()} if(!$('#signupBackdrop').hidden) $('#signupBackdrop').hidden=true}
 });
 document.addEventListener('change',e=>{
@@ -1937,6 +2002,7 @@ document.addEventListener('change',e=>{
   else if(id==='forum-disc'){const c=e.target.value;if(!c){ui.forumDisc='';if(location.hash==='#forum')render(true);else location.hash='forum'}else location.hash='forum-'+c}
 });
 document.addEventListener('input',e=>{const id=e.target.id;
+  if(id==='drQ'){ui.drQ=e.target.value;renderDrawer();return}
   if(id==='q'){ui.q=e.target.value;render(true)}
   else if(e.target.hasAttribute&&e.target.hasAttribute('data-dfilter')){ui.discFilter=e.target.value;if(ui.onb&&needsOnb())renderOnb();else render(true)}
   else if(id==='onb-nome'){ui.onb.nome=e.target.value}
@@ -2028,7 +2094,7 @@ onAuthStateChanged(auth,async user=>{
     render(false);
     try{if(!localStorage.getItem('faminto-hint'))$('#hint').hidden=false}catch(e){$('#hint').hidden=false}
   } else {
-    stopBeat(); watchPresence(false); watchCA(false); ui.resF=null; stopListeners(); st.uid=null; st.isAdmin=false; chatLog.length=0; openChat(false);
+    stopBeat(); watchPresence(false); watchCA(false); ui.resF=null; ui.drawer=false; $('#drawerTab').hidden=true; $('#drawer').hidden=true; $('#drawerBack').hidden=true; stopListeners(); st.uid=null; st.isAdmin=false; chatLog.length=0; openChat(false);
     $('#authOverlay').hidden=false; $('#appWrap').hidden=true; $('#appExtras').hidden=true; $('#onbOverlay').hidden=true;
     Object.assign(ui,{onb:null,onbEdit:false,discEdit:false});
     $('#view').innerHTML='<div class="loading">Carregando…</div>';
