@@ -392,6 +392,41 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
 .lattes{display:inline-block;border-radius:50%;line-height:0;box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(23,40,31,.12);transition:transform .15s}
 .lattes:hover{transform:scale(1.08);box-shadow:0 0 0 2px var(--green)}
 .lattes img{display:block;border-radius:50%}
+.ca-sums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ca-sum{display:flex;align-items:center;gap:16px}
+.ca-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+.ca-ic svg{width:30px;height:30px}
+.ca-ic.jaleco{background:var(--green)} .ca-ic.calculadora{background:var(--gold)}
+.ca-big{font-family:'Lora',serif;font-size:30px;font-weight:700;color:var(--green-dark);line-height:1}
+.ca-big small{font-size:15px;color:var(--ink-soft);font-weight:500}
+.ca-ic-sm{display:inline-grid;place-items:center;width:20px;height:20px;vertical-align:middle;color:var(--green)}
+.ca-ic-sm.calculadora{color:var(--gold)}
+.ca-ic-sm svg{width:18px;height:18px}
+.types .ca-ic-sm{margin-right:6px;color:inherit}
+#fres input[type=date],#fres input[type=time]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:13.5px;background:var(--field);color:var(--ink);font-family:inherit}
+@media (max-width:600px){#fres input[type=date],#fres input[type=time]{font-size:16px}}
+.res-avail{font-size:12.5px;margin:12px 0 0;padding:8px 10px;border-radius:6px}
+.res-avail.ok{background:var(--green-soft);color:var(--green-dark)}
+.res-avail.no{background:var(--danger-soft);color:var(--danger)}
+button.primary:disabled{background:var(--disabled);cursor:not-allowed}
+.ocup{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ocup li{display:flex;justify-content:space-between;font-size:12.5px;border-bottom:1px dashed var(--line);padding:4px 0}
+.reslist{display:flex;flex-direction:column;border-top:2px solid var(--green-dark)}
+.resrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.resrow .rinfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:140px}
+.resrow.atrasado{background:var(--danger-soft)}
+.rst{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.rst.reservada{border-color:var(--gold);color:var(--gold-ink,#6E5413);background:var(--gold-soft)}
+.rst.agora{border-color:var(--green);color:#fff;background:var(--green)}
+.rst.retirada{border-color:var(--green-dark);color:var(--green-dark);background:var(--green-soft)}
+.rst.atrasado{border-color:var(--danger);color:#fff;background:var(--danger)}
+.rst.expirada,.rst.cancelada{color:var(--ink-soft)}
+.rst.devolvida{color:var(--green)}
+.ractions{display:flex;gap:6px;flex-wrap:wrap}
+button.primary.sm{margin-top:0;width:auto;padding:7px 11px;font-size:12.5px}
+.estoque{margin-top:6px}
+.badge.ca{background:var(--green-dark)}
+@media (max-width:600px){.ca-sums{grid-template-columns:minmax(0,1fr);gap:12px}.switch a{min-width:0;font-size:10.5px}}
 .onb-overlay{position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:95;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .cchip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
 .cchip a:hover{text-decoration:underline;text-underline-offset:2px}
@@ -456,6 +491,10 @@ footer.note{margin-top:22px;font-size:11.5px;color:var(--ink-soft);text-align:ce
       <a href="#forum" data-sec="forum">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z" stroke="#2F6B4F" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 9H19a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v2.5L15 17h-4.5a1 1 0 0 1-1-1v-.5" stroke="#B7912C" stroke-width="1.8" stroke-linejoin="round"/></svg>
         Fórum
+      </a>
+      <a href="#emprestimos" data-sec="emprestimos">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3.5 12 6l3-2.5 4.5 2 1 13.5h-3.2V21H6.7v-1H3.5l1-13.5z" stroke="#2F6B4F" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6v15M9 3.5 8 9l4 2M15 3.5 16 9l-4 2" stroke="#B7912C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Empréstimos
       </a>
       <a href="#online" data-sec="online" id="onlineTile">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="#2F6B4F" stroke-width="1.8"/><path d="M3.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="7" r="2.6" class="fill" fill="#2E9E63"/></svg>
@@ -541,7 +580,7 @@ const STATUS={online:['Online','Disponível para ajudar agora'],ausente:['Ausent
 const MIN=60000;
 
 /* ---------- estado ---------- */
-const st={pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},openPid:null,denied:false};
+const st={estoque:{jaleco:0,calculadora:0},resAtivas:[],resMinhas:[],resReady:false,estReady:false,pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},openPid:null,denied:false};
 const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set()};
 let unsubs=[], unsubReplies=null;
 
@@ -1299,7 +1338,7 @@ function vPerfil(uid){
   const byP={}; disc.map(D).forEach(d=>(byP[d.p]||=[]).push(d));
   const courses=Object.keys(byP).sort().map(p=>`<div class="courses-period"><h3>${perFolder(+p)}</h3><div class="ctiles">${byP[p].map(d=>`<div class="ctile"><a href="#forum-${d.code}" title="Abrir o fórum de ${esc(cap(d.name))}">${dIcon(d.code,56)}<span class="cn">${esc(cap(d.name))}</span><b>${d.code}</b></a>${mine?`<button type="button" class="crm" data-rmdisc="${d.code}" aria-label="Remover ${esc(cap(d.name))}" title="Remover">✕</button>`:''}</div>`).join('')}</div></div>`).join('');
   const head=`<div class="pf-head">${avatar(uid,112)}<div class="pf-name">${esc(u.nome)}</div>
-      <div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período${u.monitor?' · <span class="badge">monitor</span>':''}</div>
+      <div class="status-line"><i class="st ${s}"></i>${STATUS[s][0]} · ${u.periodo||'?'}º período${u.monitor?' · <span class="badge">monitor</span>':''}${u.ca?' · <span class="badge ca">CA</span>':''}</div>
       ${monLine(u)}
       ${u.bio?`<p class="pf-bio">${esc(u.bio)}</p>`:mine&&!u.monitorDe?'<p class="hint">Sem bio ainda.</p>':''}
       ${socialRow(u)}</div>`;
@@ -1310,7 +1349,8 @@ function vPerfil(uid){
       <button class="ghost" type="button" id="logoutBtn" style="width:100%;margin-top:8px">Sair da conta</button>
     </div>`
   :`<div class="card">${head}
-      ${st.isAdmin?`<div style="text-align:center"><button type="button" class="ghost" data-setmonitor="${esc(uid)}" style="margin-top:10px">${u.monitor?'Remover selo de monitor':'Marcar como monitor(a)'} (admin)</button></div>`:''}</div>`;
+      ${st.isAdmin?`<div style="text-align:center"><button type="button" class="ghost" data-setmonitor="${esc(uid)}" style="margin-top:10px">${u.monitor?'Remover selo de monitor':'Marcar como monitor(a)'} (admin)</button>
+        <button type="button" class="ghost" data-setca="${esc(uid)}" style="margin-top:8px">${u.ca?'Remover do CA':'Marcar como membro do CA'} (admin)</button></div>`:''}</div>`;
   return `<div class="grid">${left}
     <div class="stack-col">
     <div class="card">
@@ -1547,7 +1587,7 @@ function captureForm(){
   return {vals,focus};
 }
 function restoreForm(c){
-  Object.entries(c.vals).forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if(el.type==='checkbox')el.checked=v;else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===v))el.value=v});
+  Object.entries(c.vals).forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if(id.startsWith('est-')&&!(c.focus&&c.focus.id===id))return;if(el.type==='checkbox')el.checked=v;else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===v))el.value=v});
   if(c.focus){const el=document.getElementById(c.focus.id);if(el){el.focus({preventScroll:true});try{if(c.focus.s!=null)el.setSelectionRange(c.focus.s,c.focus.e)}catch(e){}}}
 }
 function routeOf(){return (location.hash||'#forum').slice(1)}
@@ -1564,25 +1604,141 @@ function render(keep){
   else if(h==='perfil'){sec='perfil';html=vPerfil(st.uid)}
   else if(h.startsWith('u-')){isUser=true;html=vPerfil(h.slice(2))}
   else if(h==='online'){sec='online';html=vOnline()}
+  else if(h==='emprestimos'){sec='emprestimos';watchCA(true);html=vEmprestimos()}
   else if(h.startsWith('p-')){watchReplies(h.slice(2));html=vPost(h.slice(2))}
   else{if(h.startsWith('forum-'))ui.forumDisc=h.slice(6);else if(h==='forum'||h==='')ui.forumDisc='';html=vForum()}
   if(!h.startsWith('p-')) watchReplies(null);
-  watchPresence(h==='online');
+  watchPresence(h==='online'); if(h!=='emprestimos') watchCA(false);
   if(vitNode&&vitNode.parentNode) vitNode.remove();
   $('#view').innerHTML=html; mountVitrine();
   if(saved) restoreForm(saved);
   $('#meTile').innerHTML=`${avatar(st.uid,26)}Meu perfil`;
   if(ui.draft&&$('#fpost')){ui.draft=null;$('#fpost').scrollIntoView({behavior:'smooth',block:'start'});$('#np-corpo').focus({preventScroll:true})}
   document.querySelectorAll('.switch a').forEach(a=>{const on=a.dataset.sec===sec&&!isUser;a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')});
-  $('#pageTitle').textContent=sec==='monitorias'?'Quadro de Monitorias':sec==='perfil'?'Meu perfil':sec==='online'?'Quem está online':isUser?'Perfil de estudante':'Fórum da Nutrição';
+  $('#pageTitle').textContent=sec==='monitorias'?'Quadro de Monitorias':sec==='perfil'?'Meu perfil':sec==='online'?'Quem está online':sec==='emprestimos'?'Empréstimos do CA':isUser?'Perfil de estudante':'Fórum da Nutrição';
   $('#pageSub').textContent=sec==='monitorias'?'Manifeste interesse em uma monitoria e veja, com transparência, o IRA e a média de quem mais está concorrendo à mesma vaga.'
     :sec==='perfil'?'Sua foto, período e status aparecem ao lado das suas publicações e respostas.'
     :sec==='online'?'Estudantes com o fórum aberto nos últimos 5 minutos. Toque em alguém para ver o perfil.'
+    :sec==='emprestimos'?'Veja se há jalecos e calculadoras livres e reserve para o horário que você precisa. A retirada e a devolução são registradas no CA.'
     :isUser?'Veja o período, o status e o que esta pessoa já publicou no fórum.'
     :'Escolha a disciplina, tire dúvidas, compartilhe materiais e conte sua experiência com quem está cursando.';
 }
 let rq=0; function rerender(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>render(true))}
 window.addEventListener('hashchange',()=>{ui.files=[];ui.q='';render(false);window.scrollTo(0,0)});
+
+/* ---------- EMPRÉSTIMOS DO CA (jalecos e calculadoras) ---------- */
+const CA_ITENS={jaleco:{nome:'Jaleco',plural:'Jalecos',
+    svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5 12 6l3-2.5 4.5 2 1 13.5h-3.2V21H6.7v-1H3.5l1-13.5z"/><path d="M12 6v15M9 3.5 8 9l4 2M15 3.5 16 9l-4 2M8.5 15h2"/></svg>'},
+  calculadora:{nome:'Calculadora',plural:'Calculadoras',
+    svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.2"/><rect x="8" y="5.5" width="8" height="4" rx=".8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01M8.5 19h.01M12 19h3.5"/></svg>'}};
+const C_RES='ca_reservas', C_EST='ca_estoque';
+const isCA=()=>st.isAdmin||!!st.users[st.uid]?.ca;
+let unsubRes=[], resTick=null;
+function watchCA(on){
+  if(on&&!unsubRes.length){
+    unsubRes.push(onSnapshot(doc(db,C_EST,'itens'),d=>{const v=d.exists()?d.data():{};st.estoque={jaleco:v.jaleco||0,calculadora:v.calculadora||0};st.estReady=true;rerender()},onErr));
+    unsubRes.push(onSnapshot(query(collection(db,C_RES),where('status','in',['reservada','retirada'])),s=>{st.resAtivas=s.docs.map(d=>({id:d.id,...d.data()}));st.resReady=true;rerender()},onErr));
+    unsubRes.push(onSnapshot(query(collection(db,C_RES),where('uid','==',st.uid)),s=>{st.resMinhas=s.docs.map(d=>({id:d.id,...d.data()}));rerender()},onErr));
+    resTick=setInterval(()=>{if(routeOf()==='emprestimos')render(true)},60000);
+  } else if(!on&&unsubRes.length){unsubRes.forEach(u=>u());unsubRes=[];clearInterval(resTick);resTick=null;st.resReady=false;st.estReady=false}
+}
+// Um item fica ocupado: se foi retirado (até ser devolvido) ou se está reservado e o horário ainda não passou
+function ocupa(r,a,b,now=Date.now()){
+  if(r.status==='retirada') return b>Math.min(r.inicio,now);
+  if(r.status==='reservada') return r.fim>now&&r.inicio<b&&a<r.fim;
+  return false;
+}
+const livres=(item,a,b,ignorar)=>(st.estoque?.[item]||0)-(st.resAtivas||[]).filter(r=>r.item===item&&r.id!==ignorar&&ocupa(r,a,b)).length;
+const livresAgora=item=>{const n=Date.now();return livres(item,n,n+1)};
+function resStatus(r,now=Date.now()){
+  if(r.status==='retirada') return now>r.fim?['atrasado','Atrasado']:['retirada',r.uid===st.uid?'Com você':'Com o aluno'];
+  if(r.status==='reservada') return now>=r.fim?['expirada','Não retirada']:now>=r.inicio?['agora','Pode retirar']:['reservada','Reservada'];
+  return r.status==='devolvida'?['devolvida','Devolvido']:['cancelada','Cancelada'];
+}
+const pad2=n=>String(n).padStart(2,'0');
+const fmtD=ms=>{const d=new Date(ms);return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}`};
+const fmtH=ms=>{const d=new Date(ms);return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`};
+const fmtInt=r=>fmtD(r.inicio)===fmtD(r.fim)?`${fmtD(r.inicio)}, ${fmtH(r.inicio)}–${fmtH(r.fim)}`:`${fmtD(r.inicio)} ${fmtH(r.inicio)} – ${fmtD(r.fim)} ${fmtH(r.fim)}`;
+function resForm(){
+  if(!ui.resF){const d=new Date();d.setMinutes(0,0,0);d.setHours(d.getHours()+1);const e=new Date(d.getTime()+2*3600000);
+    ui.resF={item:'jaleco',data:`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`,ini:`${pad2(d.getHours())}:00`,fim:e.getDate()===d.getDate()?`${pad2(e.getHours())}:00`:'23:59'}}
+  return ui.resF;
+}
+function resIntervalo(){const f=resForm();const a=new Date(`${f.data}T${f.ini}`).getTime(), b=new Date(`${f.data}T${f.fim}`).getTime();return {a,b}}
+const minhaAtiva=item=>(st.resMinhas||[]).find(r=>r.item===item&&(r.status==='retirada'||(r.status==='reservada'&&r.fim>Date.now())));
+function resCheck(){
+  const f=resForm(), {a,b}=resIntervalo(), it=CA_ITENS[f.item];
+  if(!f.data||!f.ini||!f.fim||isNaN(a)||isNaN(b)) return {ok:false,msg:'Escolha o dia e os horários.'};
+  if(b<=a) return {ok:false,msg:'O horário de devolução precisa ser depois do de retirada.'};
+  if(a<Date.now()-10*60000) return {ok:false,msg:'Esse horário já passou. Escolha um horário a partir de agora.'};
+  const m=minhaAtiva(f.item); if(m) return {ok:false,msg:`Você já tem um${f.item==='calculadora'?'a':''} ${it.nome.toLowerCase()} ${m.status==='retirada'?'com você':'reservad'+(f.item==='calculadora'?'a':'o')} (${fmtInt(m)}). Devolva ou cancele para reservar outr${f.item==='calculadora'?'a':'o'}.`};
+  const n=livres(f.item,a,b);
+  if(n<=0) return {ok:false,full:true,msg:`Nenhum${f.item==='calculadora'?'a':''} ${it.nome.toLowerCase()} livre nesse horário. Tente outro horário.`};
+  return {ok:true,msg:`${n} ${n===1?it.nome.toLowerCase():it.plural.toLowerCase()} livre${n===1?'':'s'} nesse horário.`};
+}
+function vEmprestimos(){
+  if(!st.resReady||!st.estReady) return `<div class="loading">Carregando empréstimos…</div>`;
+  const f=resForm(), chk=resCheck(), now=Date.now();
+  const resumo=Object.entries(CA_ITENS).map(([k,it])=>{const tot=st.estoque[k]||0,l=Math.max(0,livresAgora(k));
+    return `<div class="card ca-sum"><span class="ca-ic ${k}">${it.svg}</span><div><div class="ca-big">${l}<small> de ${tot}</small></div><div class="muted">${it.plural.toLowerCase()} disponíve${l===1?'l':'is'} agora</div></div></div>`}).join('');
+  const dia=new Date(`${f.data}T00:00`).getTime(), fimDia=dia+86400000;
+  const ocupDia=(st.resAtivas||[]).filter(r=>r.item===f.item&&ocupa(r,dia,fimDia)).sort((x,y)=>x.inicio-y.inicio);
+  const minhas=(st.resMinhas||[]).slice().sort((x,y)=>{const ax=['retirada','reservada'].includes(x.status)?0:1,ay=['retirada','reservada'].includes(y.status)?0:1;return ax-ay||y.inicio-x.inicio}).slice(0,12);
+  const form=`<form class="card" id="fres">
+      <h2>Reservar</h2>
+      <label>O que você precisa?</label>
+      <div class="types">${Object.entries(CA_ITENS).map(([k,it])=>`<button type="button" data-resitem="${k}" class="${f.item===k?'active':''}"><span class="ca-ic-sm">${it.svg}</span>${it.nome}</button>`).join('')}</div>
+      <label for="res-data">Dia</label><input type="date" id="res-data" value="${f.data}">
+      <div class="row2">
+        <div><label for="res-ini">Retirada</label><input type="time" id="res-ini" value="${f.ini}"></div>
+        <div><label for="res-fim">Devolução</label><input type="time" id="res-fim" value="${f.fim}"></div>
+      </div>
+      <p class="res-avail ${chk.ok?'ok':'no'}" id="resAvail">${chk.ok?'✓ ':'✗ '}${chk.msg}</p>
+      <button class="primary" type="submit" id="res-submit"${chk.ok?'':' disabled'}>Reservar ${CA_ITENS[f.item].nome.toLowerCase()}</button>
+      <p class="hint">Retire e devolva no CA. Se não retirar até o fim do horário, a reserva deixa de valer.</p>
+      ${ocupDia.length?`<div class="sec-title">${CA_ITENS[f.item].plural} ocupados neste dia</div><ul class="ocup">${ocupDia.map(r=>`<li><span class="mono">${r.status==='retirada'?`desde ${fmtD(r.inicio)} ${fmtH(r.inicio)}`:`${fmtH(r.inicio)}–${fmtH(r.fim)}`}</span><span class="muted">${r.status==='retirada'?'emprestado':'reservado'}</span></li>`).join('')}</ul>`:''}
+    </form>`;
+  const minhasCard=`<div class="card"><h2>Minhas reservas</h2>
+      ${minhas.length?`<div class="reslist">${minhas.map(r=>{const [c,l]=resStatus(r,now);const it=CA_ITENS[r.item];
+        return `<div class="resrow"><span class="ca-ic-sm ${r.item}">${it.svg}</span><div class="rinfo"><strong>${it.nome}</strong><span class="mono small">${fmtInt(r)}</span></div><span class="rst ${c}">${l}</span>${r.status==='reservada'&&r.fim>now?`<button type="button" class="linkbtn" style="color:var(--danger);margin:0" data-rescancel="${r.id}">Cancelar</button>`:''}</div>`}).join('')}</div>`
+      :`<div class="empty">Você ainda não fez nenhuma reserva.</div>`}
+      ${minhas.some(r=>resStatus(r,now)[0]==='atrasado')?'<p class="res-avail no">Você tem item atrasado. Devolva no CA o quanto antes para outra pessoa poder usar.</p>':''}
+    </div>`;
+  return `<div class="ca-sums">${resumo}</div>
+    <div class="grid" style="margin-top:22px">${form}<div class="stack-col">${minhasCard}${isCA()?painelCA(now):''}</div></div>`;
+}
+function painelCA(now){
+  const filt=ui.caF||'ativas';
+  let l=(st.resAtivas||[]).slice();
+  const atras=l.filter(r=>resStatus(r,now)[0]==='atrasado').length;
+  if(filt==='hoje'){const d=new Date();d.setHours(0,0,0,0);const a=d.getTime(),b=a+86400000;l=l.filter(r=>r.status==='retirada'||(r.inicio<b&&r.fim>a))}
+  else if(filt==='atrasados') l=l.filter(r=>resStatus(r,now)[0]==='atrasado');
+  const ord={atrasado:0,agora:1,retirada:2,reservada:3,expirada:4};
+  l.sort((x,y)=>(ord[resStatus(x,now)[0]]??9)-(ord[resStatus(y,now)[0]]??9)||x.inicio-y.inicio);
+  const rows=l.map(r=>{const [c,lab]=resStatus(r,now);const u=st.users[r.uid];const it=CA_ITENS[r.item];
+    const btn=r.status==='reservada'?(c==='expirada'?`<button type="button" class="ghost" data-resarq="${r.id}">Arquivar</button>`:`<button type="button" class="primary sm" data-resret="${r.id}">Registrar retirada</button><button type="button" class="ghost" data-resarq="${r.id}">Cancelar</button>`)
+      :`<button type="button" class="primary sm" data-resdev="${r.id}">Registrar devolução</button>`;
+    return `<div class="resrow ca ${c}">${u?avatar(r.uid,30):'<span class="av" style="--s:30px;background:var(--disabled)">?</span>'}<div class="rinfo"><strong>${esc(u?.nome||'Aluno')}</strong><span class="small"><span class="ca-ic-sm ${r.item}">${it.svg}</span> ${it.nome} · <span class="mono">${fmtInt(r)}</span></span></div><span class="rst ${c}">${lab}</span><div class="ractions">${btn}</div></div>`}).join('');
+  return `<div class="card ca-panel">
+    <div class="board-head"><h2 style="margin:0">Painel do CA ${atras?`<span class="n" style="color:var(--danger);border-color:var(--danger)">${atras} atrasado${atras>1?'s':''}</span>`:''}</h2>
+      <div class="toggle">${[['ativas','Ativas'],['hoje','Hoje'],['atrasados','Atrasados']].map(([k,t])=>`<button data-caf="${k}" class="${filt===k?'active':''}">${t}</button>`).join('')}</div></div>
+    ${rows?`<div class="reslist">${rows}</div>`:'<div class="empty">Nada por aqui.</div>'}
+    <form id="festoque" class="estoque">
+      <div class="sec-title">Estoque do CA</div>
+      <div class="row2">${Object.entries(CA_ITENS).map(([k,it])=>`<div><label for="est-${k}">${it.plural}</label><input type="number" id="est-${k}" min="0" max="500" step="1" value="${st.estoque[k]||0}"></div>`).join('')}</div>
+      <button type="submit" class="ghost" style="margin-top:10px">Salvar estoque</button>
+    </form>
+  </div>`;
+}
+async function reservar(){
+  const chk=resCheck(); if(!chk.ok){toast(chk.msg);return}
+  const f=resForm(),{a,b}=resIntervalo();
+  await busy($('#res-submit'),'Reservando…',async()=>{
+    await addDoc(collection(db,C_RES),{uid:st.uid,item:f.item,inicio:a,fim:b,status:'reservada',criadoEm:Date.now()});
+    toast(`${CA_ITENS[f.item].nome} reservad${f.item==='calculadora'?'a':'o'} para ${fmtD(a)}, ${fmtH(a)}–${fmtH(b)}.`);
+  });
+}
+async function resSet(id,campos,msg){try{await updateDoc(doc(db,C_RES,id),{...campos,registradoPor:st.uid});toast(msg)}catch(e){console.error(e);toast('Não foi possível registrar. Tente novamente.')}}
 
 /* ---------- presença (aba Online) ---------- */
 let beatTimer=null, unsubPres=null, presTick=null;
@@ -1721,6 +1877,13 @@ document.addEventListener('click',async e=>{
     return}
   const s=t.closest('[data-sort]'); if(s){ui.sort=s.dataset.sort;render(true);return}
   const of=t.closest('[data-onf]'); if(of){ui.onFilter=of.dataset.onf;render(true);return}
+  const ri=t.closest('[data-resitem]'); if(ri){resForm().item=ri.dataset.resitem;render(true);return}
+  const cf=t.closest('[data-caf]'); if(cf){ui.caF=cf.dataset.caf;render(true);return}
+  const rc=t.closest('[data-rescancel]'); if(rc){try{await updateDoc(doc(db,C_RES,rc.dataset.rescancel),{status:'cancelada',canceladaEm:Date.now()});toast('Reserva cancelada')}catch(e){console.error(e);toast('Não foi possível cancelar.')}return}
+  const rr=t.closest('[data-resret]'); if(rr){await resSet(rr.dataset.resret,{status:'retirada',retiradaEm:Date.now()},'Retirada registrada');return}
+  const rd2=t.closest('[data-resdev]'); if(rd2){await resSet(rd2.dataset.resdev,{status:'devolvida',devolvidaEm:Date.now()},'Devolução registrada. O item voltou para o estoque.');return}
+  const ra=t.closest('[data-resarq]'); if(ra){await resSet(ra.dataset.resarq,{status:'cancelada',canceladaEm:Date.now()},'Reserva cancelada');return}
+  const sca=t.closest('[data-setca]'); if(sca){const u=st.users[sca.dataset.setca];try{await updateDoc(doc(db,C_USERS,u.id),{ca:!u.ca});toast(u.ca?'Removido(a) do CA':'Marcado(a) como membro do CA')}catch(err){toast('Sem permissão.')}return}
   const tp=t.closest('[data-tipo]'); if(tp){ui.tipo=tp.dataset.tipo;render(true);return}
   const nt=t.closest('[data-newtipo]'); if(nt){ui.newTipo=nt.dataset.newtipo;render(true);return}
   const m=t.closest('[data-mon]'); if(m){ui.monDisc=m.dataset.mon;return}
@@ -1768,6 +1931,7 @@ document.addEventListener('change',e=>{
   if(id==='onb-foto'){resizePhoto(e.target.files[0],url=>{ui.onb.foto=url;renderOnb()});e.target.value=''}
   else if(id==='onb-per'){ui.onb.periodo=+e.target.value;ui.openP=new Set([ui.onb.periodo])}
   else if(id==='onb-mon'){ui.onb.monitorDe=e.target.value;renderOnb()}
+  else if(id==='res-data'||id==='res-ini'||id==='res-fim'){const f=resForm();f[id.slice(4)]=e.target.value;render(true)}
   else if(id==='board-disc'){ui.monDisc=e.target.value;render(true)}
   else if(id==='mon-disc'){if(e.target.value){ui.monDisc=e.target.value;render(true)}}
   else if(id==='forum-disc'){const c=e.target.value;if(!c){ui.forumDisc='';if(location.hash==='#forum')render(true);else location.hash='forum'}else location.hash='forum-'+c}
@@ -1784,6 +1948,9 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classL
 
 document.addEventListener('submit',async e=>{
   const f=e.target; e.preventDefault();
+  if(f.id==='fres'){await reservar();return}
+  if(f.id==='festoque'){const v={};for(const k of Object.keys(CA_ITENS)){const n=parseInt($('#est-'+k).value,10);if(isNaN(n)||n<0||n>500){toast('Use números entre 0 e 500.');return}v[k]=n}
+    try{await setDoc(doc(db,C_EST,'itens'),v);toast('Estoque salvo')}catch(e){console.error(e);toast('Sem permissão para mudar o estoque.')}return}
   if(f.id==='askForm'){const i=$('#askInput');ask(i.value);i.value='';return}
   if(f.id==='fmon'){
     const code=ui.monCustom?$('#mon-custom').value.trim():$('#mon-disc').value;
@@ -1861,7 +2028,7 @@ onAuthStateChanged(auth,async user=>{
     render(false);
     try{if(!localStorage.getItem('faminto-hint'))$('#hint').hidden=false}catch(e){$('#hint').hidden=false}
   } else {
-    stopBeat(); watchPresence(false); stopListeners(); st.uid=null; st.isAdmin=false; chatLog.length=0; openChat(false);
+    stopBeat(); watchPresence(false); watchCA(false); ui.resF=null; stopListeners(); st.uid=null; st.isAdmin=false; chatLog.length=0; openChat(false);
     $('#authOverlay').hidden=false; $('#appWrap').hidden=true; $('#appExtras').hidden=true; $('#onbOverlay').hidden=true;
     Object.assign(ui,{onb:null,onbEdit:false,discEdit:false});
     $('#view').innerHTML='<div class="loading">Carregando…</div>';
