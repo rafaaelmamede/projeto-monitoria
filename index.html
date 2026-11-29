@@ -2138,11 +2138,19 @@ function painelCA(now){
     </form>
   </div>`;
 }
+// Aviso no Telegram do CA (Edge Function "avisar-reserva" no Supabase). Se falhar, a reserva continua valendo.
+async function avisarReserva(reservaId){
+  if(!SUPA_ON) return;
+  try{const tok=await auth.currentUser.getIdToken();
+    await fetch(`${SUPA_URL}/functions/v1/avisar-reserva`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`,apikey:SUPA_KEY},body:JSON.stringify({reservaId})});
+  }catch(e){console.warn('aviso do CA não enviado',e)}
+}
 async function reservar(){
   const chk=resCheck(); if(!chk.ok){toast(chk.msg);return}
   const f=resForm(),{a,b}=resIntervalo();
   await busy($('#res-submit'),'Reservando…',async()=>{
-    await addDoc(collection(db,C_RES),{uid:st.uid,item:f.item,inicio:a,fim:b,status:'reservada',criadoEm:Date.now()});
+    const ref=await addDoc(collection(db,C_RES),{uid:st.uid,item:f.item,inicio:a,fim:b,status:'reservada',criadoEm:Date.now()});
+    avisarReserva(ref.id);
     toast(`${CA_ITENS[f.item].nome} reservad${f.item==='calculadora'?'a':'o'} para ${fmtD(a)}, ${fmtH(a)}–${fmtH(b)}.`);
   });
 }
