@@ -688,6 +688,11 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
   .chat{bottom:calc(140px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 210px))}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+
+/* anexos de arquivo */
+.up-btn{width:100%;padding:10px 14px;margin-bottom:4px}
+.files .fthumb{width:34px;height:34px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+.att img{max-height:120px}
 </style>
 </head>
 <body>
@@ -965,12 +970,16 @@ function postRow(p){
   </div>`;
 }
 function filesList(){
-  return ui.files.length?`<ul class="files">${ui.files.map((f,i)=>`<li><span class="ext">drive</span><span class="fname" title="${esc(f.url)}">${esc(f.nome)}</span><button type="button" class="rm" data-rmfile="${i}" aria-label="Remover ${esc(f.nome)}">✕</button></li>`).join('')}</ul>`:'';
+  return ui.files.length?`<ul class="files">${ui.files.map((f,i)=>`<li>${f.arq?(f.preview?`<img class="fthumb" src="${f.preview}" alt="">`:`<span class="ext">${esc(TIPOS_ARQ[f.tipo]||'arq')}</span>`):'<span class="ext">drive</span>'}<span class="fname" title="${esc(f.arq?f.nome:f.url)}">${esc(f.nome)}</span>${f.arq?`<span class="fsize">${size(f.tamanho)}</span>`:''}<button type="button" class="rm" data-rmfile="${i}" aria-label="Remover ${esc(f.nome)}">✕</button></li>`).join('')}</ul>`:'';
 }
 function dropZone(id){
-  return `<input type="url" id="${id}-link" placeholder="https://drive.google.com/...">
+  return `${SUPA_ON?`<input type="file" id="${id}-file" data-arquivos accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" multiple hidden>
+    <button type="button" class="ghost up-btn" data-pick="${id}-file">Enviar imagem ou PDF</button>
+    <p class="hint">Imagens (PNG, JPG, WEBP, GIF) ou PDF, até 10 MB cada.</p>
+    <p class="hint" style="margin-top:10px">Ou cole um link do Google Drive:</p>`:''}
+    <input type="url" id="${id}-link" placeholder="https://drive.google.com/...">
     <div class="linkrow"><input type="text" id="${id}-nome" maxlength="80" placeholder="Nome do arquivo (opcional)"><button type="button" class="ghost" data-addlink="${id}">Adicionar</button></div>
-    <p class="hint">No Drive, deixe o arquivo como "Qualquer pessoa com o link pode ver". Até 5 links.</p>
+    <p class="hint">No Drive, deixe o arquivo como "Qualquer pessoa com o link pode ver". Até 5 anexos no total.</p>
     <div id="fileslist">${filesList()}</div>`;
 }
 function myDiscRow(){
@@ -1001,7 +1010,7 @@ function vForum(){
         <label for="np-disc">Disciplina</label><select id="np-disc" required>${discOptions((ui.draft&&ui.draft.disc)||ui.forumDisc||'',false,true)}</select>
         <label for="np-tit">Título</label><input type="text" id="np-tit" required minlength="3" maxlength="140" placeholder="${ph}" value="${ui.draft?esc(ui.draft.titulo):''}">
         <label for="np-corpo">Texto</label><textarea id="np-corpo" required maxlength="5000" placeholder="Dê detalhes: o que você já tentou, de qual aula ou lista é…"></textarea>
-        <label for="np-files-link">Link do Google Drive <span style="font-weight:400">(opcional)</span></label>${dropZone('np-files')}
+        <label for="np-files-link">${SUPA_ON?'Anexos':'Link do Google Drive'} <span style="font-weight:400">(opcional)</span></label>${dropZone('np-files')}
         <label class="check" for="np-anon"><input type="checkbox" id="np-anon"> Publicar de forma anônima</label>
         ${ui.newTipo==='material'?'<p class="hint">Compartilhe só material feito por você ou com autorização. Livros e PDFs protegidos não são permitidos.</p>':''}
         <button class="primary" type="submit" id="np-submit">Publicar</button>
@@ -1027,7 +1036,7 @@ function vPost(id){
   const replyForm=p.legacy?'':`<form class="card" id="fresp" data-p="${esc(p.id)}">
       <h2>Responder</h2>
       <label for="fr-corpo">Sua resposta</label><textarea id="fr-corpo" required maxlength="5000" placeholder="Explique com calma. Cite a fonte se usou livro ou tabela."></textarea>
-      <label for="fr-files-link">Link do Google Drive <span style="font-weight:400">(opcional)</span></label>${dropZone('fr-files')}
+      <label for="fr-files-link">${SUPA_ON?'Anexos':'Link do Google Drive'} <span style="font-weight:400">(opcional)</span></label>${dropZone('fr-files')}
       <label class="check" for="fr-anon"><input type="checkbox" id="fr-anon"> Responder de forma anônima</label>
       <button class="primary" type="submit" id="fr-submit">Publicar resposta</button>
     </form>`;
@@ -1604,9 +1613,16 @@ function discArt(code){
 let vitNode=null, vitKey='', vitPaused=false;
 const recentPosts=()=>st.posts.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20);
 function coverHTML(code){const d=D(code);return `<div class="cover"><div class="lbl"><span>${esc(cap(d.name))}</span><span class="code">${esc(d.code)}</span></div><div class="art"><img src="${discArt(code)}" alt="" width="72" height="72"></div></div>`}
+// capa do cartão: a primeira imagem enviada, se houver; senão, a ilustração da disciplina
+function capaPost(p){
+  const img=(p.anexos||[]).find(a=>!a.link&&a.url&&/^image\//.test(a.tipo||''));
+  if(!img) return coverHTML(p.disc);
+  const d=D(p.disc);
+  return `<div class="cover photo"><img src="${esc(img.url)}" alt="" loading="lazy"><div class="lbl"><span>${esc(cap(d.name))}</span><span class="code">${esc(d.code)}</span></div></div>`;
+}
 function vcardPost(p){
   const nA=(p.anexos||[]).length;
-  return `<a class="vcard" href="#p-${esc(p.id)}">${coverHTML(p.disc)}<div class="vt">${esc(p.titulo)}</div><div class="vd">${esc(p.corpo)}</div>
+  return `<a class="vcard" href="#p-${esc(p.id)}">${capaPost(p)}<div class="vt">${esc(p.titulo)}</div><div class="vd">${esc(p.corpo)}</div>
     <div class="vm"><span class="tag ${p.tipo}">${TIPOS[p.tipo]||''}</span>${nA?`<span class="clip">${CLIP}${nA}</span>`:''}<span>▲ ${votes(p)}</span><span>· ${rel(p.ts)}</span></div></a>`;
 }
 function buildVitrine(){
@@ -2146,12 +2162,64 @@ async function ensureProfile(user){
   return true;
 }
 
+/* ---------- anexos de arquivo (imagens e PDFs) no Supabase Storage ----------
+   O Firebase continua com login e dados. O Supabase só guarda os arquivos, na pasta "anexos/<uid do aluno>/".
+   Preencha SUPA_URL e SUPA_KEY (chave pública "publishable" ou "anon") para ligar o envio de arquivos.
+   Enquanto estiverem vazias, o site mostra só a opção de link do Drive. */
+const SUPA_URL='https://dkdqabzyfsyhgvvzjany.supabase.co';
+const SUPA_KEY='sb_publishable_8G2Xl1buEk6mxvnvstgvHA_uQ4HfsvV'; // chave pública: pode ficar no site
+const SUPA_ON=!!(SUPA_URL&&SUPA_KEY);
+const SUPA_BUCKET='anexos', MAX_ARQ=10*1024*1024;
+const TIPOS_ARQ={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','application/pdf':'pdf'};
+let supaP=null;
+function getSupa(){
+  if(!SUPA_ON) return Promise.reject(new Error('Envio de arquivos desativado.'));
+  // a biblioteca só é carregada quando precisa; se a internet falhar, o resto do site continua funcionando
+  return supaP||(supaP=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm').then(({createClient})=>createClient(SUPA_URL,SUPA_KEY,{
+    accessToken:async()=>auth.currentUser?await auth.currentUser.getIdToken():null,
+    auth:{persistSession:false,autoRefreshToken:false}
+  })).catch(e=>{supaP=null;throw e}));
+}
+function addArquivos(list){
+  for(const f of [...list]){
+    if(ui.files.length>=5){toast('Máximo de 5 anexos por publicação.');break}
+    const tipo=f.type||(/\.pdf$/i.test(f.name)?'application/pdf':'');
+    if(!TIPOS_ARQ[tipo]){toast(`"${f.name}" não é imagem (PNG, JPG, WEBP, GIF) nem PDF.`);continue}
+    if(f.size>MAX_ARQ){toast(`"${f.name}" tem ${size(f.size)}. O limite é 10 MB por arquivo.`);continue}
+    ui.files.push({arq:true,file:f,nome:f.name.slice(0,80),tamanho:f.size,tipo,preview:tipo.startsWith('image/')?URL.createObjectURL(f):null});
+  }
+  const fl=$('#fileslist'); if(fl) fl.innerHTML=filesList();
+}
+async function enviarArquivos(btn){
+  const pend=ui.files.filter(f=>f.arq&&!f.url); if(!pend.length) return;
+  const supa=await getSupa(); let i=0;
+  for(const f of pend){
+    i++; if(btn) btn.textContent=`Enviando arquivo ${i} de ${pend.length}…`;
+    const seguro=f.nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'_').slice(-60)||('arquivo.'+TIPOS_ARQ[f.tipo]);
+    const path=`${st.uid}/${Date.now()}-${Math.random().toString(36).slice(2,6)}-${seguro}`;
+    const corpo=new File([f.file],seguro,{type:f.tipo}); // garante o tipo certo mesmo quando o aparelho não informa
+    const {error}=await supa.storage.from(SUPA_BUCKET).upload(path,corpo,{contentType:f.tipo,upsert:false,cacheControl:'31536000'});
+    if(error){console.error(error);throw new Error(`Não foi possível enviar "${f.nome}". Tente de novo ou use um link do Drive.`)}
+    f.path=path; f.url=supa.storage.from(SUPA_BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+}
+async function prepararAnexos(id,btn){
+  const el=document.getElementById(id+'-link');
+  if(el&&el.value.trim()&&!addLink(id)) throw new Error('Corrija o link do Drive ou apague-o antes de publicar.');
+  await enviarArquivos(btn);
+  return ui.files.map(f=>f.arq?{nome:f.nome,url:f.url,path:f.path,tipo:f.tipo,tamanho:f.tamanho}:{nome:f.nome.slice(0,80),url:f.url,link:true});
+}
+async function apagarArquivos(listas){
+  const paths=listas.flat().filter(a=>a&&a.path).map(a=>a.path); if(!paths.length||!SUPA_ON) return;
+  try{const supa=await getSupa();const {error}=await supa.storage.from(SUPA_BUCKET).remove(paths);if(error)console.warn(error)}catch(e){console.warn(e)}
+}
+
 /* ---------- links do Google Drive ---------- */
 const DRIVE=/^https:\/\/(drive|docs)\.google\.com\/\S+$/i;
 function addLink(id){
   const el=document.getElementById(id+'-link'), nm=document.getElementById(id+'-nome'); const v=(el.value||'').trim();
   if(!DRIVE.test(v)){toast('Cole um link do Google Drive (começa com https://drive.google.com ou https://docs.google.com).');el.focus();return false}
-  if(ui.files.length>=5){toast('Máximo de 5 links por publicação');return false}
+  if(ui.files.length>=5){toast('Máximo de 5 anexos por publicação.');return false}
   if(ui.files.some(f=>f.url===v)){toast('Esse link já foi adicionado');return false}
   const tipo=/docs\.google\.com\/(document|spreadsheets|presentation|forms)/i.exec(v);
   const padrao=tipo?{document:'Documento Google',spreadsheets:'Planilha Google',presentation:'Apresentação Google',forms:'Formulário Google'}[tipo[1].toLowerCase()]:'Arquivo no Google Drive';
@@ -2233,17 +2301,18 @@ document.addEventListener('click',async e=>{
   if(t.closest('[data-allmine]')){ui.forumDisc='';if(location.hash==='#forum'){e.preventDefault();render(true)}return}
   const pk=t.closest('[data-pick]'); if(pk){document.getElementById(pk.dataset.pick).click();return}
   const al=t.closest('[data-addlink]'); if(al){addLink(al.dataset.addlink);return}
-  const rf=t.closest('[data-rmfile]'); if(rf){ui.files.splice(+rf.dataset.rmfile,1);$('#fileslist').innerHTML=filesList();return}
+  const rf=t.closest('[data-rmfile]'); if(rf){const f=ui.files.splice(+rf.dataset.rmfile,1)[0];if(f&&f.preview)URL.revokeObjectURL(f.preview);$('#fileslist').innerHTML=filesList();return}
   const mb=t.closest('[data-melhor]'); if(mb){try{await updateDoc(doc(db,C_POSTS,mb.dataset.p),{melhor:mb.dataset.melhor});toast('Dúvida marcada como resolvida')}catch(err){console.error(err);toast('Não foi possível marcar.')}return}
   const dp=t.closest('[data-delpost]');
   if(dp){const p=findPost(dp.dataset.delpost); if(!p||!confirm('Excluir esta publicação e todas as respostas? Isso não pode ser desfeito.')) return;
     await busy(dp,'Excluindo…',async()=>{const rs=await getDocs(collection(db,C_POSTS,p.id,'respostas'));
-      for(const r of rs.docs){await deleteDoc(r.ref)}
-      await deleteDoc(doc(db,C_POSTS,p.id)); toast('Publicação excluída'); location.hash='forum-'+p.disc});
+      const listas=[p.anexos||[]];
+      for(const r of rs.docs){listas.push(r.data().anexos||[]);await deleteDoc(r.ref)}
+      await deleteDoc(doc(db,C_POSTS,p.id)); apagarArquivos(listas); toast('Publicação excluída'); location.hash='forum-'+p.disc});
     return}
   const dr=t.closest('[data-delresp]');
   if(dr){const pid=dr.dataset.p,rid=dr.dataset.delresp,p=findPost(pid),r=(st.replies[pid]||[]).find(x=>x.id===rid); if(!r||!confirm('Excluir esta resposta?')) return;
-    await busy(dr,'Excluindo…',async()=>{await deleteDoc(doc(db,C_POSTS,pid,'respostas',rid));
+    await busy(dr,'Excluindo…',async()=>{await deleteDoc(doc(db,C_POSTS,pid,'respostas',rid)); apagarArquivos([r.anexos||[]]);
       const upd={respostasCount:increment(-1),ultimaAtividade:Date.now()}; if(p&&p.melhor===rid) upd.melhor=null;
       await updateDoc(doc(db,C_POSTS,pid),upd); toast('Resposta excluída')});
     return}
@@ -2264,6 +2333,10 @@ document.addEventListener('click',async e=>{
     await busy(t,'Apagando registros…',async()=>{const s=await getDocs(collection(db,C_MON));await Promise.all(s.docs.map(d=>deleteDoc(d.ref)));toast('Registros do período apagados')});
     return}
 });
+['dragover','drop'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(!SUPA_ON) return; const f=e.target.closest&&e.target.closest('#fpost,#fresp'); if(!f) return;
+  e.preventDefault(); if(ev==='drop'&&e.dataTransfer&&e.dataTransfer.files.length) addArquivos(e.dataTransfer.files);
+}));
 document.addEventListener('keydown',e=>{
   const pk=e.target.closest?.('[data-pick]'); if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();document.getElementById(pk.dataset.pick).click()}
   if(e.key==='Enter'&&/-(link|nome)$/.test(e.target.id||'')&&e.target.closest('form')){e.preventDefault();addLink(e.target.id.replace(/-(link|nome)$/,''));return}
@@ -2272,6 +2345,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('change',e=>{
   const id=e.target.id;
+  if(e.target.hasAttribute&&e.target.hasAttribute('data-arquivos')){addArquivos(e.target.files);e.target.value='';return}
   if(id==='onb-foto'){resizePhoto(e.target.files[0],url=>{ui.onb.foto=url;renderOnb()});e.target.value=''}
   else if(id==='onb-per'){ui.onb.periodo=+e.target.value;ui.openP=new Set(ui.onb.periodo?[ui.onb.periodo]:[]);$('#onb-hint-irr')&&($('#onb-hint-irr').hidden=ui.onb.periodo!==0)}
   else if(id==='onb-mon'){ui.onb.monitorDe=e.target.value;renderOnb()}
@@ -2317,7 +2391,7 @@ document.addEventListener('submit',async e=>{
     const disc=$('#np-disc').value, titulo=$('#np-tit').value.trim(), corpo=$('#np-corpo').value.trim(), anon=$('#np-anon').checked;
     if(!disc){toast('Escolha a disciplina.');return} if(titulo.length<3||!corpo){toast('Preencha o título e o texto.');return}
     await busy($('#np-submit'),'Publicando…',async()=>{
-      const anexos=collectLinks('np-files');
+      const anexos=await prepararAnexos('np-files',$('#np-submit'));
       const r=await addDoc(collection(db,C_POSTS),{disc,tipo:ui.newTipo,titulo:titulo.slice(0,140),corpo:corpo.slice(0,5000),anon,autorUid:st.uid,autorNome:anon?null:myName(),anexos,ts:Date.now(),votantes:[],respostasCount:0,melhor:null});
       ui.files=[]; $('#np-tit').value=''; $('#np-corpo').value=''; toast('Publicado'); location.hash='p-'+r.id;
     });
@@ -2325,7 +2399,7 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fresp'){
     const pid=f.dataset.p, corpo=$('#fr-corpo').value.trim(), anon=$('#fr-anon').checked; if(!corpo){toast('Escreva a resposta.');return}
     await busy($('#fr-submit'),'Publicando…',async()=>{
-      const anexos=collectLinks('fr-files');
+      const anexos=await prepararAnexos('fr-files',$('#fr-submit'));
       await addDoc(collection(db,C_POSTS,pid,'respostas'),{corpo:corpo.slice(0,5000),anon,autorUid:st.uid,autorNome:anon?null:myName(),anexos,ts:Date.now(),votantes:[]});
       await updateDoc(doc(db,C_POSTS,pid),{respostasCount:increment(1),ultimaAtividade:Date.now()});
       ui.files=[]; $('#fr-corpo').value=''; const fl=$('#fileslist'); if(fl) fl.innerHTML=''; toast('Resposta publicada');
@@ -2370,6 +2444,7 @@ onAuthStateChanged(auth,async user=>{
     $('#authUser').value=''; $('#authPass').value='';
     try{await ensureProfile(user)}catch(err){console.error(err)}
     startListeners(); startBeat();
+    if(SUPA_ON) getSupa().then(sb=>sb.from('ping').select('id').limit(1)).catch(()=>{});
     render(false);
     try{if(!localStorage.getItem('faminto-hint'))$('#hint').hidden=false}catch(e){$('#hint').hidden=false}
   } else {
