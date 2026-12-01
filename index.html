@@ -771,6 +771,10 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
 .rk-regras summary{cursor:pointer;font-weight:700}
 .rk-regras ul{margin:8px 0 6px;padding-left:18px;line-height:1.7}
 .rk-regras p{margin:0}
+.rk-ancora{position:relative;height:0}
+/* #view fica 20 px para dentro do painel; o ranking fica 24 px para fora da borda do painel */
+.rk-lado{position:absolute;top:0;right:calc(100% + 44px);width:clamp(270px,calc((100vw - 1100px) / 2 - 48px),340px)}
+.rk-lado .rk{box-shadow:0 1px 0 rgba(22,48,42,.04)}
 .rk-regras .rk-mais{margin-top:10px}
 .rk-edit p{margin:8px 0 10px;font-size:12.5px}
 .rk-peso{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:13px;color:var(--ink);font-weight:600}
@@ -1091,6 +1095,9 @@ function myDiscRow(){
 }
 /* ---------- ranking de colaboração (mensal e semestral) ---------- */
 // pontos padrão; o admin pode mudar no próprio site (documento config/ranking)
+// em telas bem largas o ranking fica na margem à esquerda do "Em destaque"
+const RK_LADO=window.matchMedia('(min-width:1720px)');
+RK_LADO.addEventListener('change',()=>{if(st.uid)render(true)});
 const RK_PADRAO={material:.5,dica:2,duvida:1,experiencia:1,resposta:2,melhor:3,voto:1};
 const RK_ROTULO={material:'Publicar material',dica:'Publicar dica',duvida:'Publicar dúvida',experiencia:'Publicar experiência',resposta:'Responder',melhor:'Ter a melhor resposta (a mais)',voto:'Cada voto de outra pessoa'};
 function rkPeso(k){const v=st.rkPesos&&st.rkPesos[k];return typeof v==='number'&&isFinite(v)&&v>=0?v:RK_PADRAO[k]}
@@ -1162,7 +1169,8 @@ function vForum(){
   const d=ui.forumDisc?D(ui.forumDisc):null, list=filteredPosts();
   const ph={duvida:'Qual é a sua dúvida? Escreva em uma frase.',material:'Ex.: Resumo de micronutrientes',dica:'Ex.: Como estudar para a prova prática',experiencia:'Ex.: Como foi ser monitor desta disciplina'}[ui.newTipo];
   const nMon=d?(st.mon[d.code]||[]).length:0;
-  return `<div id="vit-slot"></div><div class="filters card">
+  const lado=RK_LADO.matches;
+  return `${lado?`<div class="rk-ancora"><aside class="rk-lado" aria-label="Ranking">${vRanking()}</aside></div>`:''}<div id="vit-slot"></div><div class="filters card">
       <div class="line">
         <div><label for="forum-disc">Disciplina</label><select id="forum-disc">${discOptions(ui.forumDisc,true)}</select></div>
         <div><label for="q">Buscar</label><input type="search" id="q" placeholder="Ex.: GET, TACO, Krebs" value="${esc(ui.q)}"></div>
@@ -1182,7 +1190,7 @@ function vForum(){
         <label class="check" for="np-anon"><input type="checkbox" id="np-anon"> Publicar de forma anônima</label>
         ${ui.newTipo==='material'?'<p class="hint">Compartilhe só material feito por você ou com autorização. Livros e PDFs protegidos não são permitidos.</p>':''}
         <button class="primary" type="submit" id="np-submit">Publicar</button>
-      </form>${vRanking()}</div>
+      </form>${lado?'':vRanking()}</div>
       <div class="card">
         <h2>${d?esc(cap(d.name)):'Todas as disciplinas'} ${d?`<span class="n">${esc(d.code)}</span>`:''}</h2>
         <div class="disc-meta">${d&&d.p?`${perText(d.p)} · `:''}${list.length} publicação(ões)${nMon?` · <a href="#monitorias" data-mon="${esc(d.code)}">${nMon} concorrendo à monitoria →</a>`:''}</div>
