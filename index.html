@@ -771,6 +771,14 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
 .rk-regras summary{cursor:pointer;font-weight:700}
 .rk-regras ul{margin:8px 0 6px;padding-left:18px;line-height:1.7}
 .rk-regras p{margin:0}
+.rk-regras .rk-mais{margin-top:10px}
+.rk-edit p{margin:8px 0 10px;font-size:12.5px}
+.rk-peso{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:13px;color:var(--ink);font-weight:600}
+.rk-peso input{width:76px;flex:none;text-align:right;margin:0}
+.rk-edit-bt{display:flex;gap:8px;margin-top:10px}
+.rk-edit-bt button{flex:1;margin:0}
+.rk-edit-bt button:not(.primary){border:1px solid var(--line);background:var(--surface);border-radius:999px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.rk-link{margin-top:8px;background:none;border:0;padding:0;font:inherit;font-size:12.5px;text-decoration:underline;color:var(--ink-soft);cursor:pointer}
 </style>
 </head>
 <body>
@@ -936,8 +944,8 @@ const STATUS={online:['Online','Disponível para ajudar agora'],ausente:['Ausent
 const MIN=60000;
 
 /* ---------- estado ---------- */
-const st={estoque:{jaleco:0,calculadora:0},resAtivas:[],resMinhas:[],resReady:false,estReady:false,pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},allReplies:[],openPid:null,denied:false};
-const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set(),rkTab:'mes',rkOff:0,rkMais:false};
+const st={estoque:{jaleco:0,calculadora:0},resAtivas:[],resMinhas:[],resReady:false,estReady:false,pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},allReplies:[],rkPesos:null,openPid:null,denied:false};
+const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set(),rkTab:'mes',rkOff:0,rkMais:false,rkEdit:false};
 let unsubs=[], unsubReplies=null;
 
 /* ---------- utilidades ---------- */
@@ -1082,16 +1090,19 @@ function myDiscRow(){
     ${mine.map(d=>`<a href="#forum-${d.code}" class="${ui.forumDisc===d.code?'on':''}" title="${esc(cap(d.name))}">${dIcon(d.code,20)}<span>${esc(cap(d.name))}</span></a>`).join('')}</div></div>`;
 }
 /* ---------- ranking de colaboração (mensal e semestral) ---------- */
-const RK_BASE={material:.5,dica:2,duvida:1,experiencia:1};
+// pontos padrão; o admin pode mudar no próprio site (documento config/ranking)
+const RK_PADRAO={material:.5,dica:2,duvida:1,experiencia:1,resposta:2,melhor:3,voto:1};
+const RK_ROTULO={material:'Publicar material',dica:'Publicar dica',duvida:'Publicar dúvida',experiencia:'Publicar experiência',resposta:'Responder',melhor:'Ter a melhor resposta (a mais)',voto:'Cada voto de outra pessoa'};
+function rkPeso(k){const v=st.rkPesos&&st.rkPesos[k];return typeof v==='number'&&isFinite(v)&&v>=0?v:RK_PADRAO[k]}
 function rkItens(){
   const out=[],pm={};
   for(const p of st.posts){pm[p.id]=p;
     if(p.legacy||p.anon||!p.autorUid) continue;
-    out.push({uid:p.autorUid,ts:p.ts||0,pts:(RK_BASE[p.tipo]??1)+(p.votantes||[]).filter(v=>v!==p.autorUid).length})}
+    out.push({uid:p.autorUid,ts:p.ts||0,pts:(RK_PADRAO[p.tipo]!=null?rkPeso(p.tipo):rkPeso('duvida'))+rkPeso('voto')*(p.votantes||[]).filter(v=>v!==p.autorUid).length})}
   for(const r of st.allReplies){const p=pm[r.pid];
     if(!p||r.anon||!r.autorUid) continue;
-    const melhor=p.melhor===r.id&&p.autorUid!==r.autorUid?3:0;
-    out.push({uid:r.autorUid,ts:r.ts||0,pts:2+melhor+(r.votantes||[]).filter(v=>v!==r.autorUid).length})}
+    const melhor=p.melhor===r.id&&p.autorUid!==r.autorUid?rkPeso('melhor'):0;
+    out.push({uid:r.autorUid,ts:r.ts||0,pts:rkPeso('resposta')+melhor+rkPeso('voto')*(r.votantes||[]).filter(v=>v!==r.autorUid).length})}
   return out;
 }
 function rkPeriodo(tab,off){
@@ -1134,12 +1145,17 @@ function vRanking(){
     ${l.filter(x=>x.pos<=10).length>5?`<button type="button" class="rk-mais" data-rkmais>${ui.rkMais?'Ver menos':'Ver top 10'}</button>`:''}
     ${eu?'':`<p class="rk-voce">Você ainda não pontuou ${ui.rkTab==='mes'?'neste mês':'neste semestre'}${tot[st.uid]?` · total: ${rkN(tot[st.uid])} pontos`:''}.</p>`}`
     :`<div class="rk-vazio">Ninguém pontuou ${ui.rkTab==='mes'?'neste mês':'neste semestre'} ainda.<br>Responda uma dúvida para aparecer aqui.</div>`}
-    <details class="rk-regras"><summary>Como pontuar</summary><ul>
-      <li>Responder: <b>+2</b></li><li>Ter a melhor resposta: <b>+3</b> a mais</li>
-      <li>Publicar material: <b>+0,5</b></li><li>Publicar dica: <b>+2</b></li><li>Publicar dúvida ou experiência: <b>+1</b></li>
-      <li>Cada voto de outra pessoa: <b>+1</b></li></ul>
-      <p>Publicações anônimas não contam. O semestre vai de janeiro a junho e de julho a dezembro.</p></details>
+    <details class="rk-regras"${ui.rkEdit||ui.rkRegras?' open':''}><summary>Como pontuar</summary>
+      ${st.isAdmin&&ui.rkEdit?rkEditor():`<ul>${Object.keys(RK_PADRAO).map(k=>`<li>${RK_ROTULO[k]}: <b>+${rkN(rkPeso(k))}</b></li>`).join('')}</ul>
+      <p>Publicações anônimas não contam. O semestre vai de janeiro a junho e de julho a dezembro.</p>
+      ${st.isAdmin?'<button type="button" class="rk-mais" data-rkedit>Editar pontuação</button>':''}`}</details>
   </section>`;
+}
+function rkEditor(){
+  return `<div class="rk-edit"><p>Só você (admin) vê e altera isto. A mudança vale para todo o histórico e aparece para todos na hora.</p>
+    ${Object.keys(RK_PADRAO).map(k=>`<label class="rk-peso" for="rk-peso-${k}"><span>${RK_ROTULO[k]}</span><input type="text" id="rk-peso-${k}" inputmode="decimal" maxlength="6" autocomplete="off" value="${rkN(rkPeso(k))}"></label>`).join('')}
+    <div class="rk-edit-bt"><button type="button" class="primary" data-rksalvar>Salvar</button><button type="button" data-rkcancelar>Cancelar</button></div>
+    <button type="button" class="rk-link" data-rkpadrao>Voltar aos valores padrão</button></div>`;
 }
 function vForum(){
   if(!st.postsReady) return `<div class="loading">Carregando publicações…</div>`;
@@ -2374,13 +2390,14 @@ function startListeners(){
   unsubs.push(onSnapshot(collection(db,C_USERS),s=>{const u={};s.forEach(d=>u[d.id]={id:d.id,...d.data()});st.users=u;rerender()},onErr));
   unsubs.push(onSnapshot(query(collection(db,C_POSTS),orderBy('ts','desc'),limit(500)),s=>{st.posts=s.docs.map(d=>({id:d.id,...d.data()}));st.postsReady=true;rerender()},onErr));
   unsubs.push(onSnapshot(collectionGroup(db,'respostas'),s=>{st.allReplies=s.docs.map(d=>({id:d.id,pid:d.ref.parent.parent?d.ref.parent.parent.id:null,...d.data()}));rerender()},err=>console.warn('ranking',err)));
+  unsubs.push(onSnapshot(doc(db,'config','ranking'),s=>{st.rkPesos=s.exists()?s.data():null;rerender()},err=>console.warn('pesos do ranking',err)));
   unsubs.push(onSnapshot(collection(db,C_MON),s=>{const m={};s.forEach(d=>m[d.id]=d.data().entries||[]);st.mon=m;st.monReady=true;rerender()},onErr));
   unsubs.push(onSnapshot(collection(db,C_COM),s=>{
     const l=[];s.forEach(d=>(d.data().comments||[]).forEach((c,i)=>{const t=String(c.texto||'');
       l.push({id:`c-${d.id}-${i}`,legacy:true,disc:d.id,tipo:'experiencia',titulo:t.length>80?t.slice(0,78)+'…':t,corpo:t,anon:!c.nome,autorNome:c.nome||null,autorUid:null,ts:c.ts||0,votantes:[],respostasCount:0,anexos:[]})}));
     st.legacy=l;rerender()},err=>console.warn('comunidade',err)));
 }
-function stopListeners(){unsubs.forEach(u=>u());unsubs=[];watchReplies(null);Object.assign(st,{users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},allReplies:[],denied:false})}
+function stopListeners(){unsubs.forEach(u=>u());unsubs=[];watchReplies(null);Object.assign(st,{users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},allReplies:[],rkPesos:null,denied:false})}
 function watchReplies(pid){
   if(pid&&pid.startsWith('c-')) pid=null;
   if(st.openPid===pid) return;
@@ -2475,6 +2492,16 @@ document.addEventListener('click',async e=>{
   const t=e.target;
   const rkt=t.closest('[data-rktab]'); if(rkt){if(ui.rkTab!==rkt.dataset.rktab){ui.rkTab=rkt.dataset.rktab;ui.rkOff=0}render(true);return}
   const rko=t.closest('[data-rkoff]'); if(rko){ui.rkOff=Math.min(0,ui.rkOff+Number(rko.dataset.rkoff));render(true);return}
+  if(t.closest('[data-rkedit]')&&st.isAdmin){ui.rkEdit=true;render(true);return}
+  if(t.closest('[data-rkcancelar]')){ui.rkEdit=false;render(true);return}
+  if(t.closest('[data-rkpadrao]')){Object.entries(RK_PADRAO).forEach(([k,v])=>{const el=document.getElementById('rk-peso-'+k);if(el)el.value=rkN(v)});return}
+  const rksv=t.closest('[data-rksalvar]'); if(rksv&&st.isAdmin){
+    const novo={};for(const k of Object.keys(RK_PADRAO)){const el=document.getElementById('rk-peso-'+k),raw=String(el.value).trim().replace(',','.'),v=Number(raw);
+      if(!/^\d+(\.\d+)?$/.test(raw)||!isFinite(v)||v<0||v>100){el.focus();toast('Use números de 0 a 100 (ex.: 0,5).');return}novo[k]=Math.round(v*100)/100}
+    rksv.disabled=true;
+    try{await setDoc(doc(db,'config','ranking'),{...novo,atualizadoEm:Date.now()});ui.rkEdit=false;toast('Pontuação atualizada');render(true)}
+    catch(err){console.error(err);rksv.disabled=false;toast('Não foi possível salvar. Confira se as regras novas do Firestore foram publicadas.')}
+    return}
   if(t.closest('[data-rkmais]')){ui.rkMais=!ui.rkMais;render(true);return}
   const rs=t.closest('[data-resetsenha]'); if(rs){redefinirSenha(rs.dataset.resetsenha);return}
   if(t.closest('[data-copiasenha]')){const tx=$('#senhaTempTxt').textContent;try{await navigator.clipboard.writeText(tx);toast('Senha copiada')}catch(e){const r=document.createRange();r.selectNodeContents($('#senhaTempTxt'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selecionada: copie com Ctrl+C')}return}
@@ -2594,6 +2621,7 @@ document.addEventListener('change',e=>{
   else if(id==='mon-disc'){if(e.target.value){ui.monDisc=e.target.value;render(true)}}
   else if(id==='forum-disc'){const c=e.target.value;if(!c){ui.forumDisc='';if(location.hash==='#forum')render(true);else location.hash='forum'}else location.hash='forum-'+c}
 });
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('rk-regras'))ui.rkRegras=e.target.open},true);
 document.addEventListener('input',e=>{const id=e.target.id;
   if(id==='drQ'){ui.drQ=e.target.value;renderDrawer();return}
   if(id==='q'){ui.q=e.target.value;render(true)}
