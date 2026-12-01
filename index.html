@@ -732,6 +732,45 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
 .auth-card .eyebrow,.onb-card .eyebrow{color:var(--green);opacity:1}
 .auth-card h1,.onb-card h1{color:var(--ink);text-shadow:none}
 .auth-card .sub,.onb-card .sub{color:var(--ink-soft);text-shadow:none}
+
+/* ranking */
+.col-l{display:flex;flex-direction:column;gap:22px;min-width:0}
+.rk h2{margin-bottom:12px}
+.rk-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg,#f2f5ef);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:10px}
+.rk-tabs button{border:0;background:none;border-radius:999px;padding:7px 0;font:inherit;font-weight:700;font-size:13px;color:var(--ink-soft);cursor:pointer}
+.rk-tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(23,40,31,.12)}
+.rk-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:700;font-size:14px}
+.rk-nav button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1;cursor:pointer;color:var(--ink)}
+.rk-nav button:disabled{opacity:.35;cursor:default}
+.rk-head,.rk-row{display:grid;grid-template-columns:26px minmax(0,1fr) 46px 38px;align-items:center;gap:6px}
+.rk-head{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 4px}
+.rk-head span:nth-child(n+3),.rk-pts,.rk-tot{text-align:right}
+.rk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rk-row{padding:7px 8px;border-radius:14px}
+.rk-row:nth-child(odd){background:rgba(23,40,31,.03)}
+.rk-eu{background:var(--green-soft,#e3f1e7)!important;outline:1px solid var(--line)}
+.rk-pos{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--ink-soft);border:1px solid var(--line);background:var(--surface)}
+.rk-p1 .rk-pos{background:#F2C94C;border-color:#D9A92A;color:#5A4300}
+.rk-p2 .rk-pos{background:#D5DBE0;border-color:#A9B3BB;color:#38434C}
+.rk-p3 .rk-pos{background:#E2AD7E;border-color:#BF8250;color:#4F2D10}
+.rk-quem{display:flex;align-items:center;gap:8px;min-width:0;color:inherit;text-decoration:none}
+.rk-quem:hover .rk-nm{text-decoration:underline}
+.rk-av{position:relative;flex:none;display:inline-flex;padding-top:4px}
+.rk-coroa{position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-8deg);width:18px;height:12px;z-index:1}
+.rk-p1 .rk-coroa{fill:#F2C94C;stroke:#B88A14}.rk-p2 .rk-coroa{fill:#D5DBE0;stroke:#8C979F}.rk-p3 .rk-coroa{fill:#E2AD7E;stroke:#A86E3E}
+.rk-coroa{stroke-width:1.2;stroke-linejoin:round}
+.rk-nm{font-weight:700;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rk-nm small{font-weight:500;color:var(--ink-soft)}
+.rk-pts b{font-size:15px;color:var(--green-dark,var(--ink))}
+.rk-tot{font-size:13px;color:var(--ink-soft)}
+.rk-sep{text-align:center;color:var(--ink-soft);line-height:.6}
+.rk-mais{margin-top:8px;width:100%;border:1px dashed var(--line);background:none;border-radius:999px;padding:7px;font:inherit;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+.rk-voce,.rk-vazio{font-size:13px;color:var(--ink-soft);margin:10px 0 0}
+.rk-vazio{text-align:center;padding:14px 6px;line-height:1.5}
+.rk-regras{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+.rk-regras summary{cursor:pointer;font-weight:700}
+.rk-regras ul{margin:8px 0 6px;padding-left:18px;line-height:1.7}
+.rk-regras p{margin:0}
 </style>
 </head>
 <body>
@@ -843,7 +882,7 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs,
-  query, orderBy, limit, where, arrayUnion, arrayRemove, increment
+  query, orderBy, limit, where, collectionGroup, arrayUnion, arrayRemove, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
   getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged,
@@ -897,8 +936,8 @@ const STATUS={online:['Online','Disponível para ajudar agora'],ausente:['Ausent
 const MIN=60000;
 
 /* ---------- estado ---------- */
-const st={estoque:{jaleco:0,calculadora:0},resAtivas:[],resMinhas:[],resReady:false,estReady:false,pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},openPid:null,denied:false};
-const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set()};
+const st={estoque:{jaleco:0,calculadora:0},resAtivas:[],resMinhas:[],resReady:false,estReady:false,pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},allReplies:[],openPid:null,denied:false};
+const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set(),rkTab:'mes',rkOff:0,rkMais:false};
 let unsubs=[], unsubReplies=null;
 
 /* ---------- utilidades ---------- */
@@ -1042,6 +1081,66 @@ function myDiscRow(){
     <a href="#forum" data-allmine class="${!ui.forumDisc?'on':''}">Todas</a>
     ${mine.map(d=>`<a href="#forum-${d.code}" class="${ui.forumDisc===d.code?'on':''}" title="${esc(cap(d.name))}">${dIcon(d.code,20)}<span>${esc(cap(d.name))}</span></a>`).join('')}</div></div>`;
 }
+/* ---------- ranking de colaboração (mensal e semestral) ---------- */
+const RK_BASE={material:.5,dica:2,duvida:1,experiencia:1};
+function rkItens(){
+  const out=[],pm={};
+  for(const p of st.posts){pm[p.id]=p;
+    if(p.legacy||p.anon||!p.autorUid) continue;
+    out.push({uid:p.autorUid,ts:p.ts||0,pts:(RK_BASE[p.tipo]??1)+(p.votantes||[]).filter(v=>v!==p.autorUid).length})}
+  for(const r of st.allReplies){const p=pm[r.pid];
+    if(!p||r.anon||!r.autorUid) continue;
+    const melhor=p.melhor===r.id&&p.autorUid!==r.autorUid?3:0;
+    out.push({uid:r.autorUid,ts:r.ts||0,pts:2+melhor+(r.votantes||[]).filter(v=>v!==r.autorUid).length})}
+  return out;
+}
+function rkPeriodo(tab,off){
+  const n=new Date();
+  if(tab==='mes'){const a=new Date(n.getFullYear(),n.getMonth()+off,1),b=new Date(a.getFullYear(),a.getMonth()+1,1);
+    const nome=a.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+    return {ini:+a,fim:+b,nome:nome[0].toUpperCase()+nome.slice(1),col:'Pontos'}}
+  const i=n.getFullYear()*2+(n.getMonth()>=6?1:0)+off,y=Math.floor(i/2),h=i%2;
+  return {ini:+new Date(y,h*6,1),fim:+new Date(y,h*6+6,1),nome:`${h+1}º semestre de ${y}`,col:'Pontos'};
+}
+function rkLista(tab,off){
+  const per=rkPeriodo(tab,off),tot={},pp={};
+  for(const it of rkItens()){
+    tot[it.uid]=(tot[it.uid]||0)+it.pts;
+    if(it.ts>=per.ini&&it.ts<per.fim) pp[it.uid]=(pp[it.uid]||0)+it.pts}
+  const l=Object.keys(pp).filter(u=>pp[u]>0&&st.users[u]&&st.users[u].status!=='suspenso')
+    .map(u=>({uid:u,pts:pp[u],tot:tot[u]})).sort((a,b)=>b.pts-a.pts||b.tot-a.tot||String(st.users[a.uid].nome).localeCompare(String(st.users[b.uid].nome)));
+  l.forEach((x,i)=>x.pos=i&&l[i-1].pts===x.pts?l[i-1].pos:i+1);
+  return {per,l,tot};
+}
+const rkN=n=>(Math.round(n*10)/10).toLocaleString('pt-BR');
+const RK_COROA='<svg class="rk-coroa" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 14 1 4l6 4 5-7 5 7 6-4-1 10Z"/></svg>';
+function rkLinha(x,eu){
+  const u=st.users[x.uid];
+  return `<li class="rk-row${x.pos<=3?' rk-top rk-p'+x.pos:''}${eu?' rk-eu':''}">
+    <span class="rk-pos" aria-label="${x.pos}º lugar">${x.pos}</span>
+    <a class="rk-quem" href="#${x.uid===st.uid?'perfil':'u-'+x.uid}"><span class="rk-av">${x.pos<=3?RK_COROA:''}${avatar(x.uid,30,false)}</span><span class="rk-nm">${esc(u.nome)}${eu?' <small>(você)</small>':''}</span></a>
+    <span class="rk-pts"><b>${rkN(x.pts)}</b></span><span class="rk-tot">${rkN(x.tot)}</span></li>`;
+}
+function vRanking(){
+  const {per,l,tot}=rkLista(ui.rkTab,ui.rkOff),eu=l.find(x=>x.uid===st.uid);
+  const max=ui.rkMais?10:5,top=l.filter(x=>x.pos<=10).slice(0,max);
+  const minhaLinha=eu&&!top.includes(eu)?`<li class="rk-sep" aria-hidden="true">…</li>${rkLinha(eu,true)}`:'';
+  return `<section class="card rk" aria-labelledby="rk-tit">
+    <h2 id="rk-tit">Ranking</h2>
+    <div class="rk-tabs" role="tablist">${[['mes','Mensal'],['sem','Semestral']].map(([k,v])=>`<button type="button" role="tab" aria-selected="${ui.rkTab===k}" data-rktab="${k}" class="${ui.rkTab===k?'on':''}">${v}</button>`).join('')}</div>
+    <div class="rk-nav"><button type="button" data-rkoff="-1" aria-label="Período anterior">‹</button><span>${esc(per.nome)}</span><button type="button" data-rkoff="1" aria-label="Próximo período" ${ui.rkOff>=0?'disabled':''}>›</button></div>
+    ${l.length?`<div class="rk-head"><span></span><span></span><span>${per.col}</span><span>Total</span></div>
+    <ol class="rk-list">${top.map(x=>rkLinha(x,x.uid===st.uid)).join('')}${minhaLinha}</ol>
+    ${l.filter(x=>x.pos<=10).length>5?`<button type="button" class="rk-mais" data-rkmais>${ui.rkMais?'Ver menos':'Ver top 10'}</button>`:''}
+    ${eu?'':`<p class="rk-voce">Você ainda não pontuou ${ui.rkTab==='mes'?'neste mês':'neste semestre'}${tot[st.uid]?` · total: ${rkN(tot[st.uid])} pontos`:''}.</p>`}`
+    :`<div class="rk-vazio">Ninguém pontuou ${ui.rkTab==='mes'?'neste mês':'neste semestre'} ainda.<br>Responda uma dúvida para aparecer aqui.</div>`}
+    <details class="rk-regras"><summary>Como pontuar</summary><ul>
+      <li>Responder: <b>+2</b></li><li>Ter a melhor resposta: <b>+3</b> a mais</li>
+      <li>Publicar material: <b>+0,5</b></li><li>Publicar dica: <b>+2</b></li><li>Publicar dúvida ou experiência: <b>+1</b></li>
+      <li>Cada voto de outra pessoa: <b>+1</b></li></ul>
+      <p>Publicações anônimas não contam. O semestre vai de janeiro a junho e de julho a dezembro.</p></details>
+  </section>`;
+}
 function vForum(){
   if(!st.postsReady) return `<div class="loading">Carregando publicações…</div>`;
   const d=ui.forumDisc?D(ui.forumDisc):null, list=filteredPosts();
@@ -1056,7 +1155,7 @@ function vForum(){
       <div class="toggle" role="group" aria-label="Tipo de publicação">${[['','Tudo'],['duvida','Dúvidas'],['material','Materiais'],['dica','Dicas'],['experiencia','Experiências']].map(([k,l])=>`<button data-tipo="${k}" class="${ui.tipo===k?'active':''}">${l}</button>`).join('')}</div>
     </div>
     <div class="grid">
-      <form class="card" id="fpost">
+      <div class="col-l"><form class="card" id="fpost">
         <h2>Nova publicação</h2>
         <label>O que você quer publicar?</label>
         <div class="types">${Object.entries(TIPOS).map(([k,v])=>`<button type="button" data-newtipo="${k}" class="${ui.newTipo===k?'active':''}">${v}</button>`).join('')}</div>
@@ -1067,7 +1166,7 @@ function vForum(){
         <label class="check" for="np-anon"><input type="checkbox" id="np-anon"> Publicar de forma anônima</label>
         ${ui.newTipo==='material'?'<p class="hint">Compartilhe só material feito por você ou com autorização. Livros e PDFs protegidos não são permitidos.</p>':''}
         <button class="primary" type="submit" id="np-submit">Publicar</button>
-      </form>
+      </form>${vRanking()}</div>
       <div class="card">
         <h2>${d?esc(cap(d.name)):'Todas as disciplinas'} ${d?`<span class="n">${esc(d.code)}</span>`:''}</h2>
         <div class="disc-meta">${d&&d.p?`${perText(d.p)} · `:''}${list.length} publicação(ões)${nMon?` · <a href="#monitorias" data-mon="${esc(d.code)}">${nMon} concorrendo à monitoria →</a>`:''}</div>
@@ -2274,13 +2373,14 @@ function startListeners(){
   if(unsubs.length) return;
   unsubs.push(onSnapshot(collection(db,C_USERS),s=>{const u={};s.forEach(d=>u[d.id]={id:d.id,...d.data()});st.users=u;rerender()},onErr));
   unsubs.push(onSnapshot(query(collection(db,C_POSTS),orderBy('ts','desc'),limit(500)),s=>{st.posts=s.docs.map(d=>({id:d.id,...d.data()}));st.postsReady=true;rerender()},onErr));
+  unsubs.push(onSnapshot(collectionGroup(db,'respostas'),s=>{st.allReplies=s.docs.map(d=>({id:d.id,pid:d.ref.parent.parent?d.ref.parent.parent.id:null,...d.data()}));rerender()},err=>console.warn('ranking',err)));
   unsubs.push(onSnapshot(collection(db,C_MON),s=>{const m={};s.forEach(d=>m[d.id]=d.data().entries||[]);st.mon=m;st.monReady=true;rerender()},onErr));
   unsubs.push(onSnapshot(collection(db,C_COM),s=>{
     const l=[];s.forEach(d=>(d.data().comments||[]).forEach((c,i)=>{const t=String(c.texto||'');
       l.push({id:`c-${d.id}-${i}`,legacy:true,disc:d.id,tipo:'experiencia',titulo:t.length>80?t.slice(0,78)+'…':t,corpo:t,anon:!c.nome,autorNome:c.nome||null,autorUid:null,ts:c.ts||0,votantes:[],respostasCount:0,anexos:[]})}));
     st.legacy=l;rerender()},err=>console.warn('comunidade',err)));
 }
-function stopListeners(){unsubs.forEach(u=>u());unsubs=[];watchReplies(null);Object.assign(st,{users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},denied:false})}
+function stopListeners(){unsubs.forEach(u=>u());unsubs=[];watchReplies(null);Object.assign(st,{users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},allReplies:[],denied:false})}
 function watchReplies(pid){
   if(pid&&pid.startsWith('c-')) pid=null;
   if(st.openPid===pid) return;
@@ -2373,6 +2473,9 @@ const busy=async(btn,label,fn)=>{if(ui.busy)return;ui.busy=true;const old=btn&&b
 
 document.addEventListener('click',async e=>{
   const t=e.target;
+  const rkt=t.closest('[data-rktab]'); if(rkt){if(ui.rkTab!==rkt.dataset.rktab){ui.rkTab=rkt.dataset.rktab;ui.rkOff=0}render(true);return}
+  const rko=t.closest('[data-rkoff]'); if(rko){ui.rkOff=Math.min(0,ui.rkOff+Number(rko.dataset.rkoff));render(true);return}
+  if(t.closest('[data-rkmais]')){ui.rkMais=!ui.rkMais;render(true);return}
   const rs=t.closest('[data-resetsenha]'); if(rs){redefinirSenha(rs.dataset.resetsenha);return}
   if(t.closest('[data-copiasenha]')){const tx=$('#senhaTempTxt').textContent;try{await navigator.clipboard.writeText(tx);toast('Senha copiada')}catch(e){const r=document.createRange();r.selectNodeContents($('#senhaTempTxt'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selecionada: copie com Ctrl+C')}return}
   if(t.closest('[data-trocasenha]')){ui.trocaSenha=!ui.trocaSenha;render(true);return}
