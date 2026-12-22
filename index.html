@@ -501,12 +501,11 @@ body *{font-family:inherit!important}
 
 /* ---- painel de abertura ---- */
 header.top{position:relative;overflow:hidden;border:0;border-radius:24px;min-height:300px;padding:40px 44px 34px;margin-bottom:34px;align-items:flex-end;
-  background:linear-gradient(90deg,rgba(12,40,34,.66) 0%,rgba(12,40,34,.38) 46%,rgba(12,40,34,0) 74%),var(--hero-img,#46A483) center/cover no-repeat}
+  background:linear-gradient(90deg,rgba(12,40,34,.66) 0%,rgba(12,40,34,.38) 46%,rgba(12,40,34,0) 74%),#46A483}
 header.top > div{max-width:640px}
 .eyebrow{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:#fff;opacity:.9;margin:0 0 6px}
 h1{font-weight:900;font-size:clamp(46px,7.6vw,96px);line-height:.92;letter-spacing:-.025em;color:#FFFDF0;text-shadow:0 2px 18px rgba(0,0,0,.22);text-wrap:balance}
 .sub{color:#fff;font-size:15.5px;font-weight:500;max-width:48ch;margin-top:12px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .pill{display:inline-flex;align-items:center;border-radius:999px;padding:9px 18px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer;border:1.5px solid #fff;color:#fff;background:transparent}
 .pill.solid{background:#F6F1C9;border-color:#F6F1C9;color:var(--navy)}
 .pill:hover{background:rgba(255,255,255,.18)} .pill.solid:hover{background:var(--slate-soft)}
@@ -677,7 +676,7 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
 
 /* ===== celular: menu vira barra fixa embaixo da tela; Faminto menor e acima da barra ===== */
 @media (max-width:899px){
-  nav.switch{position:fixed;left:0;right:0;bottom:0;z-index:38;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0;
+  nav.switch{position:fixed;left:0;right:0;bottom:0;z-index:38;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:0;
     background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(22,48,42,.10);
     padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
   nav.switch a{min-width:0!important;width:auto;flex:none;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:12px;
@@ -789,6 +788,177 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
 .rk-edit-bt button{flex:1;margin:0}
 .rk-edit-bt button:not(.primary){border:1px solid var(--line);background:var(--surface);border-radius:999px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
 .rk-link{margin-top:8px;background:none;border:0;padding:0;font:inherit;font-size:12.5px;text-decoration:underline;color:var(--ink-soft);cursor:pointer}
+
+/* ===== Atlas do corpo humano ===== */
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}
+.at-fig{padding:16px 16px 10px}
+.at-barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.at-seg{display:flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px}
+.at-seg button{border:0;background:none;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.at-seg button i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.at-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(23,40,31,.14)}
+.at-treino{border:1.5px solid var(--green);background:var(--surface);color:var(--green-dark);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.at-treino.on,.at-treino:hover{background:var(--green);color:#fff}
+.at-palco{display:flex;justify-content:center}
+.atlas-svg{width:100%;max-width:440px;height:auto;max-height:min(80vh,860px);display:block;touch-action:manipulation}
+.at-sil-borda path{fill:none;stroke:#9C7B65;stroke-width:3.4;stroke-linejoin:round}
+.at-sil path{fill:#F7EEE6;stroke:none}
+.at-sil,.at-sil-borda{pointer-events:none}
+.at-est{cursor:pointer;outline:none}
+.at-est path{fill:var(--c);stroke:var(--cs);stroke-width:1.2;stroke-linejoin:round;transition:fill .15s,opacity .15s,stroke .15s}
+.at-est .at-tr{fill:none;stroke:var(--c);stroke-linecap:round}
+.at-est .at-tr-c{fill:none;stroke:var(--cs);stroke-linecap:round}
+.at-est .at-hit{fill:none;stroke:transparent;stroke-linecap:round}
+.at-est .at-buraco{fill:#5D4B39;stroke:none}
+.at-est .at-det,.at-est .at-fib{fill:none;stroke:var(--cs);stroke-width:.9;opacity:.75;pointer-events:none}
+.at-est:hover path:not(.at-hit):not(.at-buraco):not(.at-det):not(.at-fib),.at-est:focus-visible path:not(.at-hit):not(.at-buraco):not(.at-det):not(.at-fib){filter:brightness(1.08) saturate(1.15)}
+.at-est:focus-visible path:not(.at-hit):not(.at-tr){stroke:#16302A;stroke-width:2}
+.atlas-svg.tem-sel .at-est:not(.sel){opacity:.38}
+.at-est.sel path:not(.at-hit):not(.at-tr):not(.at-buraco):not(.at-det):not(.at-fib){stroke:#16302A;stroke-width:2.2}
+.at-est.sel .at-tr-c{stroke:#16302A}
+.at-est.certo{--c:#7CCB9C!important;--cs:#1F7A4D!important}
+.at-est.errado{--c:#F2A0A0!important;--cs:#B23A3A!important}
+/* regiões (camada Pele) */
+.at-est[data-at^="r-"] path{stroke:none}
+.at-est[data-at^="r-"]:hover path{fill:#E7BC9C;filter:none}
+.at-est[data-at^="r-"].sel path{fill:#DDA57F;stroke:none}
+.atlas-svg.tem-sel .at-est[data-at^="r-"]:not(.sel){opacity:1}
+.at-div path{fill:none;stroke:#B98F72;stroke-width:1;stroke-dasharray:4 4;pointer-events:none}
+.at-rosto path{fill:none;stroke:#B98F72;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.at-lado{font-size:11px;fill:var(--ink-soft);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+/* painel */
+.at-lado-dir{display:flex;flex-direction:column;gap:22px;min-width:0;position:sticky;top:16px}
+.at-info{min-height:180px}
+.at-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.at-tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc)}
+.at-ficha h3{font-size:24px;font-weight:800;margin:6px 0 2px;color:var(--ink);line-height:1.15}
+.at-outros{font-size:13.5px;color:var(--ink-soft);font-style:italic;margin-bottom:4px}
+.at-ficha h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--green-dark);margin:14px 0 3px}
+.at-ficha p{margin:0;font-size:14.5px;line-height:1.55}
+.at-intro p{margin-top:8px}
+.at-sabia{margin-top:14px;background:var(--gold-soft);color:var(--gold-ink);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.at-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;margin-top:16px}
+.at-nav button,.at-bts button:not(.primary){border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.at-nav button:hover,.at-bts button:not(.primary):hover{border-color:var(--green)}
+.at-placar{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.at-placar b{color:var(--green-dark);font-size:15px}
+.at-pede{margin:14px 0 10px;font-size:15px;color:var(--ink-soft);display:flex;flex-direction:column;gap:2px}
+.at-pede b{font-size:26px;font-weight:800;color:var(--ink);line-height:1.15}
+.at-msg{border-radius:12px;padding:9px 12px;font-size:14px;margin:12px 0 8px}
+.at-msg.ok{background:var(--green-soft);color:var(--green-dark)}
+.at-msg.erro{background:var(--danger-soft);color:var(--danger)}
+.at-txt{font-size:14px;margin:0}
+.at-bts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.at-bts button{flex:1;margin:0!important;min-width:120px}
+.at-lista label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}
+.at-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:320px;overflow:auto;padding:2px}
+.at-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--field);border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.at-chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.at-chip small{font-size:10.5px;color:var(--ink-soft);font-weight:600}
+.at-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.at-chip.on small{color:#dfeee6}
+/* faixa curta sob o desenho: só em telas estreitas */
+.at-mini{display:none}
+@media (max-width:980px){
+  .at-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 4px 2px;padding:9px 12px;background:var(--panel);border-radius:14px;font-size:14px;min-height:42px}
+  .at-mini b{font-weight:800}.at-mini em{font-style:normal;color:var(--danger);font-size:12.5px}
+  .at-mini .ok{color:var(--green-dark);font-weight:800}.at-mini .pts{color:var(--green-dark)}
+  .at-mini a{font-weight:700;font-size:13px;color:var(--green-dark);white-space:nowrap}
+  .at-mini button{border:0;background:var(--green);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .atlas{grid-template-columns:minmax(0,1fr)}
+  .at-lado-dir{position:static}
+  .atlas-svg{max-height:60vh}
+}
+@media (max-width:600px){
+  .at-fig{padding:12px 8px 6px}
+  .at-barra{justify-content:center}
+  .at-seg button{padding:6px 9px;font-size:12px}
+  .at-seg button i{display:none}
+}
+@media (prefers-reduced-motion:reduce){.at-est path{transition:none}}
+
+/* =====================================================================
+   NOVO VISUAL (21/12/2026): menu no topo, cena de pixel e dúvida primeiro
+   ===================================================================== */
+header.top{min-height:260px;padding:30px 36px 56px;margin-bottom:26px;align-items:flex-start;background:#9FC9B0;color:var(--tinta,#16302A)}
+header.top>canvas{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}
+header.top>div:not(.natal-arvore){position:relative;max-width:min(560px,62%)}
+header.top h1{font-size:clamp(34px,4.7vw,58px);line-height:.98;color:inherit;text-shadow:none}
+header.top .sub{color:inherit;font-weight:600;text-shadow:none;margin-top:10px;max-width:44ch}
+.no-forum header.top{margin-bottom:0}
+.no-forum .hint-bubble{display:none}
+.mascot-btn{width:76px;height:82px}
+
+.busca{position:relative;z-index:2;display:flex;gap:8px;align-items:center;margin:-32px 18px 28px;background:var(--surface);border:2px solid var(--navy);border-radius:22px;padding:8px}
+.busca input[type=search]{flex:1;min-width:0;border:0;background:none;font-size:18px;font-weight:600;min-height:48px;padding:0 14px;border-radius:14px}
+.busca input::placeholder{color:#55716A;opacity:1}
+.busca button.primary{width:auto;margin:0;min-height:48px;padding:0 24px;font-size:15px;white-space:nowrap}
+.tres{display:grid;grid-template-columns:220px minmax(0,1fr) 290px;grid-template-areas:"disc feed rank";gap:30px;align-items:start}
+.f-disc{grid-area:disc}.f-feed{grid-area:feed;min-width:0}.f-rank{grid-area:rank}
+.f-feed h2,.f-disc h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0}
+.f-disc h2{font-size:17px;margin:4px 0 8px 10px}
+.dlist{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.dlist a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;min-height:48px;padding:7px 10px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;line-height:1.2}
+.dlist a small{display:block;font-weight:500;font-size:13px;color:var(--ink-soft);margin-top:2px}
+.dlist a:hover{background:var(--field)}
+.dlist a.on{background:var(--slate-soft)}
+.dlist .todas{width:30px;height:30px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.dlist .todas svg{width:16px;height:16px}
+.f-disc label{margin-left:10px}
+.f-topo{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:4px}.f-topo h2{flex:1 1 240px}
+.f-feed .toggle{margin:12px 0 18px}.f-feed .toggle button{min-height:38px;font-size:13.5px}
+.f-feed .sub2{margin:26px 0 0}
+.f-feed .post-row{grid-template-columns:48px minmax(0,1fr) 92px;gap:14px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;margin:0;background:none}
+.f-feed .post-row a.t{font-size:17px;line-height:1.3}
+.f-feed .vote{width:48px;min-height:48px;justify-content:center;font-size:14px}
+.replies.sem{background:var(--gold);color:#3D3205;font-weight:700;font-size:13px;line-height:1.2;padding:9px 6px;text-align:center}
+.f-feed #fpost{margin:14px 0 24px;border:2px solid var(--navy)}
+.fpost-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}.fpost-h h2{flex:1}
+.mais-posts{margin-top:18px;width:100%;min-height:46px}
+.vazio-bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+@media (min-width:900px){
+  .wrap{max-width:1240px;padding-inline:24px!important;padding-top:12px}
+  nav.switch{position:static;transform:none;flex-direction:row;align-items:center;gap:4px;margin:0 0 12px}
+  nav.switch .marca{margin-right:auto;font-weight:900;font-size:20px;letter-spacing:-.01em;color:var(--ink);padding-left:4px}
+  nav.switch a{width:auto;flex-direction:row;gap:8px;min-height:46px;padding:0 13px;border-radius:999px;font-size:14px}
+  nav.switch a svg,nav.switch a .av{width:24px!important;height:24px!important;--s:24px;padding:0;background:none;box-shadow:none;font-size:10px}
+  nav.switch a .av{background:var(--navy)}
+  nav.switch a:not(.on):hover{background:var(--panel)}nav.switch a:not(.on):hover svg{background:none}
+  nav.switch a.on{background:var(--navy);color:#fff}nav.switch a.on svg{background:none}nav.switch a.on .av{box-shadow:0 0 0 2px #fff}
+  .chat{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:900px) and (max-width:1060px){nav.switch .marca{display:none}nav.switch{justify-content:center}}
+@media (max-width:1180px){.tres{grid-template-columns:250px minmax(0,1fr);grid-template-areas:"disc feed" "rank feed";grid-template-rows:auto 1fr;gap:26px}}
+@media (max-width:899px){
+  nav.switch .marca{display:none}
+  header.top{min-height:214px;padding:22px 18px 50px;margin-bottom:20px;border-radius:20px}
+  header.top>div:not(.natal-arvore){max-width:calc(100% - 112px)}
+  header.top h1{font-size:33px}header.top .sub{font-size:14.5px;line-height:1.4}
+  .natal header.top{padding-bottom:50px}
+  .natal .natal-arvore{right:118px;bottom:3px}.natal .natal-arvore img{width:44px}
+  .mascot-btn{width:52px;height:56px}
+}
+@media (max-width:760px){
+  .busca{margin:-28px 8px 20px;border-radius:18px;padding:6px}.busca input[type=search]{font-size:16px;padding:0 8px}.busca button.primary{padding:0 16px}
+  .tres{grid-template-columns:minmax(0,1fr);grid-template-areas:"disc" "feed" "rank";grid-template-rows:none;gap:18px}
+  .f-disc h2,.f-disc label{display:none}
+  .dlist{flex-direction:row;overflow-x:auto;gap:8px;margin:0 -12px 10px;padding:0 12px;scrollbar-width:none}
+  .dlist a{flex:none;max-width:220px;background:var(--panel)}
+  .f-feed .post-row{grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}.f-feed .vote{width:44px}
+  .f-feed .replies{grid-column:2;justify-self:start;display:flex;gap:5px;align-items:baseline;padding:5px 12px}.f-feed .replies b{font-size:14px}
+}
+.replies.sem{white-space:nowrap;font-size:12.5px}
+@media (min-width:761px){.f-feed .post-row{grid-template-columns:48px minmax(0,1fr) 100px}}
+@media (min-width:900px){
+  html:not(.no-forum) header.top h1{font-size:clamp(34px,3.7vw,46px)}
+  html:not(.no-forum) header.top>div:not(.natal-arvore){max-width:62%}
+  html:not(.no-forum) header.top .sub{max-width:66ch}
+}
+@media (max-width:760px){
+  .f-topo h2.geral{display:none}.f-topo .ghost{min-height:44px;flex:1}
+  .f-feed .toggle{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -12px 16px;padding:0 12px}.f-feed .toggle button{flex:none;min-height:42px}
+}
 </style>
 </head>
 <body>
@@ -842,34 +1012,37 @@ header.top .hero-onca{position:absolute;right:34px;bottom:0;height:150px;width:a
 <div class="onb-overlay" id="onbOverlay" hidden></div>
 
 <div class="wrap" id="appWrap" hidden>
+    <nav class="switch" aria-label="Seções">
+    <span class="marca">Fórum da Nutrição</span>
+    <a href="#monitorias" data-sec="monitorias">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" stroke="#2F6B4F" stroke-width="1.8"/><path d="M9 4.5h6v2.5H9z" stroke="#B7912C" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Monitorias
+    </a>
+    <a href="#forum" data-sec="forum">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z" stroke="#2F6B4F" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 9H19a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v2.5L15 17h-4.5a1 1 0 0 1-1-1v-.5" stroke="#B7912C" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      Fórum
+    </a>
+    <a href="#atlas" data-sec="atlas">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="4.6" r="2.3" stroke="#2F6B4F" stroke-width="1.8"/><path d="M6 9.2c2 .8 4 1.1 6 1.1s4-.3 6-1.1M12 10.3v5.2M8.6 21l3.4-5.5 3.4 5.5" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13h4" stroke="#B7912C" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Atlas
+    </a>
+    <a href="#emprestimos" data-sec="emprestimos">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3.5 12 6l3-2.5 4.5 2 1 13.5h-3.2V21H6.7v-1H3.5l1-13.5z" stroke="#2F6B4F" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6v15M9 3.5 8 9l4 2M15 3.5 16 9l-4 2" stroke="#B7912C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Empréstimos
+    </a>
+    <a href="#online" data-sec="online" id="onlineTile">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="#2F6B4F" stroke-width="1.8"/><path d="M3.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="7" r="2.6" class="fill" fill="#2E9E63"/></svg>
+      Online
+    </a>
+    <a href="#perfil" data-sec="perfil" id="meTile">Meu perfil</a>
+  </nav>
   <header class="top">
+    <canvas id="mata" aria-hidden="true"></canvas>
     <div>
-      <p class="eyebrow">Curso de Nutrição da UFPI</p>
       <h1 id="pageTitle">Fórum da Nutrição</h1>
       <p class="sub" id="pageSub"></p>
-      <div class="hero-cta"><button type="button" class="pill solid" data-heroask>Perguntar ao Faminto</button><a class="pill" href="#perfil">Minhas disciplinas</a></div>
     </div>
     <div class="natal-arvore" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="100" height="147"><span class="brilho b1" style="left:49.1%;top:18.4%;--c:#3b7cd7"></span><span class="brilho b2" style="left:38.2%;top:27.5%;--c:#327cdd"></span><span class="brilho b3" style="left:60.1%;top:34.8%;--c:#4082d5"></span><span class="brilho b1" style="left:29.1%;top:42.4%;--c:#3979e4"></span><span class="brilho b2" style="left:51.4%;top:47.1%;--c:#f9c979"></span><span class="brilho b3" style="left:37.9%;top:60.3%;--c:#3877d5"></span><span class="brilho b1" style="left:16.0%;top:76.8%;--c:#3579e0"></span><span class="brilho b2" style="left:86.4%;top:81.3%;--c:#347cd1"></span><span class="brilho b3" style="left:58.6%;top:84.9%;--c:#307ae7"></span><span class="brilho b1" style="left:85.0%;top:89.3%;--c:#3365ff"></span></div>
-    <img class="hero-onca" src="data:image/webp;base64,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" alt="" width="121" height="150">
-    <nav class="switch" aria-label="Seções">
-      <a href="#monitorias" data-sec="monitorias">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" stroke="#2F6B4F" stroke-width="1.8"/><path d="M9 4.5h6v2.5H9z" stroke="#B7912C" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round"/></svg>
-        Monitorias
-      </a>
-      <a href="#forum" data-sec="forum">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z" stroke="#2F6B4F" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 9H19a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v2.5L15 17h-4.5a1 1 0 0 1-1-1v-.5" stroke="#B7912C" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        Fórum
-      </a>
-      <a href="#emprestimos" data-sec="emprestimos">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3.5 12 6l3-2.5 4.5 2 1 13.5h-3.2V21H6.7v-1H3.5l1-13.5z" stroke="#2F6B4F" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6v15M9 3.5 8 9l4 2M15 3.5 16 9l-4 2" stroke="#B7912C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Empréstimos
-      </a>
-      <a href="#online" data-sec="online" id="onlineTile">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="#2F6B4F" stroke-width="1.8"/><path d="M3.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="7" r="2.6" class="fill" fill="#2E9E63"/></svg>
-        Online
-      </a>
-      <a href="#perfil" data-sec="perfil" id="meTile">Meu perfil</a>
-    </nav>
   </header>
 
   <main id="view"><div class="loading">Carregando…</div></main>
@@ -955,7 +1128,7 @@ const MIN=60000;
 
 /* ---------- estado ---------- */
 const st={estoque:{jaleco:0,calculadora:0,tesoura:0},resAtivas:[],resMinhas:[],resReady:false,estReady:false,pres:{},presReady:false,uid:null,isAdmin:false,users:{},posts:[],legacy:[],mon:{},monReady:false,postsReady:false,replies:{},allReplies:[],rkPesos:null,openPid:null,denied:false};
-const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set(),rkTab:'mes',rkOff:0,rkMais:false,rkEdit:false};
+const ui={forumDisc:'',tipo:'',q:'',sort:'media',monDisc:'DNU0055',monCustom:false,newTipo:'duvida',files:[],draft:null,busy:false,onFilter:'todos',onb:null,onbEdit:false,discEdit:false,discFilter:'',openP:new Set(),rkTab:'mes',rkOff:0,rkMais:false,rkEdit:false,novo:false,nPosts:15};
 let unsubs=[], unsubReplies=null;
 
 /* ---------- utilidades ---------- */
@@ -1064,9 +1237,10 @@ function vMonitorias(){
 }
 
 /* ---------- FÓRUM ---------- */
+const semResposta=p=>p.tipo==='duvida'&&!p.legacy&&!p.melhor&&!(p.respostasCount>0);
 function filteredPosts(){
   const q=norm(ui.q);
-  return allPosts().filter(p=>(!ui.forumDisc||p.disc===ui.forumDisc)&&(!ui.tipo||p.tipo===ui.tipo)&&(!q||norm(p.titulo+' '+p.corpo).includes(q))).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return allPosts().filter(p=>(!ui.forumDisc||p.disc===ui.forumDisc)&&(!ui.tipo||(ui.tipo==='sem'?semResposta(p):p.tipo===ui.tipo))&&(!q||norm(p.titulo+' '+p.corpo).includes(q))).sort((a,b)=>(b.ts||0)-(a.ts||0));
 }
 function postRow(p){
   const d=D(p.disc), solved=!!p.melhor, n=p.respostasCount||0;
@@ -1076,7 +1250,7 @@ function postRow(p){
       ${(p.anexos||[]).length?`<span class="clip">${CLIP}${p.anexos.length}</span>`:''}
       ${who(p)}<span>· ${rel(p.ts)}</span></div>
     </div>
-    <div class="replies${solved?' done':''}"><b>${n}</b>${solved?'resolvida':(n===1?'resposta':'respostas')}</div>
+    ${semResposta(p)?'<div class="replies sem">Sem resposta</div>':`<div class="replies${solved?' done':''}"><b>${n}</b>${solved?'resolvida':(n===1?'resposta':'respostas')}</div>`}
   </div>`;
 }
 function filesList(){
@@ -1092,18 +1266,16 @@ function dropZone(id){
     <p class="hint">No Drive, deixe o arquivo como "Qualquer pessoa com o link pode ver". Até 5 anexos no total.</p>
     <div id="fileslist">${filesList()}</div>`;
 }
-function myDiscRow(){
+function discLista(){
   const mine=(st.users[st.uid]?.disciplinas||[]).filter(c=>CURRICULO.some(d=>d.code===c)).map(D).sort((a,b)=>a.p-b.p);
-  if(!mine.length) return '';
-  return `<div class="mydisc"><span class="mylbl">Minhas disciplinas</span><div class="mychips">
-    <a href="#forum" data-allmine class="${!ui.forumDisc?'on':''}">Todas</a>
-    ${mine.map(d=>`<a href="#forum-${d.code}" class="${ui.forumDisc===d.code?'on':''}" title="${esc(cap(d.name))}">${dIcon(d.code,20)}<span>${esc(cap(d.name))}</span></a>`).join('')}</div></div>`;
+  if(ui.forumDisc&&!mine.some(d=>d.code===ui.forumDisc)) mine.unshift(D(ui.forumDisc));
+  const falta=c=>{const n=st.posts.filter(p=>(!c||p.disc===c)&&semResposta(p)).length;return n?`${n} sem resposta`:'nenhuma dúvida em aberto'};
+  return `<nav class="dlist" aria-label="Minhas disciplinas">
+    <a href="#forum" data-allmine class="${!ui.forumDisc?'on':''}"${!ui.forumDisc?' aria-current="true"':''}><span class="todas"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Todas<small>${falta('')}</small></span></a>
+    ${mine.map(d=>`<a href="#forum-${d.code}" class="${ui.forumDisc===d.code?'on':''}"${ui.forumDisc===d.code?' aria-current="true"':''}>${dIcon(d.code,30)}<span>${esc(cap(d.name))}<small>${falta(d.code)}</small></span></a>`).join('')}</nav>`;
 }
 /* ---------- ranking de colaboração (mensal e semestral) ---------- */
 // pontos padrão; o admin pode mudar no próprio site (documento config/ranking)
-// em telas bem largas o ranking fica na margem à esquerda do "Em destaque"
-const RK_LADO=window.matchMedia('(min-width:1720px)');
-RK_LADO.addEventListener('change',()=>{if(st.uid)render(true)});
 const RK_PADRAO={material:.5,dica:2,duvida:1,experiencia:1,resposta:2,melhor:3,voto:1};
 const RK_ROTULO={material:'Publicar material',dica:'Publicar dica',duvida:'Publicar dúvida',experiencia:'Publicar experiência',resposta:'Responder',melhor:'Ter a melhor resposta (a mais)',voto:'Cada voto de outra pessoa'};
 function rkPeso(k){const v=st.rkPesos&&st.rkPesos[k];return typeof v==='number'&&isFinite(v)&&v>=0?v:RK_PADRAO[k]}
@@ -1170,23 +1342,454 @@ function rkEditor(){
     <div class="rk-edit-bt"><button type="button" class="primary" data-rksalvar>Salvar</button><button type="button" data-rkcancelar>Cancelar</button></div>
     <button type="button" class="rk-link" data-rkpadrao>Voltar aos valores padrão</button></div>`;
 }
+/* ---------- ATLAS: geometria do corpo (SVG, viewBox 0 0 400 900, eixo no x = 200) ---------- */
+const AX=200;
+// curva suave passando pelos pontos (Catmull-Rom convertida em Bézier)
+function atSm(p,closed=true){
+  const n=p.length,P=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];
+  let d=`M${p[0][0]},${p[0][1]}`;
+  for(let i=0;i<(closed?n:n-1);i++){const a=P(i-1),b=P(i),c=P(i+1),e=P(i+2);
+    const c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6];
+    d+=`C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c[0]},${c[1]}`}
+  return d+(closed?'Z':'');
+}
+const atM=p=>p.map(([x,y])=>[2*AX-x,y]);           // espelha no eixo do corpo
+const atBoth=p=>[atSm(p),atSm(atM(p))];               // as duas metades
+const atLine=(p)=>atSm(p,false);
+
+// metade esquerda (de quem olha) do tronco, cabeça e pernas, de cima para baixo
+const AT_TRONCO=[[200,20],[180,24],[165,38],[158,60],[158,86],[163,104],[168,116],[175,128],[177,146],[168,157],[152,163],[136,168],
+  [122,176],[113,190],[112,206],[120,222],[127,236],[130,262],[134,298],[144,330],[143,362],[135,396],[131,430],[132,470],[137,530],
+  [146,592],[149,626],[145,662],[146,712],[155,770],[161,812],[160,834],[150,856],[152,872],[184,876],[191,862],[188,826],[186,770],
+  [183,712],[185,660],[189,622],[191,560],[194,500],[200,466]];
+const AT_CORPO=atSm([...AT_TRONCO,...atM(AT_TRONCO).reverse().slice(1)]);
+// braço esquerdo (de quem olha), em posição anatômica (palma para a frente, polegar para fora)
+const AT_BRACO=[[118,182],[104,200],[98,236],[95,290],[91,344],[84,392],[78,440],[74,468],[66,482],[58,500],[60,512],[68,506],
+  [66,530],[68,552],[78,566],[90,560],[96,540],[98,506],[100,478],[106,444],[114,400],[119,356],[124,312],[127,268],[127,232],[124,206]];
+const AT_BRACOS=atBoth(AT_BRACO);
+
+// recorte por faixas (para as regiões do corpo)
+function atFaixa(y0,y1,x0=0,x1=400){return `M${x0},${y0}H${x1}V${y1}H${x0}Z`}
+
+// osso longo: haste com as duas pontas mais largas
+function atOsso(x1,y1,x2,y2,w,e1,e2){
+  const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux;
+  const P=(t,o)=>[+(x1+ux*t+nx*o).toFixed(1),+(y1+uy*t+ny*o).toFixed(1)];
+  return atSm([P(-e1*.7,0),P(0,e1),P(e1*1.6,w),P(L-e2*1.6,w),P(L,e2),P(L+e2*.7,0),P(L,-e2),P(L-e2*1.6,-w),P(e1*1.6,-w),P(0,-e1)]);
+}
+const atEl=(cx,cy,rx,ry,rot=0)=>`M${cx-rx},${cy}a${rx},${ry} 0 1,0 ${2*rx},0a${rx},${ry} 0 1,0 ${-2*rx},0Z`;
+const atRot=(d,cx,cy,a)=>({d,t:`rotate(${a} ${cx} ${cy})`});
+
+/* Cada estrutura: {id, p:[formas]}. Forma = "d" (preenchida), {d,t} (com transformação),
+   {l:"d", w} (traço com largura w), {d, x:'buraco'|'det'} (detalhe sem clique) */
+const atRR=(cx,cy,w,h,r)=>`M${cx-w/2+r},${cy-h/2}H${cx+w/2-r}Q${cx+w/2},${cy-h/2} ${cx+w/2},${cy-h/2+r}V${cy+h/2-r}Q${cx+w/2},${cy+h/2} ${cx+w/2-r},${cy+h/2}H${cx-w/2+r}Q${cx-w/2},${cy+h/2} ${cx-w/2},${cy+h/2-r}V${cy-h/2+r}Q${cx-w/2},${cy-h/2} ${cx-w/2+r},${cy-h/2}Z`;
+const atDup=(f)=>[f(false),f(true)];                       // f(espelhado) → forma; desenha os dois lados
+const atX=(x,m)=>m?2*AX-x:x;
+const atP=(pts,m)=>m?atM(pts):pts;
+
+const AT_CRANIO=[[200,26],[180,29],[167,44],[162,66],[165,86],[171,99],[178,103],[185,110],[192,113],[200,113]];
+const atCranio=()=>atSm([...AT_CRANIO,...atM(AT_CRANIO).reverse().slice(1,-1)]);
+function atCostelas(tras){
+  const out=[];
+  for(let i=0;i<10;i++){const y=176+i*12, ext=Math.max(136,156-i*4);
+    for(const m of [false,true]){
+      const pts=tras?[[197,y-4],[184,y-6],[160,y-2],[ext+2,y+8],[ext-1,y+24]]
+        :(i<7?[[194,y],[178,y-3],[158,y+1],[ext+1,y+12],[ext-1,y+26]]:[[180+(i-7)*-6,y+6+(i-7)*4],[164,y+4],[ext+1,y+14],[ext,y+26]]);
+      out.push({l:atLine(atP(pts,m)),w:4.4})}}
+  return out;
+}
+function atVertebras(y0,y1,n,w0,w1,proc){const out=[],h=(y1-y0)/n;
+  for(let i=0;i<n;i++){const w=w0+(w1-w0)*i/(n-1||1),cy=y0+h*i+h/2;out.push(atRR(AX,cy,w,h-2.4,2.5));if(proc)out.push({d:atRR(AX,cy+1,3.2,h-3,1.5),x:'det'})}
+  return out;
+}
+function atMao(m){const X=x=>atX(x,m);
+  return [atEl(X(86),478,11,8),
+    ...[[80,488,70,550],[85,489,77,558],[90,489,84,556],[94,487,91,548]].map(([a,b,c,d])=>({l:atLine([[X(a),b],[X((a+c)/2),(b+d)/2],[X(c),d]]),w:3.3})),
+    {l:atLine([[X(78),482],[X(68),492],[X(62),506]]),w:3.6}];
+}
+function atPe(m,tras){const X=x=>atX(x,m);
+  return tras?[atSm(atP([[162,816],[184,814],[188,834],[186,860],[178,872],[164,870],[158,850]],m))]
+    :[atSm(atP([[162,816],[178,813],[190,820],[192,848],[190,868],[176,872],[158,870],[153,858],[157,834]],m)),
+      ...[160,167,174,181,187].map((x,i)=>({d:atLine([[X(x+1),842],[X(x),866]]),x:'det'}))];
+}
+const atOssosMembros=(tras)=>[
+  {id:'umero',p:atDup(m=>({d:atOsso(atX(118,m),198,atX(104,m),346,5,9,10)}))},
+  {id:'radio',p:atDup(m=>atOsso(atX(98,m),358,atX(80,m),462,3,5,6))},
+  {id:'ulna',p:atDup(m=>atOsso(atX(110,m),352,atX(94,m),466,3,6,4))},
+  {id:'ossos-mao',p:[...atMao(false),...atMao(true)]},
+  {id:'femur',p:[...atDup(m=>atOsso(atX(156,m),446,atX(174,m),606,5.5,9,11)),...atDup(m=>atEl(atX(166,m),438,8,8))]},
+  {id:'tibia',p:atDup(m=>atOsso(atX(178,m),636,atX(180,m),812,5,10,7))},
+  {id:'fibula',p:atDup(m=>atOsso(atX(160,m),640,atX(166,m),808,2.6,4.5,4))},
+  {id:'ossos-pe',p:[...atPe(false,tras),...atPe(true,tras)]},
+];
+const AT_ILIO=[[196,404],[180,398],[160,391],[146,397],[140,413],[146,429],[159,439],[168,448],[176,458],[188,461],[196,457]];
+const AT_GEO={frente:{},costas:{}};
+AT_GEO.frente.ossos=[
+  {id:'costelas',p:atCostelas(false)},
+  {id:'coluna',p:[...atVertebras(130,160,3,12,13),...atVertebras(300,400,5,18,22)]},
+  {id:'pelve',p:[atSm(AT_ILIO),atSm(atM(AT_ILIO)),{d:atEl(178,446,6,7),x:'buraco'},{d:atEl(222,446,6,7),x:'buraco'}]},
+  {id:'sacro',p:[atSm([[188,404],[212,404],[206,428],[200,440],[194,428]])]},
+  {id:'cranio',p:[atCranio(),{d:atEl(185,72,9,8),x:'buraco'},{d:atEl(215,72,9,8),x:'buraco'},{d:'M200,80L194,96H206Z',x:'buraco'}]},
+  {id:'mandibula',p:[atSm([[200,128],[186,126],[176,119],[170,104],[175,100],[181,110],[190,115],[200,116],[210,115],[219,110],[225,100],[230,104],[224,119],[214,126]])]},
+  {id:'clavicula',p:atDup(m=>({l:atLine(atP([[194,166],[176,165],[154,170],[126,180]],m)),w:7}))},
+  {id:'esterno',p:[atSm([[200,165],[190,167],[191,182],[194,188],[194,240],[198,258],[200,263],[202,258],[206,240],[206,188],[209,182],[210,167]])]},
+  ...atOssosMembros(false),
+  {id:'patela',p:atDup(m=>atEl(atX(174,m),620,8,10))},
+];
+AT_GEO.costas.ossos=[
+  {id:'costelas',p:atCostelas(true)},
+  {id:'escapula',p:atDup(m=>atSm(atP([[164,182],[146,180],[130,186],[128,196],[140,234],[152,262],[160,250],[164,214]],m))).concat(atDup(m=>({d:atLine(atP([[162,196],[146,192],[128,190]],m)),x:'det'})))},
+  {id:'coluna',p:[...atVertebras(124,162,7,11,13,true),...atVertebras(164,300,12,13,17,true),...atVertebras(302,400,5,19,23,true)]},
+  {id:'pelve',p:[atSm(AT_ILIO),atSm(atM(AT_ILIO))]},
+  {id:'sacro',p:[atSm([[184,402],[216,402],[211,430],[203,452],[197,452],[189,430]]),{d:atSm([[197,454],[203,454],[201,466],[199,466]]),x:'det'}]},
+  {id:'cranio',p:[atCranio(),{d:atLine([[172,56],[200,48],[228,56]]),x:'det'}]},
+  ...atOssosMembros(true),
+];
+
+// fibras do músculo (linhas de detalhe sem clique)
+const atFib=(lines,m)=>lines.map(l=>({d:atLine(atP(l,m)),x:'fib'}));
+const atMusc=(pts,fib)=>atDup(m=>atSm(atP(pts,m))).concat(fib?[...atFib(fib,false),...atFib(fib,true)]:[]);
+const AT_DELTOIDE=[[140,170],[124,174],[110,186],[102,208],[101,234],[106,250],[114,232],[122,206],[134,186],[146,178]];
+const AT_MUSC_BRACO={
+  antebracoF:[[101,352],[92,372],[84,404],[78,440],[80,462],[90,466],[100,440],[110,404],[118,370],[116,352]],
+};
+AT_GEO.frente.musculos=[
+  {id:'esternocleidomastoideo',p:atMusc([[174,114],[178,124],[186,140],[194,158],[198,166],[190,166],[184,152],[176,134],[171,120]])},
+  {id:'peitoral',p:atMusc([[198,170],[180,168],[160,170],[142,176],[128,190],[122,206],[130,214],[146,232],[164,244],[184,248],[198,244]],
+     [[[192,190],[136,196]],[[192,214],[134,206]],[[190,236],[140,214]]])},
+  {id:'deltoide',p:atMusc(AT_DELTOIDE,[[[132,182],[108,214]],[[122,188],[104,230]]])},
+  {id:'biceps',p:atMusc([[118,236],[110,250],[104,276],[101,306],[103,332],[108,344],[114,334],[118,304],[122,272],[123,248]],[[[114,250],[106,330]]])},
+  {id:'flexores-antebraco',p:atMusc(AT_MUSC_BRACO.antebracoF,[[[108,370],[86,450]],[[100,372],[82,446]]])},
+  {id:'reto-abdome',p:atMusc([[198,252],[184,254],[178,290],[176,340],[178,390],[184,428],[192,446],[198,448]],
+     [[[178,292],[198,292]],[[177,334],[198,334]],[[178,376],[198,376]]])},
+  {id:'obliquo-externo',p:atMusc([[176,252],[160,248],[146,258],[136,286],[140,324],[146,350],[140,382],[148,404],[166,420],[182,428],[178,392],[175,340],[176,290]],
+     [[[170,262],[146,300]],[[172,300],[146,338]],[[172,340],[150,380]]])},
+  {id:'quadriceps',p:atMusc([[146,446],[138,470],[136,520],[142,570],[152,604],[166,618],[180,612],[184,590],[176,560],[166,520],[156,476]],
+     [[[150,480],[160,600]],[[142,520],[150,590]]])},
+  {id:'sartorio',p:atMusc([[150,432],[144,440],[152,480],[166,540],[178,590],[186,616],[192,612],[184,580],[172,530],[160,474]])},
+  {id:'adutores',p:atMusc([[166,470],[172,462],[188,470],[194,486],[192,520],[188,560],[184,540],[176,510],[168,486]])},
+  {id:'tibial-anterior',p:atMusc([[164,650],[158,672],[160,720],[166,768],[172,800],[178,804],[178,770],[174,720],[172,670]])},
+  {id:'gastrocnemio',p:atMusc([[186,660],[184,690],[184,730],[186,750],[190,720],[190,680]])},
+];
+AT_GEO.costas.musculos=[
+  {id:'deltoide',p:atMusc(AT_DELTOIDE,[[[132,182],[108,214]],[[122,188],[104,230]]])},
+  {id:'latissimo',p:atMusc([[200,300],[184,262],[170,226],[152,210],[136,206],[128,224],[132,262],[138,300],[146,334],[160,360],[180,376],[200,380]],
+     [[[190,300],[140,240]],[[194,340],[146,288]],[[190,370],[152,330]]])},
+  {id:'trapezio',p:atMusc([[200,104],[190,112],[184,132],[176,150],[150,164],[128,176],[150,186],[170,206],[184,240],[196,290],[200,300]],
+     [[[192,130],[150,172]],[[194,180],[154,186]],[[196,240],[176,206]]])},
+  {id:'triceps',p:atMusc([[126,236],[118,250],[110,276],[104,308],[102,334],[108,348],[118,338],[124,304],[127,270],[128,246]],[[[118,256],[108,334]]])},
+  {id:'extensores-antebraco',p:atMusc(AT_MUSC_BRACO.antebracoF,[[[108,370],[86,450]],[[100,372],[82,446]]])},
+  {id:'gluteo',p:atMusc([[198,404],[178,398],[156,402],[140,418],[136,444],[144,470],[162,484],[182,484],[198,474]],[[[192,418],[146,452]],[[194,446],[154,474]]])},
+  {id:'isquiotibiais',p:atMusc([[144,486],[138,520],[142,566],[150,600],[160,618],[170,612],[178,620],[186,606],[190,560],[190,516],[184,490],[164,490]],
+     [[[164,500],[160,606]],[[178,500],[180,600]]])},
+  {id:'gastrocnemio',p:atMusc([[150,652],[146,680],[148,712],[156,740],[168,750],[180,742],[186,712],[188,680],[186,652],[172,640],[160,642]],[[[167,650],[168,746]]])},
+  {id:'tendao-calcaneo',p:atMusc([[168,746],[170,790],[171,820],[177,822],[178,790],[180,746]])},
+];
+
+// ---------- órgãos (frente). Nas costas os mesmos órgãos aparecem espelhados, com outra ordem de camadas ----------
+const AT_ORG={
+  cerebro:[atSm([[200,32],[178,36],[166,50],[164,68],[170,80],[186,84],[200,82],[214,84],[230,80],[236,68],[234,50],[222,36]])],
+  cerebroDet:[[[200,34],[200,82]],[[176,48],[190,58],[180,70]],[[222,46],[212,58],[222,70]],[[168,66],[182,62]],[[232,64],[218,62]]],
+  cerebelo:[atSm([[184,84],[200,80],[216,84],[220,94],[206,100],[194,100],[180,94]])],
+  tireoide:[atSm([[200,150],[194,146],[188,144],[186,152],[190,160],[196,158],[200,156],[204,158],[210,160],[214,152],[212,144],[206,146]])],
+  traqueia:[atSm([[196,134],[204,134],[204,206],[196,206]])],
+  esofago:[{l:atLine([[204,132],[206,200],[210,260],[214,302]]),w:7}],
+  pulmaoD:[atSm([[192,184],[178,176],[162,184],[150,204],[142,236],[138,272],[140,296],[156,292],[174,286],[188,280],[192,250],[190,214]])],
+  pulmaoE:[atSm([[208,184],[222,176],[238,184],[250,204],[258,236],[262,272],[260,296],[244,294],[228,290],[222,270],[214,256],[210,230]])],
+  coracao:[atSm([[200,214],[212,206],[226,210],[236,226],[234,250],[222,270],[206,282],[196,276],[186,256],[186,236],[192,222]])],
+  coracaoDet:[[[200,214],[204,198],[214,192]],[[212,224],[206,270]]],
+  diafragma:[atSm([[138,300],[150,284],[172,278],[200,286],[228,278],[250,284],[262,300],[262,306],[248,292],[228,286],[200,294],[172,286],[152,292],[138,306]])],
+  figado:[atSm([[140,304],[160,294],[188,292],[214,296],[232,300],[240,310],[222,322],[196,336],[170,348],[150,346],[140,330]])],
+  vesicula:[atSm([[176,340],[184,336],[188,346],[184,358],[178,356]])],
+  baco:[atSm([[248,306],[260,312],[264,330],[256,348],[246,340],[244,322]])],
+  estomago:[atSm([[212,302],[226,298],[242,304],[254,320],[256,342],[246,360],[228,368],[210,366],[198,358],[202,348],[216,350],[232,344],[238,330],[230,316],[218,312]])],
+  pancreas:[atSm([[176,362],[196,360],[220,358],[244,352],[256,354],[250,364],[226,370],[204,374],[184,376],[174,372]])],
+  rinsF:[...atDup(m=>atSm(atP([[168,346],[158,354],[154,372],[158,392],[168,398],[176,392],[174,382],[178,372],[176,358]],m)))],
+  suprarrenais:[...atDup(m=>atSm(atP([[164,342],[172,334],[178,342],[174,348],[166,348]],m)))],
+  intDelgado:[atSm([[176,382],[196,378],[220,380],[234,390],[236,412],[230,432],[212,442],[190,442],[172,434],[166,414],[168,394]])],
+  intDelgadoDet:[[[178,392],[196,388],[214,394],[228,392]],[[172,408],[190,402],[206,410],[224,404],[232,412]],[[174,422],[192,416],[210,424],[228,418]],[[184,434],[200,430],[218,436]]],
+  intGrosso:[{l:atLine([[162,446],[158,420],[158,392],[162,376],[180,370],[206,372],[230,370],[244,374],[246,396],[244,424],[236,442],[218,450],[206,452],[202,470]]),w:15}],
+  apendice:[{l:atLine([[160,452],[156,462],[158,470]]),w:4}],
+  bexiga:[atSm([[200,446],[188,450],[184,462],[192,472],[200,474],[208,472],[216,462],[212,450]])],
+};
+const atDet=(ls)=>ls.map(l=>({d:atLine(l),x:'det'}));
+const O=AT_ORG;
+AT_GEO.frente.orgaos=[
+  {id:'rins',p:O.rinsF},{id:'suprarrenais',p:O.suprarrenais},{id:'esofago',p:O.esofago},{id:'pancreas',p:O.pancreas},{id:'baco',p:O.baco},
+  {id:'diafragma',p:O.diafragma},{id:'pulmoes',p:[...O.pulmaoD,...O.pulmaoE]},{id:'traqueia',p:[...O.traqueia,...atDet([[[196,146],[204,146]],[[196,158],[204,158]],[[196,170],[204,170]],[[196,182],[204,182]],[[196,194],[204,194]]])]},
+  {id:'coracao',p:[...O.coracao,...atDet(O.coracaoDet)]},{id:'figado',p:O.figado},{id:'vesicula',p:O.vesicula},{id:'estomago',p:O.estomago},
+  {id:'intestino-delgado',p:[...O.intDelgado,...atDet(O.intDelgadoDet)]},{id:'intestino-grosso',p:O.intGrosso},{id:'apendice',p:O.apendice},
+  {id:'bexiga',p:O.bexiga},{id:'tireoide',p:O.tireoide},{id:'cerebro',p:[...O.cerebro,...atDet(O.cerebroDet)]},
+];
+// nas costas: mesmas formas espelhadas (o lado direito do corpo passa para a direita de quem olha)
+AT_GEO.costas.orgaos=[
+  {id:'intestino-delgado',p:O.intDelgado},{id:'intestino-grosso',p:O.intGrosso},{id:'estomago',p:O.estomago},{id:'figado',p:O.figado},
+  {id:'baco',p:O.baco},{id:'diafragma',p:O.diafragma},{id:'coracao',p:O.coracao},{id:'esofago',p:O.esofago},{id:'pulmoes',p:[...O.pulmaoD,...O.pulmaoE]},
+  {id:'rins',p:O.rinsF},{id:'suprarrenais',p:O.suprarrenais},{id:'cerebro',p:[...O.cerebro,...atDet(O.cerebroDet)]},{id:'cerebelo',p:O.cerebelo},
+];
+AT_GEO.costas.espelharOrgaos=true;
+const AT_COR={cerebro:'#EDB3C1',cerebelo:'#E59AAE',tireoide:'#C98BB9',traqueia:'#D8E3EC',esofago:'#E7B08F',pulmoes:'#F1A9A0',coracao:'#C9545A',
+  diafragma:'#D98C7E',figado:'#A9543F',vesicula:'#7FAE5C',baco:'#8E4A6B',estomago:'#E9A16F',pancreas:'#EFC77E',rins:'#B95D52',suprarrenais:'#E8B04D',
+  'intestino-delgado':'#F0B7A4','intestino-grosso':'#D2A174',apendice:'#D2A174',bexiga:'#E8D36A'};
+
+
+/* ---------- ATLAS: textos de cada estrutura ---------- */
+// n: nome · o: outros nomes · s: sistema · d: o que é e onde fica · f: função · c: curiosidade
+const AT_CAMADAS={
+  pele:{nome:'Pele',cor:'#E2B796',intro:'A pele é o maior órgão do corpo: protege contra microrganismos, perda de água e raios ultravioleta, ajuda a controlar a temperatura e produz vitamina D com a luz do sol. Nesta camada, toque numa região do corpo para conhecer o nome dela.',titulo:'Regiões do corpo'},
+  ossos:{nome:'Ossos',cor:'#D9C79A',intro:'O esqueleto adulto tem cerca de 206 ossos. Eles sustentam o corpo, protegem órgãos, servem de alavanca para os músculos, guardam cálcio e fósforo e, na medula óssea vermelha, produzem as células do sangue.',titulo:'Sistema esquelético'},
+  musculos:{nome:'Músculos',cor:'#E58F87',intro:'Os músculos esqueléticos (mais de 600) se prendem aos ossos por tendões e produzem os movimentos voluntários e a postura. Aqui aparecem os principais músculos superficiais.',titulo:'Sistema muscular'},
+  orgaos:{nome:'Órgãos',cor:'#C9545A',intro:'As vísceras ficam protegidas nas cavidades do corpo: o encéfalo no crânio, coração e pulmões no tórax e os órgãos digestórios, urinários e endócrinos no abdome e na pelve.',titulo:'Órgãos internos'},
+};
+const AT_INFO={
+  // ----- regiões do corpo (camada Pele) -----
+  'r-cabeca':{n:'Cabeça',o:'região cefálica',s:'Região do corpo',d:'Parte mais alta do corpo, dividida em crânio e face. Abriga o encéfalo e os órgãos dos sentidos.',f:'A pele do couro cabeludo é rica em folículos pilosos e glândulas sebáceas; a das pálpebras é a mais fina do corpo.'},
+  'r-pescoco':{n:'Pescoço',o:'região cervical; atrás, nuca',s:'Região do corpo',d:'Liga a cabeça ao tronco. Por ele passam a traqueia, o esôfago, grandes vasos sanguíneos e a medula espinal.',f:'Na frente dá para palpar a laringe (o "pomo de Adão") e, ao lado dela, o pulso da artéria carótida.'},
+  'r-torax':{n:'Tórax',o:'região torácica, peito',s:'Região do corpo',d:'Parte de cima do tronco, envolvida pela caixa torácica (costelas, esterno e vértebras torácicas).',f:'Abriga o coração e os pulmões. As mamas ficam sobre a parede do tórax.'},
+  'r-abdome':{n:'Abdome',o:'região abdominal, barriga',s:'Região do corpo',d:'Parte do tronco entre o tórax e a pelve. O diafragma separa o abdome do tórax.',f:'Abriga a maior parte dos órgãos digestórios. Para localizar dores e órgãos, o abdome é dividido em quatro quadrantes ou em nove regiões.',c:'O umbigo é a cicatriz deixada pelo cordão umbilical.'},
+  'r-pelve':{n:'Pelve e virilha',o:'região pélvica e inguinal',s:'Região do corpo',d:'Parte mais baixa do tronco, entre o abdome e as coxas.',f:'Contém a bexiga, o reto e os órgãos reprodutores. Pela virilha passam vasos e nervos que vão para a coxa.'},
+  'r-dorso':{n:'Dorso',o:'região dorsal, costas',s:'Região do corpo',d:'Face de trás do tórax, sobre as escápulas e a coluna torácica.',f:'Ali ficam músculos que movem os ombros e mantêm a postura, como o trapézio e o latíssimo do dorso.'},
+  'r-lombar':{n:'Região lombar',o:'lombo',s:'Região do corpo',d:'Parte baixa das costas, entre as costelas e a pelve, sobre as vértebras lombares.',f:'Os rins ficam logo à frente dos músculos desta região, um de cada lado da coluna.',c:'A dor lombar é uma das queixas de saúde mais comuns no mundo.'},
+  'r-gluteo':{n:'Região glútea',o:'nádegas',s:'Região do corpo',d:'Região de trás do quadril, formada principalmente pelos músculos glúteos e por gordura.',f:'A parte de cima e de fora da nádega é usada para aplicar injeções intramusculares, longe do nervo isquiático.'},
+  'r-braco':{n:'Braço',o:'região braquial',s:'Região do corpo',d:'Segmento do membro superior entre o ombro e o cotovelo, com um único osso, o úmero.',f:'Na frente fica o bíceps e atrás, o tríceps. No braço se medem a circunferência do braço e a dobra cutânea do tríceps.'},
+  'r-antebraco':{n:'Antebraço',o:'região antebraquial',s:'Região do corpo',d:'Segmento entre o cotovelo e o punho, com dois ossos: rádio e ulna.',f:'Na face anterior do punho fica o pulso da artéria radial, o mais usado para medir a frequência cardíaca.'},
+  'r-mao':{n:'Mão',s:'Região do corpo',d:'Parte final do membro superior: punho, palma (ou dorso) e dedos.',f:'A pele da palma é grossa, sem pelos e cheia de glândulas de suor; as cristas formam as impressões digitais.',c:'As impressões digitais são únicas: nem gêmeos idênticos têm as mesmas.'},
+  'r-coxa':{n:'Coxa',o:'região femoral',s:'Região do corpo',d:'Segmento do membro inferior entre o quadril e o joelho, com um único osso, o fêmur.',f:'Concentra grandes músculos: quadríceps na frente, isquiotibiais atrás e adutores na face interna.'},
+  'r-joelho':{n:'Joelho',o:'região do joelho',s:'Região do corpo',d:'Região da articulação entre fêmur, tíbia e patela.',f:'É a maior articulação do corpo; tem meniscos e ligamentos que a estabilizam.'},
+  'r-poplitea':{n:'Fossa poplítea',o:'"dobra de trás do joelho"',s:'Região do corpo',d:'Depressão em forma de losango atrás do joelho.',f:'Por ela passam a artéria e a veia poplíteas e o nervo isquiático já dividido; ali se sente o pulso poplíteo.'},
+  'r-perna':{n:'Perna',o:'região crural; atrás, panturrilha (região sural)',s:'Região do corpo',d:'Segmento entre o joelho e o tornozelo, com dois ossos: tíbia e fíbula.',f:'Na frente, a tíbia fica logo sob a pele (a "canela"); atrás, a panturrilha é formada pelo gastrocnêmio e pelo sóleo.'},
+  'r-pe':{n:'Pé',s:'Região do corpo',d:'Parte final do membro inferior: tornozelo, calcanhar, planta, dorso e dedos.',f:'A pele da planta é a mais grossa do corpo, adaptada ao atrito de andar.',c:'O pé tem três arcos que distribuem o peso e funcionam como amortecedores.'},
+  // ----- ossos -----
+  cranio:{n:'Crânio',o:'ossos do crânio: frontal, parietais, temporais, occipital, esfenoide, etmoide',s:'Sistema esquelético',d:'Conjunto de ossos da cabeça. No adulto, eles ficam unidos por articulações fixas chamadas suturas.',f:'Protege o encéfalo e os órgãos dos sentidos e dá apoio aos músculos da face e da mastigação.',c:'Ao nascer, os ossos do crânio ainda não estão soldados: as "moleiras" (fontanelas) permitem a passagem da cabeça no parto.'},
+  mandibula:{n:'Mandíbula',s:'Sistema esquelético',d:'Osso em forma de U onde ficam os dentes de baixo. Articula-se com o osso temporal na articulação temporomandibular (ATM).',f:'Abre e fecha a boca na mastigação e na fala.',c:'É o maior e mais forte osso da face e o único osso móvel da cabeça.'},
+  clavicula:{n:'Clavícula',s:'Sistema esquelético',d:'Osso longo em forma de S, deitado na horizontal entre o esterno e a escápula.',f:'Funciona como uma escora que mantém o ombro afastado do tronco e passa forças do braço para o esqueleto do tronco.',c:'É um dos ossos que mais se fraturam, sobretudo em quedas com o braço estendido.'},
+  esterno:{n:'Esterno',s:'Sistema esquelético',d:'Osso chato no meio do peito, formado por manúbrio, corpo e processo xifoide. As costelas se ligam a ele pelas cartilagens costais.',f:'Fecha a caixa torácica pela frente e protege o coração e os grandes vasos.',c:'Mantém medula óssea vermelha na vida adulta; por isso pode ser usado para colher amostras de medula.'},
+  costelas:{n:'Costelas',s:'Sistema esquelético',d:'São 12 pares de ossos curvos. Os 7 primeiros (verdadeiras) se ligam direto ao esterno; os pares 8 a 10 (falsas) se ligam por cartilagem; os pares 11 e 12 (flutuantes) não chegam à frente.',f:'Formam a caixa torácica, que protege coração e pulmões e se expande a cada respiração.',c:'Atrás, todas as costelas se articulam com as vértebras torácicas.'},
+  coluna:{n:'Coluna vertebral',o:'espinha dorsal',s:'Sistema esquelético',d:'Eixo do corpo formado por 33 vértebras: 7 cervicais, 12 torácicas, 5 lombares, o sacro (5 fundidas) e o cóccix (cerca de 4 fundidas). Entre as vértebras ficam os discos intervertebrais.',f:'Sustenta a cabeça e o tronco, permite curvar e girar o tronco e protege a medula espinal.',c:'Vista de lado, a coluna tem curvas (lordoses e cifoses) que funcionam como uma mola e amortecem impactos.'},
+  escapula:{n:'Escápula',o:'omoplata',s:'Sistema esquelético',d:'Osso chato e triangular na parte de trás do ombro, apoiado sobre as costelas.',f:'Forma a cavidade onde se encaixa a cabeça do úmero e serve de ancoragem para os músculos do ombro.',c:'Não se prende às costelas por articulação: desliza sobre músculos, o que dá ao ombro a maior amplitude de movimento do corpo.'},
+  umero:{n:'Úmero',s:'Sistema esquelético',d:'Osso longo do braço, entre o ombro e o cotovelo.',f:'Articula-se com a escápula no ombro e com o rádio e a ulna no cotovelo, servindo de alavanca para os movimentos do braço.',c:'O choque que sentimos ao bater o cotovelo vem do nervo ulnar, que passa rente ao úmero.'},
+  radio:{n:'Rádio',s:'Sistema esquelético',d:'Osso do antebraço do lado do polegar (lateral).',f:'Gira em torno da ulna, permitindo virar a palma da mão para cima e para baixo (supinação e pronação).',c:'A fratura da ponta do rádio, perto do punho, é das mais comuns em quedas com a mão apoiada no chão.'},
+  ulna:{n:'Ulna',o:'cúbito',s:'Sistema esquelético',d:'Osso do antebraço do lado do dedo mínimo (medial).',f:'Forma a parte principal da articulação do cotovelo e serve de eixo para o rádio girar.',c:'A ponta do cotovelo que apoiamos na mesa é o olécrano, parte da ulna.'},
+  'ossos-mao':{n:'Ossos da mão',s:'Sistema esquelético',d:'São 27 ossos: 8 do carpo (punho), 5 metacarpais (palma) e 14 falanges (dedos).',f:'Dão estrutura à mão e permitem movimentos finos, como escrever e pinçar objetos.',c:'O polegar tem só 2 falanges; os outros dedos têm 3.'},
+  pelve:{n:'Pelve',o:'ossos do quadril: ílio, ísquio e púbis',s:'Sistema esquelético',d:'Anel de ossos formado pelos dois ossos do quadril e pelo sacro. Cada osso do quadril resulta da fusão de ílio, ísquio e púbis.',f:'Passa o peso do tronco para as pernas e protege a bexiga, o reto e os órgãos reprodutores.',c:'A pelve feminina costuma ser mais larga e arredondada, adaptada à gestação e ao parto.'},
+  sacro:{n:'Sacro e cóccix',s:'Sistema esquelético',d:'O sacro é um osso triangular formado por 5 vértebras fundidas, encaixado entre os ossos do quadril. Abaixo dele fica o cóccix.',f:'Liga a coluna à pelve e transmite o peso do tronco; o cóccix dá apoio a músculos e ligamentos do assoalho pélvico.',c:'O cóccix é considerado um vestígio da cauda dos nossos ancestrais.'},
+  femur:{n:'Fêmur',s:'Sistema esquelético',d:'Osso da coxa, entre o quadril e o joelho. A cabeça arredondada encaixa-se no acetábulo da pelve.',f:'Sustenta o peso do corpo em pé e na marcha.',c:'É o maior e mais resistente osso do corpo humano.'},
+  patela:{n:'Patela',o:'rótula',s:'Sistema esquelético',d:'Osso pequeno e triangular na frente do joelho, preso dentro do tendão do quadríceps.',f:'Protege a frente do joelho e aumenta a força de alavanca do quadríceps para esticar a perna.',c:'É o maior osso sesamoide do corpo, ou seja, um osso que se forma dentro de um tendão.'},
+  tibia:{n:'Tíbia',s:'Sistema esquelético',d:'Osso mais grosso da perna, do lado de dentro (medial). A "canela" é a borda da tíbia logo sob a pele.',f:'Sustenta quase todo o peso que desce do fêmur até o pé.',c:'A saliência do lado de dentro do tornozelo é o maléolo medial, a ponta da tíbia.'},
+  fibula:{n:'Fíbula',o:'perônio',s:'Sistema esquelético',d:'Osso fino do lado de fora (lateral) da perna, paralelo à tíbia.',f:'Serve de inserção para músculos e forma o lado de fora do tornozelo; quase não sustenta peso.',c:'A saliência do lado de fora do tornozelo é o maléolo lateral, a ponta da fíbula.'},
+  'ossos-pe':{n:'Ossos do pé',s:'Sistema esquelético',d:'São 26 ossos: 7 do tarso (entre eles o calcâneo, no calcanhar), 5 metatarsais e 14 falanges.',f:'Sustentam o corpo, formam os arcos do pé e absorvem o impacto ao andar e correr.',c:'O calcâneo é o maior osso do pé e recebe o tendão do calcâneo (de Aquiles).'},
+  // ----- músculos -----
+  esternocleidomastoideo:{n:'Esternocleidomastóideo',s:'Sistema muscular',d:'Músculo do pescoço que vai do esterno e da clavícula até o processo mastoide, atrás da orelha.',f:'Gira e inclina a cabeça; os dois juntos dobram o pescoço. Também ajuda na inspiração forçada.',c:'O nome descreve onde ele se prende: esterno, clavícula e mastoide.'},
+  peitoral:{n:'Peitoral maior',s:'Sistema muscular',d:'Músculo grande, em leque, na frente do tórax, que vai do esterno e da clavícula até o úmero.',f:'Aproxima o braço do corpo, gira-o para dentro e leva-o para a frente, como ao abraçar ou empurrar.',c:'Embaixo dele fica o peitoral menor, menor e mais profundo.'},
+  deltoide:{n:'Deltoide',s:'Sistema muscular',d:'Músculo triangular que cobre o ombro e dá a ele o contorno arredondado.',f:'Levanta o braço para o lado (abdução) e ajuda a levá-lo para a frente e para trás.',c:'O nome vem da letra grega delta (Δ), pela forma de triângulo. É um local comum de aplicação de vacinas.'},
+  biceps:{n:'Bíceps braquial',s:'Sistema muscular',d:'Músculo da frente do braço, com duas cabeças que se unem num tendão preso ao rádio.',f:'Dobra o cotovelo (flexão) e vira a palma da mão para cima (supinação).',c:'"Bíceps" quer dizer "duas cabeças".'},
+  'flexores-antebraco':{n:'Flexores do antebraço',s:'Sistema muscular',d:'Grupo de músculos na face anterior do antebraço, com tendões que passam pelo punho até a mão.',f:'Dobram o punho e os dedos e dão força para agarrar objetos.',c:'A força de preensão da mão, medida com um dinamômetro, depende muito destes músculos.'},
+  'reto-abdome':{n:'Reto do abdome',s:'Sistema muscular',d:'Par de músculos verticais na frente do abdome, das costelas até o púbis, cortados por faixas tendíneas.',f:'Dobra o tronco para a frente e aumenta a pressão dentro do abdome ao tossir, evacuar e no parto.',c:'As faixas tendíneas é que desenham os "gominhos" de um abdome definido.'},
+  'obliquo-externo':{n:'Oblíquo externo do abdome',s:'Sistema muscular',d:'Músculo largo na lateral do abdome, com fibras que descem em diagonal em direção à linha média.',f:'Gira e inclina o tronco e comprime o abdome.',c:'Suas fibras seguem a mesma direção das mãos de quem as coloca nos bolsos da frente.'},
+  quadriceps:{n:'Quadríceps femoral',s:'Sistema muscular',d:'Grupo de quatro músculos na frente da coxa (reto femoral e vastos lateral, medial e intermédio) que se unem no tendão da patela.',f:'Estica o joelho; é essencial para ficar de pé, subir escadas e chutar.',c:'É um dos músculos mais volumosos do corpo.'},
+  sartorio:{n:'Sartório',s:'Sistema muscular',d:'Músculo em forma de fita que cruza a coxa na diagonal, do quadril até a parte interna do joelho.',f:'Dobra o quadril e o joelho e gira a coxa para fora, como ao sentar de pernas cruzadas.',c:'É o músculo mais longo do corpo. O nome vem de "sartor", alfaiate, pela posição em que os alfaiates costuravam.'},
+  adutores:{n:'Adutores da coxa',s:'Sistema muscular',d:'Grupo de músculos na face interna da coxa.',f:'Aproximam uma coxa da outra (adução) e estabilizam a pelve ao caminhar.',c:'São muito exigidos em quem anda a cavalo, para se manter firme na sela.'},
+  'tibial-anterior':{n:'Tibial anterior',s:'Sistema muscular',d:'Músculo na frente da perna, ao lado da tíbia, cujo tendão vai até o pé.',f:'Levanta a ponta do pé (dorsiflexão), evitando que ela arraste no chão ao andar.',c:'Está entre os músculos envolvidos na "canelite" de quem começa a correr.'},
+  gastrocnemio:{n:'Gastrocnêmio',o:'"batata da perna", panturrilha',s:'Sistema muscular',d:'Músculo da panturrilha com duas cabeças, que termina no tendão do calcâneo.',f:'Fica na ponta dos pés (flexão plantar) e ajuda a dobrar o joelho; dá impulso ao andar e saltar.',c:'Junto com o sóleo, que fica por baixo dele, forma o tríceps sural.'},
+  trapezio:{n:'Trapézio',s:'Sistema muscular',d:'Músculo largo e plano no pescoço e nas costas; os dois lados juntos formam um losango.',f:'Move e estabiliza a escápula: eleva os ombros, aproxima as escápulas e ajuda a estender a cabeça.',c:'É o músculo que usamos para "encolher os ombros".'},
+  latissimo:{n:'Latíssimo do dorso',o:'grande dorsal',s:'Sistema muscular',d:'Músculo mais largo das costas, que vai da parte baixa da coluna e da pelve até o úmero.',f:'Puxa o braço para baixo e para trás, como ao remar ou fazer barra.',c:'"Latíssimo" quer dizer "o mais largo".'},
+  triceps:{n:'Tríceps braquial',s:'Sistema muscular',d:'Músculo da parte de trás do braço, com três cabeças.',f:'Estica o cotovelo, como ao empurrar algo ou fazer flexão de braço.',c:'A dobra cutânea tricipital, medida sobre ele, é uma das mais usadas para estimar a gordura corporal.'},
+  'extensores-antebraco':{n:'Extensores do antebraço',s:'Sistema muscular',d:'Grupo de músculos na face posterior do antebraço, com tendões que vão ao dorso da mão.',f:'Estendem o punho e os dedos, abrindo a mão.',c:'A dor do "cotovelo de tenista" (epicondilite lateral) vem da origem destes músculos.'},
+  gluteo:{n:'Glúteo máximo',s:'Sistema muscular',d:'Músculo grande e espesso que forma a maior parte da nádega.',f:'Estende o quadril, como ao levantar de uma cadeira, subir escadas ou correr.',c:'É o maior músculo do corpo em volume.'},
+  isquiotibiais:{n:'Isquiotibiais',s:'Sistema muscular',d:'Grupo de três músculos na parte de trás da coxa: bíceps femoral, semitendíneo e semimembranáceo.',f:'Dobram o joelho e estendem o quadril.',c:'Estão entre os músculos que mais sofrem estiramento em corredores e jogadores de futebol.'},
+  'tendao-calcaneo':{n:'Tendão do calcâneo',o:'tendão de Aquiles',s:'Sistema muscular',d:'Tendão que liga os músculos da panturrilha ao calcâneo, o osso do calcanhar.',f:'Transmite a força da panturrilha ao pé, permitindo ficar na ponta dos pés, andar e saltar.',c:'É o tendão mais forte e espesso do corpo.'},
+  // ----- órgãos -----
+  cerebro:{n:'Cérebro',s:'Sistema nervoso',d:'Maior parte do encéfalo, dividida em dois hemisférios, com a superfície cheia de dobras (giros e sulcos).',f:'Interpreta as informações dos sentidos e comanda os movimentos voluntários, a memória, a linguagem e o raciocínio.',c:'Tem cerca de 2% do peso do corpo, mas consome perto de 20% da energia gasta em repouso, principalmente na forma de glicose.'},
+  cerebelo:{n:'Cerebelo',s:'Sistema nervoso',d:'Parte do encéfalo que fica atrás e abaixo do cérebro, na altura da nuca.',f:'Coordena os movimentos, o equilíbrio e a postura.',c:'Apesar do tamanho pequeno, concentra a maioria dos neurônios do encéfalo.'},
+  tireoide:{n:'Tireoide',s:'Sistema endócrino',d:'Glândula em forma de borboleta na frente do pescoço, logo abaixo da laringe.',f:'Produz os hormônios T3 e T4, que regulam o metabolismo e o gasto de energia, e a calcitonina.',c:'Precisa de iodo para fabricar seus hormônios; por isso o sal de cozinha vendido no Brasil é iodado.'},
+  traqueia:{n:'Traqueia',s:'Sistema respiratório',d:'Tubo formado por anéis de cartilagem em forma de C, da laringe até o tórax, onde se divide nos dois brônquios principais.',f:'Conduz o ar até os pulmões; o muco e os cílios do revestimento prendem poeira e microrganismos.',c:'Os anéis são abertos atrás, onde a traqueia encosta no esôfago, para o alimento passar sem aperto.'},
+  esofago:{n:'Esôfago',s:'Sistema digestório',d:'Tubo muscular de cerca de 25 cm que liga a faringe ao estômago, passando atrás da traqueia e do coração e atravessando o diafragma.',f:'Leva o alimento até o estômago por ondas de contração (peristaltismo).',c:'Graças ao peristaltismo, dá para engolir até de cabeça para baixo.'},
+  pulmoes:{n:'Pulmões',s:'Sistema respiratório',d:'Dois órgãos esponjosos dentro do tórax. O direito tem 3 lobos; o esquerdo tem 2 e uma reentrância onde se apoia o coração.',f:'Fazem as trocas gasosas nos alvéolos: o oxigênio passa do ar para o sangue e o gás carbônico, do sangue para o ar.',c:'Somados, os alvéolos têm uma área de troca estimada entre 50 e 100 metros quadrados.'},
+  coracao:{n:'Coração',s:'Sistema cardiovascular',d:'Órgão muscular do tamanho aproximado de um punho fechado, entre os pulmões, com a ponta voltada para a esquerda. Tem 2 átrios e 2 ventrículos.',f:'Bombeia o sangue: o lado direito envia sangue aos pulmões e o lado esquerdo, ao resto do corpo.',c:'Bate cerca de 100 mil vezes por dia.'},
+  diafragma:{n:'Diafragma',s:'Sistemas muscular e respiratório',d:'Músculo em forma de cúpula que separa o tórax do abdome. O esôfago, a aorta e a veia cava inferior passam através dele.',f:'É o principal músculo da respiração: ao se contrair, desce e faz o ar entrar nos pulmões.',c:'O soluço é uma contração involuntária e repentina do diafragma.'},
+  figado:{n:'Fígado',s:'Sistema digestório',d:'Maior glândula do corpo, no lado direito do abdome, logo abaixo do diafragma.',f:'Produz a bile, armazena glicogênio, vitaminas e ferro, fabrica proteínas do sangue, como a albumina, e neutraliza toxinas e medicamentos.',c:'Consegue se regenerar: mesmo depois de perder parte do tecido, volta a crescer.'},
+  vesicula:{n:'Vesícula biliar',s:'Sistema digestório',d:'Pequena bolsa em forma de pera, presa embaixo do fígado.',f:'Guarda e concentra a bile e a libera no duodeno quando chega gordura da refeição.',c:'É possível viver sem ela: depois da retirada, a bile passa direto do fígado ao intestino.'},
+  estomago:{n:'Estômago',s:'Sistema digestório',d:'Bolsa muscular em forma de J, no alto do abdome à esquerda, entre o esôfago e o duodeno.',f:'Guarda e mistura o alimento com o suco gástrico (ácido clorídrico e pepsina), iniciando a digestão das proteínas.',c:'Uma camada de muco protege a parede do estômago do próprio ácido.'},
+  baco:{n:'Baço',s:'Sistema linfático',d:'Órgão do tamanho de uma mão fechada, no alto do lado esquerdo do abdome, atrás do estômago.',f:'Filtra o sangue, retira as hemácias velhas e participa da defesa contra infecções.',c:'É possível viver sem o baço, mas o risco de algumas infecções aumenta.'},
+  pancreas:{n:'Pâncreas',s:'Sistemas digestório e endócrino',d:'Glândula alongada atrás do estômago, com a cabeça encaixada na curva do duodeno.',f:'Produz o suco pancreático, com enzimas que digerem carboidratos, proteínas e gorduras, e os hormônios insulina e glucagon, que controlam a glicose do sangue.',c:'As células que fabricam insulina ficam reunidas em pequenos grupos, as ilhotas pancreáticas.'},
+  'intestino-delgado':{n:'Intestino delgado',s:'Sistema digestório',d:'Tubo de cerca de 6 a 7 metros, dobrado no centro do abdome, com três partes: duodeno, jejuno e íleo.',f:'Termina a digestão e absorve a maior parte dos nutrientes pelas vilosidades da parede.',c:'As dobras, vilosidades e microvilosidades multiplicam muitas vezes a área de absorção.'},
+  'intestino-grosso':{n:'Intestino grosso',s:'Sistema digestório',d:'Tubo de cerca de 1,5 metro que contorna o intestino delgado como uma moldura: ceco, cólons ascendente, transverso, descendente e sigmoide, reto e canal anal.',f:'Absorve água e sais, forma e armazena as fezes e abriga a maior parte da microbiota intestinal.',c:'As bactérias do cólon fermentam fibras e produzem ácidos graxos de cadeia curta e vitamina K.'},
+  apendice:{n:'Apêndice vermiforme',s:'Sistema digestório',d:'Pequeno tubo fechado, do tamanho de um dedo, preso ao ceco, no lado direito da parte baixa do abdome.',f:'Tem tecido linfoide e parece servir de reserva de bactérias da microbiota.',c:'A apendicite, inflamação do apêndice, é a cirurgia abdominal de urgência mais comum.'},
+  rins:{n:'Rins',s:'Sistema urinário',d:'Dois órgãos em forma de feijão na parte de trás do abdome, um de cada lado da coluna. O direito fica um pouco mais baixo por causa do fígado.',f:'Filtram o sangue, produzem a urina, controlam a água, os sais e a pressão arterial e ativam a vitamina D.',c:'Filtram cerca de 180 litros de plasma por dia, mas quase tudo é reabsorvido: sobram de 1 a 2 litros de urina.'},
+  suprarrenais:{n:'Glândulas suprarrenais',o:'adrenais',s:'Sistema endócrino',d:'Duas glândulas pequenas, uma sobre cada rim.',f:'Produzem cortisol, aldosterona e adrenalina, que atuam na resposta ao estresse, no metabolismo e no equilíbrio de sal e água.',c:'A adrenalina prepara o corpo para "lutar ou fugir": acelera o coração e libera glicose no sangue.'},
+  bexiga:{n:'Bexiga urinária',s:'Sistema urinário',d:'Bolsa muscular na pelve, atrás do púbis.',f:'Armazena a urina que chega dos rins pelos ureteres até a hora de urinar.',c:'Num adulto, costuma comportar de 400 a 600 mL.'},
+};
+
+
+/* ---------- ATLAS: regiões do corpo (camada Pele) ---------- */
+const AT_REG={
+  frente:{tronco:[['r-cabeca',0,122],['r-pescoco',122,162],['r-torax',162,300],['r-abdome',300,405],['r-pelve',405,470],['r-coxa',470,605],['r-joelho',605,655],['r-perna',655,815],['r-pe',815,900]],
+          bracos:[['r-braco',0,345],['r-antebraco',345,470],['r-mao',470,600]]},
+  costas:{tronco:[['r-cabeca',0,122],['r-pescoco',122,162],['r-dorso',162,300],['r-lombar',300,400],['r-gluteo',400,480],['r-coxa',480,605],['r-poplitea',605,655],['r-perna',655,815],['r-pe',815,900]],
+          bracos:[['r-braco',0,345],['r-antebraco',345,470],['r-mao',470,600]]},
+};
+const AT_EST={ossos:{c:'#F4EBD3',cs:'#A68B5B'},musculos:{c:'#E8948A',cs:'#B25B55'}};
+// ids presentes numa vista e camada, na ordem do desenho
+function atIds(vista,camada){
+  if(camada==='pele'){const r=AT_REG[vista];return [...new Set([...r.tronco,...r.bracos].map(x=>x[0]))]}
+  return [...new Set(AT_GEO[vista][camada].map(o=>o.id))];
+}
+const atCamadaDe=id=>id.startsWith('r-')?'pele':['frente','costas'].map(v=>['ossos','musculos','orgaos'].find(c=>AT_GEO[v][c].some(o=>o.id===id))).find(Boolean);
+const atVistasDe=id=>['frente','costas'].filter(v=>atIds(v,atCamadaDe(id)).includes(id));
+const atNorm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function atEstado(){return ui.at||(ui.at={camada:'ossos',vista:'frente',sel:null,q:'',quiz:null})}
+
+function atFormas(o){
+  return o.p.map(s=>{
+    if(typeof s==='string') return `<path d="${s}"/>`;
+    if(s.l) return `<path class="at-tr-c" d="${s.l}" style="stroke-width:${s.w+2.4}px"/><path class="at-tr" d="${s.l}" style="stroke-width:${s.w}px"/><path class="at-hit" d="${s.l}" style="stroke-width:${Math.max(14,s.w+10)}px"/>`;
+    if(s.x) return `<path class="at-${s.x}" d="${s.d}"/>`;
+    return `<path d="${s.d}"${s.t?` transform="${s.t}"`:''}/>`;
+  }).join('');
+}
+function atGrupo(id,inner,cor,extra=''){
+  const a=atEstado(),q=a.quiz,info=AT_INFO[id]||{n:id};
+  const cls=['at-est',a.sel===id&&!q?'sel':'',q&&q.fase==='certo'&&q.alvo===id?'certo':'',q&&q.errou===id?'errado':''].filter(Boolean).join(' ');
+  const rot=q&&q.fase!=='certo'?'Estrutura do corpo':info.n;
+  return `<g class="${cls}" data-at="${id}" tabindex="0" role="button" aria-label="${esc(rot)}" style="--c:${cor.c};--cs:${cor.cs}"${extra}>${q&&q.fase!=='certo'?'':`<title>${esc(info.n)}</title>`}${inner}</g>`;
+}
+function atlasSVG(){
+  const a=atEstado(),{vista,camada}=a;
+  const sil=`<path d="${AT_CORPO}"/>${AT_BRACOS.map(d=>`<path d="${d}"/>`).join('')}`;
+  let corpo=`<g class="at-sil-borda">${sil}</g>`, est='';
+  if(camada==='pele'){
+    const r=AT_REG[vista],pele={c:'#EECDB3',cs:'#EECDB3'};
+    const faixa=(lista,clip)=>lista.map(([id,y0,y1])=>atGrupo(id,`<path d="${atFaixa(y0,y1)}"/>`,pele,` clip-path="url(#${clip})"`)).join('');
+    const linhas=(lista,clip)=>`<g clip-path="url(#${clip})" class="at-div">${lista.slice(1).map(([,y])=>`<path d="M0,${y}H400"/>`).join('')}</g>`;
+    est=faixa(r.tronco,'atc-t')+linhas(r.tronco,'atc-t')+`<g>${faixa(r.bracos,'atc-b')}${linhas(r.bracos,'atc-b')}</g>`
+      +`<g class="at-rosto" aria-hidden="true">${vista==='frente'?'<path d="M184,72q5,-4 10,0M206,72q5,-4 10,0M196,90q4,3 8,0M190,103q10,6 20,0"/>':'<path d="M172,40q28,-14 56,0"/>'}</g>`;
+  }else{
+    corpo+=`<g class="at-sil">${sil}</g>`;
+    const g=AT_GEO[vista][camada];
+    const blocos=g.map(o=>atGrupo(o.id,atFormas(o),camada==='orgaos'?{c:AT_COR[o.id],cs:'rgba(40,20,10,.35)'}:AT_EST[camada])).join('');
+    est=camada==='orgaos'&&AT_GEO[vista].espelharOrgaos?`<g transform="translate(400,0) scale(-1,1)">${blocos}</g>`:blocos;
+  }
+  const lado=vista==='frente'?['Direito','Esquerdo']:['Esquerdo','Direito'];
+  return `<svg class="atlas-svg${a.sel&&!a.quiz?' tem-sel':''}" viewBox="34 0 332 900" role="group" aria-label="Corpo humano, vista de ${vista==='frente'?'frente':'costas'}, camada ${AT_CAMADAS[camada].nome}">
+    <defs><clipPath id="atc-t"><path d="${AT_CORPO}"/></clipPath><clipPath id="atc-b">${AT_BRACOS.map(d=>`<path d="${d}"/>`).join('')}</clipPath></defs>
+    ${corpo}${est}
+    <text class="at-lado" x="44" y="890">${lado[0]}</text><text class="at-lado" x="356" y="890" text-anchor="end">${lado[1]}</text></svg>`;
+}
+
+function atPainel(){
+  const a=atEstado(),cam=AT_CAMADAS[a.camada],q=a.quiz;
+  if(q){
+    const alvo=AT_INFO[q.alvo];
+    return `<div class="at-quiz">
+      <div class="at-placar"><span>Treino · ${esc(cam.nome)} · ${a.vista==='frente'?'frente':'costas'}</span><b>${q.pontos} de ${q.total}</b></div>
+      ${q.fase==='certo'?`<div class="at-msg ok">${q.tentativas===1?'Acertou de primeira!':'Isso mesmo!'} Este é o(a) <b>${esc(alvo.n)}</b>.</div>
+        <p class="at-txt">${esc(alvo.d)}</p>
+        <div class="at-bts"><button type="button" class="primary" data-atquiz="proxima">Próxima</button><button type="button" data-atquiz="sair">Sair do treino</button></div>`
+      :`<div class="at-pede">Toque no desenho:<b>${esc(alvo.n)}</b></div>
+        ${q.errou?`<div class="at-msg erro">Não é aí: isso é o(a) <b>${esc(AT_INFO[q.errou].n)}</b>. Tente de novo.</div>`:'<p class="hint">Os nomes ficam escondidos durante o treino.</p>'}
+        <div class="at-bts"><button type="button" data-atquiz="mostrar">Mostrar resposta</button><button type="button" data-atquiz="sair">Sair do treino</button></div>`}
+    </div>`;
+  }
+  if(a.sel&&AT_INFO[a.sel]){
+    const i=AT_INFO[a.sel],ids=atIds(a.vista,a.camada),k=ids.indexOf(a.sel);
+    return `<div class="at-ficha">
+      <div class="at-tag" style="--tc:${cam.cor}">${esc(i.s)}</div>
+      <h3>${esc(i.n)}</h3>${i.o?`<div class="at-outros">${esc(i.o)}</div>`:''}
+      <h4>${a.camada==='pele'?'Onde fica':'O que é'}</h4><p>${esc(i.d)}</p>
+      <h4>${a.camada==='pele'?'O que há nela':'Função'}</h4><p>${esc(i.f)}</p>
+      ${i.c?`<div class="at-sabia"><b>Você sabia?</b> ${esc(i.c)}</div>`:''}
+      ${k>=0?`<div class="at-nav"><button type="button" data-atnav="-1" aria-label="Estrutura anterior">‹ Anterior</button><button type="button" data-atlimpa>Fechar</button><button type="button" data-atnav="1" aria-label="Próxima estrutura">Próxima ›</button></div>`:''}
+    </div>`;
+  }
+  return `<div class="at-ficha at-intro"><div class="at-tag" style="--tc:${cam.cor}">${esc(cam.titulo)}</div><p>${esc(cam.intro)}</p>
+    <p class="hint">Toque numa estrutura do desenho ou escolha na lista abaixo.</p></div>`;
+}
+function atLista(){
+  const a=atEstado(),q=atNorm(a.q.trim());
+  let ids;
+  if(q){ids=Object.keys(AT_INFO).filter(id=>atNorm(AT_INFO[id].n+' '+(AT_INFO[id].o||'')).includes(q))}
+  else{ids=[...new Set([...atIds('frente',a.camada),...atIds('costas',a.camada)])]}
+  ids.sort((x,y)=>AT_INFO[x].n.localeCompare(AT_INFO[y].n,'pt'));
+  const chips=ids.map(id=>{const c=atCamadaDe(id),v=atVistasDe(id);
+    return `<button type="button" class="at-chip${a.sel===id?' on':''}" data-atpick="${id}"><i style="background:${AT_CAMADAS[c].cor}"></i>${esc(AT_INFO[id].n)}${v.length===1?`<small>${v[0]==='frente'?'frente':'costas'}</small>`:''}</button>`}).join('');
+  return `<div class="at-lista"><label for="at-busca">Buscar no atlas</label>
+    <input type="search" id="at-busca" placeholder="Ex.: fêmur, fígado, deltoide" value="${esc(a.q)}" autocomplete="off">
+    <div class="at-chips">${chips||'<p class="hint">Nada encontrado. Tente outro nome.</p>'}</div></div>`;
+}
+// faixa curta embaixo do desenho (só em telas estreitas, onde o painel fica longe)
+function atMini(){
+  const a=atEstado(),q=a.quiz;
+  if(q) return `<div class="at-mini">${q.fase==='certo'?`<span class="ok">✓ ${esc(AT_INFO[q.alvo].n)}</span><button type="button" data-atquiz="proxima">Próxima</button>`
+    :`<span>Toque: <b>${esc(AT_INFO[q.alvo].n)}</b>${q.errou?` <em>· não é ${esc(AT_INFO[q.errou].n)}</em>`:''}</span><b class="pts">${q.pontos}/${q.total}</b>`}</div>`;
+  if(a.sel&&AT_INFO[a.sel]) return `<div class="at-mini"><span><b>${esc(AT_INFO[a.sel].n)}</b></span><a href="#at-info" data-atver>Ver detalhes ↓</a></div>`;
+  return '';
+}
+function vAtlas(){
+  const a=atEstado();
+  return `<section class="atlas" aria-label="Atlas do corpo humano">
+    <div class="card at-fig">
+      <div class="at-barra">
+        <div class="at-seg" role="group" aria-label="Camada">${Object.entries(AT_CAMADAS).map(([k,c])=>`<button type="button" data-atcam="${k}" aria-pressed="${a.camada===k}" class="${a.camada===k?'on':''}"><i style="background:${c.cor}"></i>${c.nome}</button>`).join('')}</div>
+        <div class="at-seg at-vista" role="group" aria-label="Vista">${[['frente','Frente'],['costas','Costas']].map(([k,l])=>`<button type="button" data-atvista="${k}" aria-pressed="${a.vista===k}" class="${a.vista===k?'on':''}">${l}</button>`).join('')}</div>
+        <button type="button" class="at-treino${a.quiz?' on':''}" data-atquiz="${a.quiz?'sair':'comecar'}">${a.quiz?'Parar treino':'Treinar'}</button>
+      </div>
+      <div class="at-palco">${atlasSVG()}</div>
+      ${atMini()}
+    </div>
+    <div class="at-lado-dir">
+      <div class="card at-info" id="at-info" aria-live="polite">${atPainel()}</div>
+      <div class="card">${atLista()}</div>
+    </div>
+  </section>`;
+}
+function atNovoAlvo(){
+  const a=atEstado(),q=a.quiz,ids=atIds(a.vista,a.camada).filter(i=>i!==(q&&q.alvo));
+  Object.assign(q,{alvo:ids[Math.floor(Math.random()*ids.length)],fase:'buscar',errou:null,tentativas:0});
+}
+// cliques do atlas; devolve true se tratou o clique
+function atlasClick(t){
+  const a=atEstado();let el;
+  if((el=t.closest('[data-atcam]'))){a.camada=el.dataset.atcam;if(a.sel&&atCamadaDe(a.sel)!==a.camada)a.sel=null;if(a.quiz){a.quiz.pontos=0;a.quiz.total=0;atNovoAlvo()}render(true);return true}
+  if((el=t.closest('[data-atvista]'))){a.vista=el.dataset.atvista;if(a.sel&&!atIds(a.vista,a.camada).includes(a.sel))a.sel=null;if(a.quiz)atNovoAlvo();render(true);return true}
+  if((el=t.closest('[data-atquiz]'))){const k=el.dataset.atquiz;
+    if(k==='comecar'){a.quiz={pontos:0,total:0};a.sel=null;atNovoAlvo()}
+    else if(k==='sair'){a.quiz=null}
+    else if(k==='proxima'){atNovoAlvo()}
+    else if(k==='mostrar'&&a.quiz){a.quiz.total++;a.quiz.tentativas=9;a.quiz.fase='certo';a.quiz.errou=null}
+    render(true);return true}
+  if((el=t.closest('[data-at]'))){const id=el.dataset.at,q=a.quiz;
+    if(q){if(q.fase==='certo')return true;q.tentativas++;
+      if(id===q.alvo){q.fase='certo';q.errou=null;q.total++;if(q.tentativas===1)q.pontos++}else q.errou=id;
+      render(true);return true}
+    a.sel=a.sel===id?null:id;render(true);return true}
+  if((el=t.closest('[data-atpick]'))){const id=el.dataset.atpick,c=atCamadaDe(id),v=atVistasDe(id);
+    a.quiz=null;a.camada=c;if(!v.includes(a.vista))a.vista=v[0];a.sel=id;render(true);
+    const fig=document.querySelector('.at-fig');if(fig&&fig.getBoundingClientRect().top<0)fig.scrollIntoView({behavior:'smooth',block:'start'});return true}
+  if((el=t.closest('[data-atnav]'))){const ids=atIds(a.vista,a.camada),k=ids.indexOf(a.sel),n=ids.length;a.sel=ids[(k+Number(el.dataset.atnav)+n)%n];render(true);return true}
+  if(t.closest('[data-atlimpa]')){a.sel=null;render(true);return true}
+  if(t.closest('[data-atver]')){const i=document.getElementById('at-info');if(i)i.scrollIntoView({behavior:'smooth',block:'start'});return true}
+  return false;
+}
+
 function vForum(){
   if(!st.postsReady) return `<div class="loading">Carregando publicações…</div>`;
   const d=ui.forumDisc?D(ui.forumDisc):null, list=filteredPosts();
   const ph={duvida:'Qual é a sua dúvida? Escreva em uma frase.',material:'Ex.: Resumo de micronutrientes',dica:'Ex.: Como estudar para a prova prática',experiencia:'Ex.: Como foi ser monitor desta disciplina'}[ui.newTipo];
-  const nMon=d?(st.mon[d.code]||[]).length:0;
-  const lado=RK_LADO.matches;
-  return `${lado?`<div class="rk-ancora"><aside class="rk-lado" aria-label="Ranking">${vRanking()}</aside></div>`:''}<div id="vit-slot"></div><div class="filters card">
-      <div class="line">
-        <div><label for="forum-disc">Disciplina</label><select id="forum-disc">${discOptions(ui.forumDisc,true)}</select></div>
-        <div><label for="q">Buscar</label><input type="search" id="q" placeholder="Ex.: GET, TACO, Krebs" value="${esc(ui.q)}"></div>
-      </div>
-      ${myDiscRow()}
-      <div class="toggle" role="group" aria-label="Tipo de publicação">${[['','Tudo'],['duvida','Dúvidas'],['material','Materiais'],['dica','Dicas'],['experiencia','Experiências']].map(([k,l])=>`<button data-tipo="${k}" class="${ui.tipo===k?'active':''}">${l}</button>`).join('')}</div>
-    </div>
-    <div class="grid">
-      <div class="col-l"><form class="card" id="fpost">
-        <h2>Nova publicação</h2>
+  const nMon=d?(st.mon[d.code]||[]).length:0, q=ui.q.trim();
+  // sem filtro nem busca: primeiro até 3 dúvidas em aberto (das minhas disciplinas, se houver), depois as recentes
+  const minhas=st.users[st.uid]?.disciplinas||[], livre=!ui.tipo&&!q;
+  const abertas=livre?list.filter(semResposta):[], dasMinhas=d?abertas:abertas.filter(p=>minhas.includes(p.disc));
+  const topo=(dasMinhas.length?dasMinhas:abertas).slice(0,3), resto=list.filter(p=>!topo.includes(p)), mostra=resto.slice(0,ui.nPosts);
+  const nome=d?esc(cap(d.name)):'';
+  return `<form class="busca" id="busca" role="search"><input type="search" id="q" aria-label="Buscar ou perguntar no fórum" placeholder="Qual é a sua dúvida?" maxlength="140" autocomplete="off" value="${esc(ui.q)}"><button class="primary" type="submit">Perguntar</button></form>
+    <div class="tres">
+      <aside class="f-disc" aria-label="Disciplinas"><h2>Minhas disciplinas</h2>${discLista()}
+        <label for="forum-disc">Ver outra disciplina</label><select id="forum-disc" aria-label="Disciplina">${discOptions(ui.forumDisc,true)}</select></aside>
+      <section class="f-feed" aria-label="Publicações">
+        <div class="f-topo"><h2${d||q?'':' class="geral"'}>${d?`${nome} <span class="n">${esc(d.code)}</span>`:q?'Resultados da busca':'Fórum'}</h2>${ui.novo?'':'<button type="button" class="ghost" data-novo>Nova publicação</button>'}</div>
+        ${d||q?`<div class="disc-meta">${d&&d.p?`${perText(d.p)} · `:''}${list.length} ${list.length===1?'publicação':'publicações'}${nMon?` · <a href="#monitorias" data-mon="${esc(d.code)}">${nMon} concorrendo à monitoria</a>`:''}</div>`:''}
+        ${ui.novo?`<form class="card" id="fpost">
+        <div class="fpost-h"><h2>Nova publicação</h2><button type="button" class="ghost" data-fecharnovo>Fechar</button></div>
         <label>O que você quer publicar?</label>
         <div class="types">${Object.entries(TIPOS).map(([k,v])=>`<button type="button" data-newtipo="${k}" class="${ui.newTipo===k?'active':''}">${v}</button>`).join('')}</div>
         <label for="np-disc">Disciplina</label><select id="np-disc" required>${discOptions((ui.draft&&ui.draft.disc)||ui.forumDisc||'',false,true)}</select>
@@ -1196,13 +1799,24 @@ function vForum(){
         <label class="check" for="np-anon"><input type="checkbox" id="np-anon"> Publicar de forma anônima</label>
         ${ui.newTipo==='material'?'<p class="hint">Compartilhe só material feito por você ou com autorização. Livros e PDFs protegidos não são permitidos.</p>':''}
         <button class="primary" type="submit" id="np-submit">Publicar</button>
-      </form>${lado?'':vRanking()}</div>
-      <div class="card">
-        <h2>${d?esc(cap(d.name)):'Todas as disciplinas'} ${d?`<span class="n">${esc(d.code)}</span>`:''}</h2>
-        <div class="disc-meta">${d&&d.p?`${perText(d.p)} · `:''}${list.length} publicação(ões)${nMon?` · <a href="#monitorias" data-mon="${esc(d.code)}">${nMon} concorrendo à monitoria →</a>`:''}</div>
-        ${list.length?`<div class="posts">${list.map(postRow).join('')}</div>`:`<div class="empty"><div class="big">Nada por aqui ainda</div>Use o formulário ao lado para abrir a primeira publicação${d?' desta disciplina':''}.</div>`}
-      </div>
+      </form>`:''}
+        <div class="toggle" role="group" aria-label="Tipo de publicação">${[['','Tudo'],['sem','Sem resposta'],['duvida','Dúvidas'],['material','Materiais'],['dica','Dicas'],['experiencia','Experiências']].map(([k,l])=>`<button type="button" data-tipo="${k}" aria-pressed="${ui.tipo===k}" class="${ui.tipo===k?'active':''}">${l}</button>`).join('')}</div>
+        ${topo.length?`<h2>Precisam de resposta</h2><div class="posts">${topo.map(postRow).join('')}</div>`:''}
+        ${mostra.length?`${topo.length?'<h2 class="sub2">Recentes</h2>':''}<div class="posts">${mostra.map(postRow).join('')}</div>`:''}
+        ${resto.length>mostra.length?`<button type="button" class="ghost mais-posts" data-maisposts>Ver mais publicações</button>`:''}
+        ${list.length?'':q?`<div class="empty"><div class="big">Nada encontrado para “${esc(q)}”</div>Publique a dúvida para a turma ou veja se o Faminto acha algo parecido.<div class="vazio-bt"><button type="button" class="ghost" data-perguntar>Publicar esta dúvida</button><button type="button" class="ghost" data-heroask>Perguntar ao Faminto</button></div></div>`
+          :ui.tipo==='sem'?'<div class="empty"><div class="big">Nenhuma dúvida sem resposta</div>Quando alguém perguntar, ela aparece aqui.</div>'
+          :`<div class="empty"><div class="big">Nada por aqui ainda</div>Toque em Nova publicação para abrir a primeira${d?' desta disciplina':''}.</div>`}
+      </section>
+      <aside class="f-rank" aria-label="Ranking">${vRanking()}</aside>
     </div>`;
+}
+// abre o formulário de publicação; o texto da busca vira o título da dúvida
+function abreNovo(texto){
+  const tit=String(texto||'').trim().slice(0,140), aberto=$('#fpost');
+  if(aberto){if(tit&&!$('#np-tit').value)$('#np-tit').value=tit;aberto.scrollIntoView({behavior:'smooth',block:'start'});$('#np-tit').focus({preventScroll:true});return}
+  if(tit)ui.newTipo='duvida';
+  ui.novo=true;ui.q='';ui.draft={titulo:tit,disc:ui.forumDisc};render(false);
 }
 function attachView(list){
   if(!list||!list.length) return '';
@@ -1700,46 +2314,78 @@ const sw=n=>Math.max(...SPR[n].map(r=>r.length)), sh=n=>SPR[n].length;
 function drawFaminto(ctx,x,y){for(let j=0;j<FAM.h;j++)for(let i=0;i<FAM.w;i++){const c=FAM.px[j*FAM.w+i];if(c){ctx.fillStyle='#'+c;ctx.fillRect(x+i,y+j,1,1)}}}
 function rnd(seed){let s=seed>>>0;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
 
-/* ---------- cena do painel de abertura: bosque em estilo gravura (linóleo) ---------- */
-function drawHero(){
-  const W=1200,H=420,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const R=rnd(20261128);
-  const CREME='#F3F0D4',LUZ='#ECE8A2',VERDE='#46A483',VERDE2='#33896F',AZUL='#2F7F7A',TINTA='#0F2B2A',TINTA2='#1E504C';
-  const rr=(a,b)=>a+R()*(b-a);
-  // céu claro
-  c.fillStyle=CREME;c.fillRect(0,0,W,H);
-  // copas ao fundo: borda irregular com um contorno de luz
-  const topo=x=>118+18*Math.sin(x/70)+12*Math.sin(x/23+1.7)+8*Math.sin(x/9.5);
-  const copa=(dy,cor)=>{c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=6)c.lineTo(x,topo(x)+dy);c.lineTo(W,H);c.closePath();c.fillStyle=cor;c.fill()};
-  copa(-7,LUZ);copa(0,VERDE);
-  // manchas azuladas no fundo do bosque
-  for(let i=0;i<10;i++){c.fillStyle=AZUL;c.globalAlpha=.55;c.beginPath();c.ellipse(rr(0,W),rr(190,280),rr(20,50),rr(6,12),0,0,7);c.fill()}c.globalAlpha=1;
-  // troncos distantes
-  for(let i=0;i<16;i++){const x=rr(10,W-10),w=rr(5,11),t=rr(180,240);c.fillStyle=i%3?AZUL:VERDE2;c.fillRect(x,t,w,312-t)}
-  // chão
-  c.fillStyle=VERDE;c.fillRect(0,300,W,H-300);
-  // faixa de luz (clareira) e capim riscado
-  const capim=(n,y0,y1,cor,len,alpha)=>{c.strokeStyle=cor;c.lineWidth=2;c.lineCap='round';c.globalAlpha=alpha;for(let i=0;i<n;i++){const x=rr(0,W),y=rr(y0,y1),l=rr(len*.5,len),a=rr(-.5,.3);c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.sin(a)*l,y-Math.cos(a)*l);c.stroke()}c.globalAlpha=1};
-  c.fillStyle=LUZ;for(let i=0;i<26;i++){c.beginPath();c.ellipse(rr(0,W),rr(318,345),rr(40,120),rr(4,9),0,0,7);c.fill()}
-  capim(1400,305,350,LUZ,16,1);capim(700,340,H,LUZ,14,.9);capim(900,320,H,VERDE2,14,1);
-  // troncos da frente: entalhes escuros e luz amarela em manchas
-  const tronco=(cx,w0,w1,inc,seed)=>{const L=[],Rg=[];for(let y=H+10;y>=-10;y-=10){const t=(H-y)/H,w=w0+(w1-w0)*t,x=cx+inc*(H-y)+8*Math.sin(y/37+seed);L.push([x-w/2+rr(-2,2),y]);Rg.push([x+w/2+rr(-2,2),y])}
-    c.fillStyle=TINTA;c.beginPath();c.moveTo(...L[0]);L.forEach(p=>c.lineTo(...p));Rg.reverse().forEach(p=>c.lineTo(...p));c.closePath();c.fill();
-    // base alargada
-    c.beginPath();c.ellipse(cx,H-6,w0*.85,14,0,0,7);c.fill();
-    // entalhes
-    c.strokeStyle=TINTA2;c.lineWidth=2;for(let i=0;i<w0*3;i++){const y=rr(0,H),t=(H-y)/H,w=w0+(w1-w0)*t,x=cx+inc*(H-y)+8*Math.sin(y/37+seed)+rr(-w*.38,w*.38);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+rr(-4,4),y-10,x+rr(-3,3),y-rr(14,28));c.stroke()}
-    // luz no lado esquerdo
-    c.fillStyle=LUZ;for(let i=0;i<w0*.9;i++){const y=rr(40,H*.75),t=(H-y)/H,w=w0+(w1-w0)*t,x=cx+inc*(H-y)+8*Math.sin(y/37+seed)-w*.32+rr(-4,6);c.beginPath();c.ellipse(x,y,rr(2,5),rr(1.5,3),rr(0,3),0,7);c.fill()}};
-  tronco(70,70,44,.02,1);tronco(560,78,52,-.03,2);tronco(830,96,60,.05,3);tronco(1010,110,74,-.02,4);tronco(1170,64,40,.03,5);
-  // muda fina no meio
-  c.strokeStyle=TINTA;c.lineWidth=6;c.beginPath();c.moveTo(700,H);c.bezierCurveTo(690,300,712,200,700,0);c.stroke();
-  // galhos e folhas claras
-  const galho=(x,y,dx,dy)=>{c.strokeStyle=TINTA;c.lineWidth=4;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+dx*.5,y+dy*.2,x+dx,y+dy);c.stroke()};
-  const folhas=(x,y,n,r)=>{for(let i=0;i<n;i++){const a=rr(0,6.3),d=rr(0,r);c.fillStyle=i%5?LUZ:'#F7F4C8';c.beginPath();c.ellipse(x+Math.cos(a)*d,y+Math.sin(a)*d*.7,rr(3,6),rr(1.5,3),rr(0,3),0,7);c.fill()}};
-  folhas(470,190,110,70);folhas(760,110,90,60);folhas(930,150,120,70);folhas(1080,210,90,60);folhas(860,40,60,50);
-  return cv.toDataURL('image/jpeg',.9);
+/* ---------- cena do topo: mata em pixel com luz calculada, muda com a hora do dia ---------- */
+const B8=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v=>(v+.5)/64);
+const HORAS={
+ Amanhecer:{c:[[142,190,196],[250,214,176]],s:[.42,.46,.6],l:[1.22,1,.82],d:[.75,-.25,.6],sol:[.6,.46,9,[255,240,205]],t:'#16302A'},
+ Dia:{c:[[120,192,214],[218,240,222]],s:[.5,.62,.68],l:[1.2,1.16,1],d:[-.45,-.75,.5],sol:[.56,.13,7,[255,252,228]],t:'#12302A'},
+ Entardecer:{c:[[238,160,112],[255,222,150]],s:[.42,.34,.5],l:[1.3,.95,.62],d:[-.8,-.2,.55],sol:[.5,.5,12,[255,247,205]],t:'#2B1A1E'},
+ Noite:{c:[[14,30,52],[40,82,92]],s:[.16,.24,.36],l:[.5,.7,.82],d:[-.5,-.6,.6],sol:[.6,.16,7,[236,244,226]],t:'#FBF8E3',n:1}};
+const sprites={};
+const carrega=(n,src)=>new Promise(ok=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);sprites[n]={w:i.width,h:i.height,p:x.getImageData(0,0,i.width,i.height).data};ok()};i.onerror=ok;i.src=src});
+function Mata(caixa,cv){
+ const faixa=false,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,cx=cv.getContext('2d');let W,H,esc,longe,perto,img,fL,mP,fP,hy,ma,folhas,vag,env,vivo=0,t0=0,seed;
+ const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+ const novo=()=>({c:new Float32Array(W*H*3),n:new Float32Array(W*H*2),z:new Float32Array(W*H),m:new Uint8Array(W*H)});
+ const put=(L,x,y,c,nx=0,ny=0,z=0)=>{x|=0;y|=0;if(x<0||y<0||x>=W||y>=H)return;const i=y*W+x;L.c[i*3]=c[0];L.c[i*3+1]=c[1];L.c[i*3+2]=c[2];L.n[i*2]=nx;L.n[i*2+1]=ny;L.z[i]=z;L.m[i]=1};
+ const bola=(L,x0,y0,r,c,z,ry=r)=>{for(let y=-ry;y<=ry;y++)for(let x=-r;x<=r;x++){const d=(x/r)**2+(y/ry)**2;if(d<1-.22*((Math.abs((x0+x|0)*7+(y0+y|0)*13)%5)/5))put(L,x0+x,y0+y,c,x/r*.85,y/ry*.85,z)}};
+ function carnauba(L,x,base,h,z){const top=base-h,r=Math.max(5,h*.2|0);
+  for(let y=top;y<base;y++){const k=(y%4===0)?.8:1,cx0=x+Math.round(Math.sin((base-y)/h*1.4)*h*.03);put(L,cx0,y,[150*k,122*k,92*k],-.6,0,z);if(h>34)put(L,cx0+1,y,[128*k,102*k,78*k],.6,0,z)}
+  const X=x+Math.round(Math.sin(1.4)*h*.03);
+  for(let a=0;a<17;a++){const g=a/17*Math.PI*2,R=r*(.85+rnd()*.3);for(let q=1;q<R;q++){const px=X+Math.cos(g)*q,py=top+Math.sin(g)*q*.85+q*q/R*.16;put(L,px,py,[74,140,84],Math.cos(g)*.8,Math.sin(g)*.8,z);if(q>R*.45&&a%2)put(L,px,py+1,[52,112,74],Math.cos(g)*.6,.5,z)}}}
+ function pinta(){seed=4242;longe=novo();perto=novo();folhas=[];vag=[];
+  hy=Math.round(H*.68);ma=Math.round(H*.85);
+  for(let x=0;x<W;x++){const m1=hy-H*.13-Math.sin(x*.019+1)*H*.05-Math.sin(x*.05)*H*.018;for(let y=m1|0;y<hy;y++)put(longe,x,y,[104,150,128],Math.sin(x*.05)*.5,-.4,.62)}
+  for(let x=-4;x<W+6;x+=5+rnd()*5)bola(longe,x|0,hy-2-(rnd()*4|0),6+rnd()*5|0,[62,126,88],.38);
+  const n=Math.max(4,W/34|0);for(let i=0;i<n;i++){const x=W*(.03+.95*(i+rnd()*.6)/n);const f=x/W;if(!faixa&&f<.5)continue;carnauba(longe,x|0,hy+1,(H*(!faixa&&W<260?.12:f<.5&&W>300?.15:.24)+rnd()*H*(W<260?.05:.12))|0,.24)}
+  for(let x=0;x<W;x++)for(let y=hy-((Math.sin(x*.21)+Math.sin(x*.067))>.7?1:0);y<hy+((x*x%11)<7?2:1);y++)put(longe,x,y,[150,146,108],0,-.6,.4);
+  /* margem de perto */
+  const chao=x=>ma+Math.sin(x*.03)*2-(faixa?0:H*.085*Math.exp(-(((x-W+34)/46)**2)));
+  const ox=W-(W<260?66:86);
+  if(W>260){/* ipê-amarelo */const ix=faixa?W*.8|0:(W<260?W*.42:W*.635)|0,ih=H*(faixa?.42:W<260?.2:.34)|0,ib=chao(ix)+3|0;
+   for(let y=ib-ih;y<ib;y++){const g=2+((y-ib+ih)/ih*2|0);for(let k=-g;k<=g;k++)put(perto,ix+k+Math.round(Math.sin(y*.11)*2),y,(y*3+k*5)%7?[124,92,70]:[98,70,56],k/g*.8,0,.04)}
+   const R=H*(faixa?.16:.115)|0;for(let i=0;i<95;i++){const a=rnd()*6.28,d=Math.sqrt(rnd()),v=Math.sin(a)*d;bola(perto,ix+Math.cos(a)*d*R*2.1|0,ib-ih-R*.35+v*R|0,2+rnd()*R*.24|0,v>.35?[206,146,40]:i%5?[240,196,62]:[250,216,104],.03)}
+   for(let i=0;i<40;i++)put(perto,ix+(rnd()-.5)*R*5,ib+rnd()*5,[240,196,62],0,-.5)}
+  for(let x=0;x<W;x++)for(let y=chao(x)|0;y<H;y++){const e=(x*13+y*31+(x*y)%7)%17;put(perto,x,y,e<3?[74,132,76]:[92,152,86],Math.sin(x*.07)*.25,-.72)}
+  const poe=(s,x0,y0,max,claro)=>{if(!s)return;for(let y=0;y<Math.min(s.h,max);y++){let a=-1,b=-1;for(let x=0;x<s.w;x++)if(s.p[(y*s.w+x)*4+3]>128){if(a<0)a=x;b=x}for(let x=a;x<=b&&a>=0;x++){const i=(y*s.w+x)*4;if(s.p[i+3]>128){const u=((x-a)/(b-a||1)*2-1);put(perto,x0+x,y0+y,[s.p[i],s.p[i+1],s.p[i+2]],u*.75,-.25);if(claro&&x0+x<W)perto.m[(y0+y)*W+x0+x]=2}}}};
+  {poe(sprites.onca,ox,chao(ox+34)-76|0,90);
+   for(let i=0;i<360;i++){const x=ox-6+rnd()*76,h=7+rnd()*13,y=chao(ox+34)+12+rnd()*8;for(let q=0;q<h;q++)put(perto,x+Math.sin(i)*q*.18,y-q,i%3?[70,132,74]:[112,168,88],Math.sin(i)*.4,-.5)}}
+  for(let i=0;i<W*.55;i++)folhas.push([rnd()*W|0,H+2-rnd()*3|0,5+rnd()*(faixa?5:12)|0,rnd()*6.28,i%3]);
+  for(let i=0;i<12;i++)vag.push([rnd()*W,hy+rnd()*(H-hy)*.7-6,rnd()*6.28,.3+rnd()*.5]);}
+ const ceuEm=(f)=>env.c[0].map((v,i)=>v+(env.c[1][i]-v)*f);
+ function luz(L){const o=new Float32Array(W*H*3),d=env.d,hz=env.c[1];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!L.m[i])continue;const nx=L.n[i*2],ny=L.n[i*2+1],nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny));const b=B8[(y&7)*8+(x&7)];const q=Math.min(1,Math.floor(Math.max(0,nx*d[0]+ny*d[1]+nz*d[2]*.55)*4.4+b*.8)/4),z=L.z[i];for(let c=0;c<3;c++){let m=env.s[c]+(env.l[c]-env.s[c])*q;if(L.m[i]===2)m=Math.max(m,.88);o[i*3+c]=L.c[i*3+c]*m*(1-z)+hz[c]*z}}return o}
+ function ilumina(){fL=luz(longe);fP=luz(perto);mP=perto.m;const[sx,sy,sr,sc]=env.sol,X=(W<260?.66:sx)*W,Y=faixa?H*.24:sy*H;
+  for(let y=0;y<hy+2;y++)for(let x=0;x<W;x++){const i=y*W+x;if(longe.m[i])continue;const b=B8[(y&7)*8+(x&7)],f=Math.min(1,Math.floor(y/hy*9+b)/9),c=ceuEm(f);const d=Math.hypot(x-X,y-Y);
+   let v=c;if(d<sr)v=sc;else{const g=Math.floor(Math.max(0,1-d/(sr*4.5))*4+b)/4*.42;v=c.map((k,j)=>k+(sc[j]-k)*g)}
+   if(env.n&&d>sr*2&&(x*7919+y*104729)%997===0)v=[226,236,214];
+   fL[i*3]=v[0];fL[i*3+1]=v[1];fL[i*3+2]=v[2]}
+  caixa.style.setProperty('--tinta',env.t)}
+ function quadro(t){const p=img.data,ag=env.n?[20,52,64]:[70,136,130],m=(env.s[1]+env.l[1])/2;
+  const w=(x,y,c)=>{if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;p[i]=c[0];p[i+1]=c[1];p[i+2]=c[2]};
+  for(let y=0;y<H;y++){const agua=y>=hy+2,k=y-hy-2,ys=agua?Math.max(0,hy-1-Math.round(k*(hy/(H-hy))*.62)):y,sh=agua?Math.round(Math.sin(k*1.3+t*1.5)*(1+k*.07)):0,br=agua&&(k*5+Math.floor(t*2))%7===0;
+   for(let x=0;x<W;x++){const i=y*W+x,o=i*4;p[o+3]=255;if(mP[i]){p[o]=fP[i*3];p[o+1]=fP[i*3+1];p[o+2]=fP[i*3+2];continue}
+    const j=(ys*W+Math.min(W-1,Math.max(0,x+sh)))*3;if(agua){const a=br&&(x*3+k*11)%23<9?.12:.34;for(let c=0;c<3;c++)p[o+c]=fL[j+c]*(1-a)+ag[c]*a}else{p[o]=fL[j];p[o+1]=fL[j+1];p[o+2]=fL[j+2]}}}
+  for(const[x,y,h,f,k]of folhas){const s=Math.round(Math.sin(t*1.1+x*.03)*1.6),c=[[44,104,66],[58,122,72],[96,152,82]][k].map((v,j)=>v*(env.s[j]+(env.l[j]-env.s[j])*(k===2?.75:.3)));for(let q=0;q<h;q++)w(x+Math.round(s*q/h+Math.sin(f)*q*.2),y-q,c)}
+  if(env.n)for(const[x0,y0,f,v]of vag){const x=x0+Math.sin(t*v+f)*9|0,y=y0+Math.cos(t*v*1.3+f)*5|0,a=.55+.45*Math.sin(t*1.7+f*3);if(a<.2)continue;
+    for(let v2=-9;v2<=9;v2++)for(let u=-9;u<=9;u++){const X=x+u,Y=y+v2;if(X<0||Y<0||X>=W||Y>=H)continue;const g=Math.floor(Math.max(0,1-Math.hypot(u,v2)/9)*a*4+B8[(Y&7)*8+(X&7)])/4*.5;if(!g)continue;const o=(Y*W+X)*4;p[o]+=130*g;p[o+1]+=120*g;p[o+2]+=30*g}
+    w(x,y,[255,246,160]);w(x+1,y,[255,246,160])}
+  else if(!faixa)for(let i=0;i<4;i++){const x=((t*5+i*13)%(W+40))-20|0,y=H*.3+i%2*5+i*2|0,u=Math.floor(t*3+i)%2,c=env.t==='#2B1A1E'?[90,54,60]:[250,252,246];w(x,y,c);w(x+1,y,c);w(x-1,y-u,c);w(x+2,y-u,c);w(x-2,y-u*2,c);w(x+3,y-u*2,c)}
+  cx.putImageData(img,0,0)}
+ function mede(){const r=caixa.getBoundingClientRect();if(!r.width)return;esc=2;const w=Math.ceil(r.width/esc),h=Math.ceil(r.height/esc);if(w===W&&h===H)return;W=cv.width=w;H=cv.height=h;cv.style.width=W*esc+'px';cv.style.height=H*esc+'px';img=cx.createImageData(W,H);pinta();ilumina();quadro(1)}
+ const laco=ts=>{if(!vivo)return;requestAnimationFrame(laco);if(ts-t0<83)return;t0=ts;if(W)quadro(ts/1000)};
+ return{hora(n){env=HORAS[n];if(W){ilumina();quadro(1)}},liga(){mede();if(!vivo&&!calmo){vivo=1;requestAnimationFrame(laco)}},desliga(){vivo=0},mede}
 }
-try{document.documentElement.style.setProperty('--hero-img',`url(${drawHero()})`)}catch(e){console.warn(e)}
+const horaDaCena=()=>{const h=new Date().getHours()+new Date().getMinutes()/60;return h<5.2||h>=18.4?'Noite':h<7?'Amanhecer':h<16.5?'Dia':'Entardecer'};
+carrega('onca','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAABoCAMAAABxCtiiAAAAkFBMVEVgLB7anFeTVSnYXh4qJSWokmDmz51mVTGjdEkuYWCSOB9ZaFjbuosqM0Xfljm2hjSoqo3l4sTJekQ5UjZJN0Rzg3M6f4EAAADphynRZSjv26zvuXHuhhvspE/RWybsm0jUhjLQdy7YWxvtljbxw3iuSCbx4bLtx4rmeCizdzPaYxstGRSzZy64RBssKC6xVisIselzAAAAMHRSTlP//////////////////////////////wD///////////////////////////////9TwpMSAAAJG0lEQVR42qWYCWPjKBKFAYFOO1fPbkDoAB3WLf3/f7cPOZntTHtspVtxx046H0dVUfUK8n706dit35Kj+EnK5z/gm1yO8tv823x9F1RTtsj2m3xKrTHlIPGoOP423/m0zqQhVkrbklh9k++or82Q9aaXso1JLOXyHb5r/Is2RmL2XhqpFozSHuc73aUrcQ92T6QnFeY/zp+09tOA8KAxG6wHeByX5dcBbvKi01LmVHSXLsfknpSzzeRYLF7xdoRvSpllWa5zyqTEK4vJmMmqWmKvp4/5Ji+B17SW8F7pvOdsAB4L8CR9xPs6L6Ws3TcjySxji3dJiKq82Bt7aR+un2itu04/BTJDAM7GzV44vi1gi/4h/5q6p+voYKRhGbYxb8WiqsIDb+3bIz69Pr6u96kNljGxogBfgSd2u89f/JPvXqlfw46ZZDbrQWNyT3nOIeou76a+4HVJuxy0e7K+gvU9jNC34L3hHt+lqQiF8GEB4AhgKwfiFr8s1aiYkkypO7x4Dq/TXzrqeWNB+KaKDfwSYwVyGzBkcXf+gHe7+aiq3LLJokavUgjeypnPSEZUeM9+r27/LopKJL0Ka1bjKGscIOcKGEOqSt21/+67huY5eA84jF6XoyxLSZSd3HEkd/3fad3oBjiWUMoyz2s8o9RarttMLGOKsLvnv+ma64c8p1NJcXy8fiz5me4bUAjF9mD+L0sSWKXUsikbRFS6dObBqp8WfFg/StrQt1YxLnS3Cm2Qz+CIQgUH+TdsXwvaiAZnUusceXAjGwlJebB+2bKkFPbUmomu0Xkt1TRNbJMH+dY6R2iXEtZE60GNKt6zsjnIe3B8vr8oyymfFFHKEEq24hCvlr4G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').then(()=>{try{
+  const topo=document.querySelector('header.top'),cena=Mata(topo,document.getElementById('mata'));
+  let agora=new URLSearchParams(location.search).get('hora');const fixa=HORAS[agora]?agora:'';   // teste: ?hora=Noite
+  const acerta=()=>{const h=fixa||horaDaCena();if(h!==agora||fixa){agora=h;cena.hora(h)}};
+  agora='';acerta();setInterval(()=>{if(!fixa)acerta()},60000);
+  new ResizeObserver(()=>cena.mede()).observe(topo);
+  let naTela=false;const liga=()=>naTela&&document.visibilityState==='visible'?cena.liga():cena.desliga();
+  new IntersectionObserver(e=>{naTela=e[e.length-1].isIntersecting;liga()}).observe(topo);
+  document.addEventListener('visibilitychange',liga);
+}catch(e){console.warn('cena',e)}});
 
 const artCache={};
 function discArt(code){
@@ -2211,6 +2857,7 @@ function render(keep){
   else if(h==='perfil'){sec='perfil';html=vPerfil(st.uid)}
   else if(h.startsWith('u-')){isUser=true;html=vPerfil(h.slice(2))}
   else if(h==='online'){sec='online';html=vOnline()}
+  else if(h==='atlas'){sec='atlas';html=vAtlas()}
   else if(h==='emprestimos'){sec='emprestimos';watchCA(true);html=vEmprestimos()}
   else if(h.startsWith('p-')){watchReplies(h.slice(2));html=vPost(h.slice(2))}
   else{if(h.startsWith('forum-'))ui.forumDisc=h.slice(6);else if(h==='forum'||h==='')ui.forumDisc='';html=vForum()}
@@ -2221,18 +2868,20 @@ function render(keep){
   if(saved) restoreForm(saved);
   $('#meTile').innerHTML=`${avatar(st.uid,26)}Meu perfil`;
   renderDrawer();
-  if(ui.draft&&$('#fpost')){ui.draft=null;$('#fpost').scrollIntoView({behavior:'smooth',block:'start'});$('#np-corpo').focus({preventScroll:true})}
+  document.documentElement.classList.toggle('no-forum',!!$('#busca'));
+  if(ui.draft&&$('#fpost')){ui.draft=null;$('#fpost').scrollIntoView({behavior:'smooth',block:'start'});$($('#np-tit').value?'#np-corpo':'#np-tit').focus({preventScroll:true})}
   document.querySelectorAll('.switch a').forEach(a=>{const on=a.dataset.sec===sec&&!isUser;a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')});
-  $('#pageTitle').textContent=sec==='monitorias'?'Quadro de Monitorias':sec==='perfil'?'Meu perfil':sec==='online'?'Quem está online':sec==='emprestimos'?'Empréstimos do CA':isUser?'Perfil de estudante':'Fórum da Nutrição';
+  $('#pageTitle').textContent=sec==='monitorias'?'Quadro de Monitorias':sec==='perfil'?'Meu perfil':sec==='online'?'Quem está online':sec==='emprestimos'?'Empréstimos do CA':sec==='atlas'?'Atlas do corpo humano':isUser?'Perfil de estudante':'Fórum da Nutrição';
   $('#pageSub').textContent=sec==='monitorias'?'Manifeste interesse em uma monitoria e veja, com transparência, o IRA e a média de quem mais está concorrendo à mesma vaga.'
     :sec==='perfil'?'Sua foto, período e status aparecem ao lado das suas publicações e respostas.'
     :sec==='online'?'Estudantes com o fórum aberto nos últimos 5 minutos. Toque em alguém para ver o perfil.'
     :sec==='emprestimos'?'Veja se há jalecos, calculadoras e tesouras livres e reserve para o horário que você precisa. A retirada e a devolução são registradas no CA.'
+    :sec==='atlas'?'Explore a pele, os ossos, os músculos e os órgãos. Toque numa estrutura para ver o que é e para que serve, ou use o Treinar para revisar.'
     :isUser?'Veja o período, o status e o que esta pessoa já publicou no fórum.'
-    :'Escolha a disciplina, tire dúvidas, compartilhe materiais e conte sua experiência com quem está cursando.';
+    :'Tire dúvidas, compartilhe materiais e ajude quem está cursando.';
 }
 let rq=0; function rerender(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>render(true))}
-window.addEventListener('hashchange',()=>{ui.files=[];ui.q='';render(false);window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{ui.files=[];ui.q='';ui.nPosts=15;if(!ui.draft)ui.novo=false;render(false);window.scrollTo(0,0)});
 
 /* ---------- EMPRÉSTIMOS DO CA (jalecos, calculadoras e tesouras) ---------- */
 const CA_ITENS={jaleco:{nome:'Jaleco',plural:'Jalecos',
@@ -2506,6 +3155,7 @@ const busy=async(btn,label,fn)=>{if(ui.busy)return;ui.busy=true;const old=btn&&b
 
 document.addEventListener('click',async e=>{
   const t=e.target;
+  if(t.closest&&t.closest('.atlas')&&atlasClick(t)) return;
   const rkt=t.closest('[data-rktab]'); if(rkt){if(ui.rkTab!==rkt.dataset.rktab){ui.rkTab=rkt.dataset.rktab;ui.rkOff=0}render(true);return}
   const rko=t.closest('[data-rkoff]'); if(rko){ui.rkOff=Math.min(0,ui.rkOff+Number(rko.dataset.rkoff));render(true);return}
   if(t.closest('[data-rkedit]')&&st.isAdmin){ui.rkEdit=true;render(true);return}
@@ -2560,9 +3210,13 @@ document.addEventListener('click',async e=>{
   const sg=t.closest('[data-sug]'); if(sg){ask(sg.dataset.sug);return}
   if(t.closest('[data-hit]')){if(window.innerWidth<700)openChat(false);return}
   if(t.closest('[data-askpost]')){
-    const dc=guessDisc(lastQ)||ui.forumDisc; ui.draft={titulo:lastQ.slice(0,140),disc:dc}; ui.newTipo='duvida'; ui.tipo=''; openChat(false);
+    const dc=guessDisc(lastQ)||ui.forumDisc; ui.draft={titulo:lastQ.slice(0,140),disc:dc}; ui.newTipo='duvida'; ui.tipo=''; ui.novo=true; openChat(false);
     const target=dc?'#forum-'+dc:'#forum'; if(location.hash===target) render(false); else location.hash=target.slice(1); return}
   if(t.closest('[data-vitpause]')){vitPaused=!vitPaused;vitNode=null;render(true);return}
+  if(t.closest('[data-maisposts]')){ui.nPosts+=15;render(true);return}
+  if(t.closest('[data-novo]')){abreNovo('');return}
+  if(t.closest('[data-perguntar]')){abreNovo(ui.q);return}
+  if(t.closest('[data-fecharnovo]')){ui.novo=false;ui.files=[];render(true);return}
   const v=t.closest('[data-vote]');
   if(v){const [k,a,b]=v.dataset.vote.split(':');
     const target=k==='p'?findPost(a):(st.replies[a]||[]).find(r=>r.id===b); if(!target||target.legacy) return;
@@ -2621,6 +3275,7 @@ document.addEventListener('click',async e=>{
   e.preventDefault(); if(ev==='drop'&&e.dataTransfer&&e.dataTransfer.files.length) addArquivos(e.dataTransfer.files);
 }));
 document.addEventListener('keydown',e=>{
+  const ae=e.target.closest?.('.at-est'); if(ae&&(e.key==='Enter'||e.key===' ')){e.preventDefault();atlasClick(ae);const v=document.querySelector(`.at-est[data-at="${ae.dataset.at}"]`);if(v)v.focus();return}
   const pk=e.target.closest?.('[data-pick]'); if(pk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();document.getElementById(pk.dataset.pick).click()}
   if(e.key==='Enter'&&/-(link|nome)$/.test(e.target.id||'')&&e.target.closest('form')){e.preventDefault();addLink(e.target.id.replace(/-(link|nome)$/,''));return}
   if(e.key==='Escape'&&ui.drawer){ui.drawer=false;render(true);$('#drawerTab').focus();return}
@@ -2641,6 +3296,7 @@ document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList
 document.addEventListener('input',e=>{const id=e.target.id;
   if(id==='drQ'){ui.drQ=e.target.value;renderDrawer();return}
   if(id==='q'){ui.q=e.target.value;render(true)}
+  if(id==='at-busca'){atEstado().q=e.target.value;render(true);return}
   else if(e.target.hasAttribute&&e.target.hasAttribute('data-dfilter')){ui.discFilter=e.target.value;if(ui.onb&&needsOnb())renderOnb();else render(true)}
   else if(id==='onb-nome'){ui.onb.nome=e.target.value}
   else if(id==='onb-lattes'){ui.onb.lattes=e.target.value;$('#onb-mini').innerHTML=onbMini()}
@@ -2655,6 +3311,7 @@ document.addEventListener('submit',async e=>{
   if(f.id==='ftroca'){await trocarSenha();return}
   if(f.id==='festoque'){const v={};for(const k of Object.keys(CA_ITENS)){const n=parseInt($('#est-'+k).value,10);if(isNaN(n)||n<0||n>500){toast('Use números entre 0 e 500.');return}v[k]=n}
     try{await setDoc(doc(db,C_EST,'itens'),v);toast('Estoque salvo')}catch(e){console.error(e);toast('Sem permissão para mudar o estoque.')}return}
+  if(f.id==='busca'){abreNovo($('#q').value);return}
   if(f.id==='askForm'){const i=$('#askInput');ask(i.value);i.value='';return}
   if(f.id==='fmon'){
     const code=ui.monCustom?$('#mon-custom').value.trim():$('#mon-disc').value;
