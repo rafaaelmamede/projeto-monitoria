@@ -959,6 +959,67 @@ header.top .sub{color:inherit;font-weight:600;text-shadow:none;margin-top:10px;m
   .f-topo h2.geral{display:none}.f-topo .ghost{min-height:44px;flex:1}
   .f-feed .toggle{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -12px 16px;padding:0 12px}.f-feed .toggle button{flex:none;min-height:42px}
 }
+
+/* ===== Atlas 3D ===== */
+.a3{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:22px;align-items:start}
+.a3 [hidden]{display:none!important}
+.a3-palco{position:relative;height:clamp(560px,calc(100vh - 120px),880px);border-radius:24px;overflow:hidden;background:#D5E8DB;scroll-margin-top:12px}
+.a3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline-offset:-4px;border-radius:24px}
+.a3-cv:active{cursor:grabbing}
+.a3 button{font:inherit;cursor:pointer}
+.a3-cam{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.a3-cam button{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 15px 0 11px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px}
+.a3-cam i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--c);background:var(--c);flex:none}
+.a3-cam .m2 i{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+.a3-cam .m0{color:var(--ink-soft);background:rgba(255,255,255,.62)}.a3-cam .m0 i{background:transparent}
+.a3-cam small{max-width:150px;font-size:12px;line-height:1.35;color:#3C574D;padding:2px 4px}
+.a3-dica{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:10px;white-space:nowrap;max-width:80%;overflow:hidden;text-overflow:ellipsis}
+.a3-carga{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--surface);padding:12px 20px;border-radius:16px;font-weight:700;text-align:center;max-width:80%}
+.a3-barra{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.a3-vis,.a3-fer{display:flex;gap:2px;background:var(--surface);border-radius:999px;padding:4px}
+.a3-barra button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:0;border-radius:999px;background:none;color:var(--ink);font-weight:700;font-size:13.5px}
+.a3-barra button:hover{background:var(--panel)}.a3-barra .on,.a3-barra .on:hover{background:var(--navy);color:#fff}
+.a3 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.a3-ajuste{position:absolute;right:14px;bottom:74px;width:min(340px,calc(100% - 28px));background:var(--surface);border-radius:18px;padding:12px 14px}
+.a3-ajuste div{display:flex;gap:4px;margin-bottom:8px}.a3-ajuste button{flex:1;min-height:38px;border:0;border-radius:999px;background:var(--panel);color:var(--ink);font-weight:700;font-size:12.5px;padding:0 6px}
+.a3-ajuste .on{background:var(--navy);color:#fff}.a3-ajuste label{font-weight:700;font-size:13.5px;margin:0}
+.a3-ajuste input{width:100%;min-height:30px;padding:0;border:0;background:none;accent-color:var(--navy)}
+.a3-faixa{position:absolute;top:14px;right:14px;max-width:calc(100% - 190px);display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:18px;padding:7px 8px 7px 16px;font-size:15px}
+.a3-faixa em{display:block;font-style:normal;color:var(--danger);font-size:13px}
+.a3-faixa button{min-height:38px;min-width:38px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;padding:0 14px}.a3-faixa button:disabled{background:var(--disabled)}
+.a3-lado{display:flex;flex-direction:column;gap:18px;min-width:0}
+.a3-ficha h3{font-size:25px;font-weight:800;line-height:1.12;margin:6px 0 4px}
+.a3-ficha h4{font-size:15px;font-weight:800;color:var(--green-dark);margin:14px 0 2px}
+.a3-ficha p{margin:4px 0;font-size:15px;line-height:1.55}
+.a3-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.a3 .at-tag{text-transform:none;letter-spacing:0;font-size:13.5px}
+.a3-l{color:var(--ink-soft);font-weight:700}
+.a3-x{width:40px;height:40px;margin:-8px -8px -8px 0;border:0;border-radius:50%;background:none;font-size:24px!important;line-height:1;color:var(--ink-soft)}.a3-x:hover{background:var(--panel)}
+.a3-rec{margin-top:12px;border:1.5px dashed var(--slate);border-radius:14px;padding:9px 12px;font-size:13.5px;line-height:1.45}
+.a3 .at-bts button{min-width:92px;min-height:42px}
+.a3 .at-nav{grid-template-columns:1fr 1fr}.a3 .at-nav button{min-height:42px}
+.a3-inicio{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.a3-inicio button{display:flex;align-items:center;gap:13px;text-align:left;border:0;border-radius:18px;padding:13px 15px;background:var(--panel);color:var(--ink);font-size:14px;line-height:1.35}
+.a3-inicio button:first-child{background:var(--navy);color:#fff}
+.a3-inicio b{display:block;font-size:16px}.a3-inicio svg{width:26px;height:26px}
+.a3-leve{margin-top:14px;border:0;background:none;padding:8px 0;color:var(--green-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.a3-eta{list-style:none;margin:12px 0 0;padding:0}
+.a3-eta button{width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:8px 12px;min-height:38px;font-weight:600;color:var(--ink)}
+.a3-eta button:hover{background:var(--panel)}.a3-eta .on{background:var(--gold)!important;font-weight:800}
+.a3-lista label{font-weight:700;font-size:14px;display:block;margin:0 0 6px}
+.a3-lista .hint{margin:10px 0 0}.a3-lista .at-chips{margin-top:8px;max-height:300px}.a3-lista .at-chip{min-height:34px}
+.a3-cred{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:0 6px}.a3-cred a{color:var(--green-dark)}
+.at-volta{margin:0 0 14px}
+@media (max-width:980px){.a3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .a3{gap:14px}
+  .a3-palco{height:min(76vh,620px);border-radius:20px;margin:0 -4px}
+  .a3-cam{left:8px;right:8px;top:8px;flex-direction:row;overflow-x:auto;scrollbar-width:none}.a3-cam button{flex:none;font-size:13px;padding:0 12px 0 9px}.a3-cam small{display:none}
+  .a3-faixa{top:56px;left:8px;right:8px;max-width:none;justify-content:space-between}
+  .a3-barra{left:8px;right:8px;bottom:8px;gap:6px}.a3-vis,.a3-fer{width:100%;justify-content:space-between}.a3-barra button{padding:0 9px;font-size:13px;gap:5px;flex:1;justify-content:center}
+  .a3-fer button{padding:0 5px;font-size:12px;gap:4px}
+  .a3-ajuste{right:8px;left:8px;width:auto;bottom:112px}
+}
 </style>
 </head>
 <body>
@@ -1724,9 +1785,22 @@ function atMini(){
   if(a.sel&&AT_INFO[a.sel]) return `<div class="at-mini"><span><b>${esc(AT_INFO[a.sel].n)}</b></span><a href="#at-info" data-atver>Ver detalhes ↓</a></div>`;
   return '';
 }
+// Atlas 3D: arquivos na pasta atlas/, baixados só quando a aba é aberta. O desenho em SVG continua como versão leve.
+const AT3_BASE='atlas/';
+let at3=null,at3Erro=false;
+const at3Pode=(()=>{try{return typeof DecompressionStream==='function'&&!!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
+const at3Leve=()=>{let v=null;try{v=localStorage.getItem('atlas-leve')}catch(e){} return v!=null?v==='1':!!navigator.connection?.saveData};
+function at3Troca(leve){try{localStorage.setItem('atlas-leve',leve?'1':'0')}catch(e){} at3Erro=false;render(false);window.scrollTo(0,0)}
+function montaAtlas3(){
+  const lugar=document.getElementById('atlas3');if(!lugar)return;
+  if(!at3)at3=import(new URL(AT3_BASE+'atlas3d.js',location.href).href).then(m=>m.atlas3d({base:AT3_BASE,info:AT_INFO,leve:()=>at3Troca(true)}));
+  at3.then(a=>{const l=document.getElementById('atlas3');if(l){l.replaceChildren(a.raiz);a.retoma()}})
+    .catch(e=>{console.warn('atlas 3D',e);at3=null;at3Erro=true;if(routeOf()==='atlas')render(false)});
+}
 function vAtlas(){
+  if(at3Pode&&!at3Erro&&!at3Leve()) return '<div id="atlas3"><div class="loading">Abrindo o Atlas em 3D…</div></div>';
   const a=atEstado();
-  return `<section class="atlas" aria-label="Atlas do corpo humano">
+  return `${at3Pode?`<p class="at-volta"><button type="button" class="ghost" data-at3d>Abrir o Atlas em 3D</button>${at3Erro?' Não foi possível carregar o 3D. Este é o desenho simples.':''}</p>`:''}<section class="atlas" aria-label="Atlas do corpo humano">
     <div class="card at-fig">
       <div class="at-barra">
         <div class="at-seg" role="group" aria-label="Camada">${Object.entries(AT_CAMADAS).map(([k,c])=>`<button type="button" data-atcam="${k}" aria-pressed="${a.camada===k}" class="${a.camada===k?'on':''}"><i style="background:${c.cor}"></i>${c.nome}</button>`).join('')}</div>
@@ -2864,7 +2938,9 @@ function render(keep){
   if(!h.startsWith('p-')) watchReplies(null);
   watchPresence(h==='online'||(st.isAdmin&&!!ui.drawer)); if(h!=='emprestimos') watchCA(false);
   if(vitNode&&vitNode.parentNode) vitNode.remove();
-  $('#view').innerHTML=html; mountVitrine();
+  // o Atlas 3D fica montado enquanto a aba está aberta: não é refeito quando chegam dados novos
+  const manter3=sec==='atlas'&&document.getElementById('atlas3')&&html.startsWith('<div id="atlas3"');
+  if(!manter3){$('#view').innerHTML=html;if(sec==='atlas')montaAtlas3()} mountVitrine();
   if(saved) restoreForm(saved);
   $('#meTile').innerHTML=`${avatar(st.uid,26)}Meu perfil`;
   renderDrawer();
@@ -2876,7 +2952,7 @@ function render(keep){
     :sec==='perfil'?'Sua foto, período e status aparecem ao lado das suas publicações e respostas.'
     :sec==='online'?'Estudantes com o fórum aberto nos últimos 5 minutos. Toque em alguém para ver o perfil.'
     :sec==='emprestimos'?'Veja se há jalecos, calculadoras e tesouras livres e reserve para o horário que você precisa. A retirada e a devolução são registradas no CA.'
-    :sec==='atlas'?'Explore a pele, os ossos, os músculos e os órgãos. Toque numa estrutura para ver o que é e para que serve, ou use o Treinar para revisar.'
+    :sec==='atlas'?'Gire o corpo em 3D, abra as camadas, toque numa peça para ler a ficha e siga o caminho do alimento.'
     :isUser?'Veja o período, o status e o que esta pessoa já publicou no fórum.'
     :'Tire dúvidas, compartilhe materiais e ajude quem está cursando.';
 }
@@ -3155,6 +3231,7 @@ const busy=async(btn,label,fn)=>{if(ui.busy)return;ui.busy=true;const old=btn&&b
 
 document.addEventListener('click',async e=>{
   const t=e.target;
+  if(t.closest&&t.closest('[data-at3d]')){at3Troca(false);return}
   if(t.closest&&t.closest('.atlas')&&atlasClick(t)) return;
   const rkt=t.closest('[data-rktab]'); if(rkt){if(ui.rkTab!==rkt.dataset.rktab){ui.rkTab=rkt.dataset.rktab;ui.rkOff=0}render(true);return}
   const rko=t.closest('[data-rkoff]'); if(rko){ui.rkOff=Math.min(0,ui.rkOff+Number(rko.dataset.rkoff));render(true);return}
