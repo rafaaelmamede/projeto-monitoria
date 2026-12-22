@@ -2070,7 +2070,7 @@ const at3Leve=()=>{let v=null;try{v=localStorage.getItem('atlas-leve')}catch(e){
 function at3Troca(leve){try{localStorage.setItem('atlas-leve',leve?'1':'0')}catch(e){} at3Erro=false;render(false);window.scrollTo(0,0)}
 function montaAtlas3(){
   const lugar=document.getElementById('atlas3');if(!lugar)return;
-  if(!at3)at3=import(new URL(AT3_BASE+'atlas3d.js',location.href).href).then(m=>m.atlas3d({base:AT3_BASE,info:AT_INFO,leve:()=>at3Troca(true)}));
+  if(!at3)at3=import(new URL(AT3_BASE+'atlas3d.js?v=2',location.href).href).then(m=>m.atlas3d({base:AT3_BASE,info:AT_INFO,leve:()=>at3Troca(true)}));
   at3.then(a=>{const l=document.getElementById('atlas3');if(l){l.replaceChildren(a.raiz);a.retoma()}})
     .catch(e=>{console.warn('atlas 3D',e);at3=null;at3Erro=true;if(routeOf()==='atlas')render(false)});
 }
